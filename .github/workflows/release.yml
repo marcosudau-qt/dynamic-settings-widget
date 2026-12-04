@@ -102,9 +102,11 @@ jobs:
         env:
           COMMIT: ${{ inputs.commit }}
         run: |
-          echo "Qualified commit: $COMMIT" >> "$GITHUB_STEP_SUMMARY"
-          cat artifact/SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
-          echo "DRY RUN: no tag, no PyPI upload, no GitHub release." >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "Qualified commit: $COMMIT"
+            cat artifact/SHA256SUMS.txt
+            echo "DRY RUN: no tag, no PyPI upload, no GitHub release."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   tag:
     if: ${{ inputs.dry_run == false }}
