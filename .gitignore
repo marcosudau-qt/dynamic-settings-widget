@@ -1,0 +1,30 @@
+# Python environments and bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+
+# Local-only preparation outputs (never commit)
+arbeitsdateien/
+quellen/
+work/
+*.log
+.env
+.env.*

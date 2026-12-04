@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dynamic-settings:override:1",
+  "title": "Dynamic Settings – Override, Formatversion 1",
+  "description": "Operationsschema. Typabhängige Optionen, etwa für sound_selection, werden nach Zusammenführung gegen das Typregister geprüft.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "operations"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "dynamic-settings-override"
+    },
+    "version": {
+      "const": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "target",
+              "set"
+            ],
+            "properties": {
+              "op": {
+                "const": "update"
+              },
+              "target": {
+                "$ref": "#/$defs/reference"
+              },
+              "set": {
+                "type": "object",
+                "minProperties": 1,
+                "properties": {
+                  "presentation": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/presentationPatch"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "parent",
+              "element"
+            ],
+            "properties": {
+              "op": {
+                "const": "add"
+              },
+              "parent": {
+                "$ref": "#/$defs/reference"
+              },
+              "element": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "properties": {
+                  "presentation": {
+                    "$ref": "#/$defs/presentation"
+                  }
+                }
+              },
+              "before": {
+                "$ref": "#/$defs/reference"
+              },
+              "after": {
+                "$ref": "#/$defs/reference"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "target"
+            ],
+            "properties": {
+              "op": {
+                "const": "move"
+              },
+              "target": {
+                "$ref": "#/$defs/reference"
+              },
+              "parent": {
+                "$ref": "#/$defs/reference"
+              },
+              "before": {
+                "$ref": "#/$defs/reference"
+              },
+              "after": {
+                "$ref": "#/$defs/reference"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "target"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "hide",
+                  "show"
+                ]
+              },
+              "target": {
+                "$ref": "#/$defs/reference"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Element-ID oder Layoutpfad (beginnt mit /)"
+    },
+    "presentationPatch": {
+      "type": "object",
+      "properties": {
+        "editor_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "always_visible",
+                "inline",
+                "expandable"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exclusive_editing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exclusive_scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "dialog",
+                "page",
+                "group"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "show_edit_button": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "edit_on_value_click": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "show_status": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "colorize_value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "show_description": {
+          "anyOf": [
+            {
+              "enum": [
+                "always",
+                "on_edit",
+                "never"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status_display": {
+          "anyOf": [
+            {
+              "enum": [
+                "symbol",
+                "text"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "by_datatype": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "always_visible",
+                      "inline",
+                      "expandable"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "by_widget": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "always_visible",
+                      "inline",
+                      "expandable"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "presentation": {
+      "type": "object",
+      "properties": {
+        "editor_mode": {
+          "enum": [
+            "always_visible",
+            "inline",
+            "expandable"
+          ]
+        },
+        "exclusive_editing": {
+          "type": "boolean"
+        },
+        "exclusive_scope": {
+          "enum": [
+            "dialog",
+            "page",
+            "group"
+          ]
+        },
+        "show_edit_button": {
+          "type": "boolean"
+        },
+        "edit_on_value_click": {
+          "type": "boolean"
+        },
+        "show_status": {
+          "type": "boolean"
+        },
+        "colorize_value": {
+          "type": "boolean"
+        },
+        "show_description": {
+          "enum": [
+            "always",
+            "on_edit",
+            "never"
+          ]
+        },
+        "status_display": {
+          "enum": [
+            "symbol",
+            "text"
+          ]
+        },
+        "by_datatype": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "always_visible",
+              "inline",
+              "expandable"
+            ]
+          }
+        },
+        "by_widget": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "always_visible",
+              "inline",
+              "expandable"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

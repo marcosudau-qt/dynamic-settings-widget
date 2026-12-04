@@ -1,0 +1,23 @@
+{
+  "format": "dynamic-settings-layout",
+  "version": 1,
+  "title": "Leseansicht",
+  "presentation": {
+    "editor_mode": "inline",
+    "status_display": "symbol"
+  },
+  "root": {
+    "type": "page",
+    "children": [
+      {
+        "id": "lines",
+        "ref": "reading.lines",
+        "widget": "int_spin"
+      },
+      {
+        "id": "hint",
+        "ref": "reading.hint"
+      }
+    ]
+  }
+}

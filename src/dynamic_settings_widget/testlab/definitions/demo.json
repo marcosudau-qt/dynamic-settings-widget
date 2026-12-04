@@ -1,0 +1,634 @@
+{
+  "$schema": "../../data/settings_definition.schema.json",
+  "format": "dynamic-settings",
+  "version": 1,
+  "title": "Demo-Einstellungen",
+  "description": "Veranschaulicht typische Client-/Server-Einstellungen ausschließlich mit Testdaten.",
+  "adapters": {
+    "memory": "In-Memory-Dummy (Client-Einstellungen)",
+    "http": "Lokaler HTTP-Testserver",
+    "connection": "Verbindungsdaten des HTTP-Adapters"
+  },
+  "default_adapter": "memory",
+  "root": {
+    "type": "tabs",
+    "options": { "position": "top" },
+    "children": [
+      {
+        "id": "client",
+        "type": "tabs",
+        "label": "Client",
+        "options": { "position": "left" },
+        "children": [
+          {
+            "id": "client.general",
+            "type": "page",
+            "label": "Allgemein",
+            "children": [
+              {
+                "id": "client.hotkeys",
+                "type": "group",
+                "label": "Tastenkombinationen",
+                "description": "Es wird nichts global registriert – nur Aufnahme und Konfliktprüfung.",
+                "children": [
+                  {
+                    "id": "hotkey.primary",
+                    "name": "primary_key",
+                    "type": "setting",
+                    "label": "Aufnahme starten",
+                    "datatype": "hotkey",
+                    "bind": "hotkey.primary",
+                    "default": "Ctrl+Alt+R",
+                    "options": {
+                      "conflicts_from": "used_hotkeys",
+                      "reserved": { "Ctrl+Shift+Escape": "Windows Task-Manager", "Alt+F4": "Fenster schließen" }
+                    }
+                  },
+                  {
+                    "id": "hotkey.secondary",
+                    "name": "secondary_key",
+                    "type": "setting",
+                    "label": "Aufnahme abbrechen",
+                    "datatype": "hotkey",
+                    "bind": "hotkey.secondary",
+                    "optional": true,
+                    "options": { "conflicts_from": "used_hotkeys" }
+                  }
+                ]
+              },
+              {
+                "id": "client.clipboard",
+                "type": "group",
+                "label": "Zwischenablage",
+                "children": [
+                  {
+                    "id": "clipboard.restore",
+                    "name": "restore_previous",
+                    "type": "setting",
+                    "label": "Vorherigen Inhalt wiederherstellen",
+                    "datatype": "bool",
+                    "widget": "switch",
+                    "bind": "clipboard.restore",
+                    "default": true
+                  },
+                  {
+                    "id": "clipboard.delay",
+                    "type": "setting",
+                    "label": "Wartezeit",
+                    "description": "Nur bedienbar, wenn die Wiederherstellung eingeschaltet ist.",
+                    "datatype": "int",
+                    "bind": "clipboard.delay",
+                    "min": 0,
+                    "max": 5000,
+                    "step": 50,
+                    "unit": "ms",
+                    "default": 250,
+                    "enabled": { "setting": "clipboard.restore", "equals": true }
+                  }
+                ]
+              },
+              {
+                "id": "ui.language",
+                "type": "setting",
+                "label": "Sprache der Oberfläche",
+                "datatype": "choice",
+                "bind": "ui.language",
+                "choices": [
+                  { "value": "de", "label": "Deutsch" },
+                  { "value": "en", "label": "English" },
+                  { "value": "fr", "label": "Français" }
+                ],
+                "effect": "restart"
+              },
+              {
+                "id": "client.local_key",
+                "type": "setting",
+                "label": "Lokaler Dienstschlüssel",
+                "description": "Geheimwert: wird nie angezeigt, nur ersetzt oder entfernt.",
+                "datatype": "secret",
+                "bind": "client.local_key",
+                "optional": true
+              }
+            ]
+          },
+          {
+            "id": "client.audio",
+            "type": "page",
+            "label": "Audio",
+            "children": [
+              {
+                "id": "audio.input",
+                "type": "group",
+                "label": "Eingabe",
+                "children": [
+                  {
+                    "id": "audio.notification_sound",
+                    "type": "setting",
+                    "label": "Benachrichtigungston",
+                    "datatype": "string",
+                    "widget": "sound_selection",
+                    "bind": "audio.notification_sound",
+                    "optional": true,
+                    "options": { "bundled_path": "assets/sounds", "additional_paths": ["assets/extra_sounds"], "env_variable": "APP_SOUND_PATHS" }
+                  },
+                  {
+                    "id": "audio.device",
+                    "type": "setting",
+                    "label": "Mikrofon",
+                    "datatype": "choice",
+                    "bind": "audio.device",
+                    "choices_from": "audio_devices"
+                  },
+                  {
+                    "id": "audio.gain",
+                    "type": "setting",
+                    "label": "Verstärkung",
+                    "description": "Wird erst mit der nächsten Aktivierung wirksam.",
+                    "datatype": "float",
+                    "widget": "slider_spin",
+                    "bind": "audio.gain",
+                    "min": -20,
+                    "max": 20,
+                    "step": 0.5,
+                    "precision": 1,
+                    "unit": "dB",
+                    "default": 0,
+                    "effect": "next_activation"
+                  },
+                  {
+                    "id": "audio.meter",
+                    "type": "level_meter",
+                    "label": "Pegel",
+                    "options": { "setting": "audio.gain" }
+                  },
+                  {
+                    "id": "audio.mic_test",
+                    "type": "action",
+                    "label": "Mikrofon testen",
+                    "description": "Simulation – es wird keine Hardware angesprochen.",
+                    "action": {
+                      "adapter": "memory",
+                      "name": "mic_test",
+                      "params_from": { "device": "audio.device", "gain": "audio.gain" }
+                    }
+                  },
+                  {
+                    "id": "audio.activate",
+                    "type": "action",
+                    "label": "Nächste Aktivierung simulieren",
+                    "action": { "adapter": "memory", "name": "activate" }
+                  }
+                ]
+              },
+              {
+                "id": "audio.processing",
+                "type": "group",
+                "label": "Verarbeitung",
+                "children": [
+                  {
+                    "id": "audio.options",
+                    "type": "hbox",
+                    "children": [
+                      { "id": "audio.noise_gate", "type": "setting", "label": "Rauschsperre", "datatype": "bool", "bind": "audio.noise_gate" },
+                      { "id": "audio.auto_gain", "type": "setting", "label": "Automatik", "datatype": "bool", "bind": "audio.auto_gain" }
+                    ]
+                  },
+                  {
+                    "id": "audio.sample_rate",
+                    "type": "setting",
+                    "label": "Abtastrate",
+                    "datatype": "int",
+                    "bind": "audio.sample_rate",
+                    "unit": "Hz",
+                    "read_only": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "client.appearance",
+            "type": "page",
+            "label": "Darstellung",
+            "children": [
+              {
+                "id": "appearance.main",
+                "type": "group",
+                "label": "Erscheinungsbild",
+                "children": [
+                  {
+                    "id": "appearance.theme",
+                    "type": "setting",
+                    "label": "Farbschema",
+                    "datatype": "choice",
+                    "widget": "choice_buttons",
+                    "bind": "appearance.theme",
+                    "choices": [
+                      { "value": "system", "label": "System" },
+                      { "value": "light", "label": "Hell" },
+                      { "value": "dark", "label": "Dunkel" }
+                    ]
+                  },
+                  { "id": "appearance.accent", "type": "setting", "label": "Akzentfarbe", "datatype": "color", "bind": "appearance.accent", "default": "#1F6FEB" },
+                  { "id": "appearance.font", "type": "setting", "label": "Schriftart", "datatype": "font", "bind": "appearance.font", "optional": true },
+                  {
+                    "id": "appearance.font_size",
+                    "type": "setting",
+                    "label": "Schriftgröße",
+                    "datatype": "int",
+                    "widget": "slider_spin",
+                    "bind": "appearance.font_size",
+                    "min": 6,
+                    "max": 32,
+                    "unit": "pt",
+                    "default": 10
+                  },
+                  {
+                    "id": "appearance.opacity",
+                    "type": "setting",
+                    "label": "Deckkraft",
+                    "datatype": "float",
+                    "bind": "appearance.opacity",
+                    "min": 0.2,
+                    "max": 1,
+                    "step": 0.05,
+                    "precision": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "client.feedback",
+            "type": "page",
+            "label": "Rückmeldung",
+            "children": [
+              {
+                "id": "feedback.led_group",
+                "type": "group",
+                "label": "LED",
+                "children": [
+                  { "id": "feedback.led", "type": "setting", "label": "LED-Feedback", "datatype": "bool", "widget": "switch", "bind": "feedback.led" },
+                  {
+                    "id": "feedback.led_brightness",
+                    "type": "setting",
+                    "label": "Helligkeit",
+                    "datatype": "int",
+                    "widget": "slider_spin",
+                    "bind": "feedback.led_brightness",
+                    "min": 0,
+                    "max": 100,
+                    "unit": "%",
+                    "default": 60,
+                    "visible": { "setting": "feedback.led", "equals": true }
+                  },
+                  {
+                    "id": "feedback.led_color",
+                    "type": "setting",
+                    "label": "Farbe",
+                    "datatype": "color",
+                    "bind": "feedback.led_color",
+                    "visible": { "all": [ { "setting": "feedback.led", "equals": true }, { "setting": "feedback.led_brightness", "gt": 0 } ] }
+                  }
+                ]
+              },
+              {
+                "id": "feedback.sounds",
+                "type": "setting",
+                "label": "Signaltöne",
+                "datatype": "multi_choice",
+                "bind": "feedback.sounds",
+                "choices_from": "sounds"
+              },
+              {
+                "id": "feedback.rating",
+                "type": "setting",
+                "label": "Gewünschte Auffälligkeit (eigenes Widget)",
+                "datatype": "int",
+                "widget": "rating",
+                "bind": "feedback.rating",
+                "min": 0,
+                "max": 5,
+                "apply": "immediate"
+              },
+              {
+                "id": "feedback.events",
+                "type": "collapsible",
+                "label": "Rückmeldung je Ereignis (Machbarkeitsdemo)",
+                "description": "Generische Demo aus dynamischen Auswahllisten, Bedingungen und Gruppen: Die Parameter hängen vom gewählten Effekt ab, die Töne stammen aus einer (simulierten) Ordnerliste. Keine LED- oder Audioansteuerung.",
+                "children": [
+                  {
+                    "id": "feedback.event.start",
+                    "type": "group",
+                    "label": "Aufnahme beginnt",
+                    "children": [
+                      { "id": "feedback.event.start.effect", "type": "setting", "label": "LED-Effekt", "datatype": "choice", "bind": "feedback.event.start.effect", "choices_from": "led_effects" },
+                      {
+                        "id": "feedback.event.start.color",
+                        "type": "setting",
+                        "label": "Farbe",
+                        "datatype": "color",
+                        "bind": "feedback.event.start.color",
+                        "visible": { "setting": "feedback.event.start.effect", "in": ["solid", "blink", "pulse"] }
+                      },
+                      {
+                        "id": "feedback.event.start.speed",
+                        "type": "setting",
+                        "label": "Geschwindigkeit",
+                        "datatype": "int",
+                        "widget": "slider_spin",
+                        "bind": "feedback.event.start.speed",
+                        "min": 10,
+                        "max": 100,
+                        "unit": "%",
+                        "visible": { "setting": "feedback.event.start.effect", "in": ["blink", "pulse"] }
+                      },
+                      { "id": "feedback.event.start.sound", "type": "setting", "label": "Signalton", "datatype": "choice", "bind": "feedback.event.start.sound", "choices_from": "sound_files" }
+                    ]
+                  },
+                  {
+                    "id": "feedback.event.stop",
+                    "type": "group",
+                    "label": "Aufnahme endet",
+                    "children": [
+                      { "id": "feedback.event.stop.effect", "type": "setting", "label": "LED-Effekt", "datatype": "choice", "bind": "feedback.event.stop.effect", "choices_from": "led_effects" },
+                      {
+                        "id": "feedback.event.stop.color",
+                        "type": "setting",
+                        "label": "Farbe",
+                        "datatype": "color",
+                        "bind": "feedback.event.stop.color",
+                        "visible": { "setting": "feedback.event.stop.effect", "in": ["solid", "blink", "pulse"] }
+                      },
+                      {
+                        "id": "feedback.event.stop.speed",
+                        "type": "setting",
+                        "label": "Geschwindigkeit",
+                        "datatype": "int",
+                        "widget": "slider_spin",
+                        "bind": "feedback.event.stop.speed",
+                        "min": 10,
+                        "max": 100,
+                        "unit": "%",
+                        "visible": { "setting": "feedback.event.stop.effect", "in": ["blink", "pulse"] }
+                      },
+                      { "id": "feedback.event.stop.sound", "type": "setting", "label": "Signalton", "datatype": "choice", "bind": "feedback.event.stop.sound", "choices_from": "sound_files" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "client.history",
+            "type": "page",
+            "label": "Verlauf",
+            "children": [
+              { "id": "history.enabled", "type": "setting", "label": "Verlauf speichern", "datatype": "bool", "bind": "history.enabled" },
+              {
+                "id": "history.days",
+                "type": "setting",
+                "label": "Aufbewahrung",
+                "description": "Leer bedeutet: unbegrenzt.",
+                "datatype": "int",
+                "bind": "history.days",
+                "optional": true,
+                "min": 1,
+                "max": 365,
+                "unit": "Tage",
+                "enabled": { "setting": "history.enabled", "equals": true }
+              },
+              {
+                "id": "history.advanced",
+                "type": "collapsible",
+                "label": "Erweitert",
+                "children": [
+                  {
+                    "id": "history.export_path",
+                    "type": "setting",
+                    "label": "Exportdatei",
+                    "datatype": "path",
+                    "bind": "history.export_path",
+                    "options": { "mode": "save", "filter": "Textdateien (*.txt);;Alle Dateien (*)" }
+                  },
+                  {
+                    "id": "history.clear",
+                    "type": "action",
+                    "label": "Verlauf löschen",
+                    "confirm": "Den (simulierten) Verlauf wirklich löschen?",
+                    "action": { "adapter": "memory", "name": "clear_history" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "client.diagnostics",
+            "type": "page",
+            "label": "Diagnose",
+            "children": [
+              {
+                "id": "diagnostics.level",
+                "type": "setting",
+                "label": "Protokollstufe",
+                "datatype": "choice",
+                "bind": "diagnostics.level",
+                "choices": [ "debug", "info", "warning", "error" ]
+              },
+              {
+                "id": "diagnostics.notes",
+                "type": "setting",
+                "label": "Notizen",
+                "datatype": "string",
+                "bind": "diagnostics.notes",
+                "max_length": 500,
+                "options": { "multiline": true, "lines": 4 }
+              },
+              { "id": "diagnostics.logs", "type": "action", "label": "Protokoll öffnen", "action": "open_logs" },
+              { "id": "diagnostics.memory_status", "type": "info", "label": "Dummy", "source": { "adapter_status": "memory" } },
+              { "id": "diagnostics.http_status", "type": "info", "label": "Testserver", "source": { "adapter_status": "http" } },
+              { "id": "diagnostics.test_result", "type": "info", "label": "Letzter Mikrofontest", "source": { "action_result": "audio.mic_test" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "server",
+        "type": "tabs",
+        "label": "Server",
+        "options": { "position": "left" },
+        "children": [
+          {
+            "id": "server.connection_page",
+            "name": "connection",
+            "type": "page",
+            "label": "Verbindung",
+            "children": [
+              { "id": "server.status", "type": "info", "label": "Status", "source": { "adapter_status": "http" } },
+              {
+                "id": "server.connection",
+                "name": "target",
+                "type": "setting",
+                "label": "Testserver",
+                "description": "„Testen“ ändert nichts. Erst „Übernehmen & Verbinden“ wechselt die Verbindung.",
+                "datatype": "connection",
+                "bind": { "adapter": "connection", "key": "target" },
+                "choices_from": { "adapter": "connection", "list": "endpoints" },
+                "actions": {
+                  "test": { "adapter": "connection", "name": "test" },
+                  "apply": { "adapter": "connection", "name": "connect" }
+                },
+                "options": { "schemes": [ "http" ], "placeholder": "localhost:8765" }
+              },
+              {
+                "id": "server.display_name",
+                "type": "setting",
+                "label": "Anzeigename",
+                "datatype": "string",
+                "bind": { "adapter": "http", "key": "server.display_name" },
+                "min_length": 1
+              },
+              { "id": "server.uptime", "type": "info", "label": "Laufzeit in Sekunden", "source": { "value": { "adapter": "http", "key": "status.uptime" } } }
+            ]
+          },
+          {
+            "id": "server.session",
+            "type": "page",
+            "label": "Sitzung",
+            "children": [
+              {
+                "id": "session.recognition",
+                "type": "group",
+                "label": "Erkennung",
+                "enabled": { "adapter": "http", "status": "online" },
+                "children": [
+                  { "id": "session.language", "type": "setting", "label": "Sprache", "datatype": "choice", "bind": { "adapter": "http", "key": "session.language" } },
+                  { "id": "session.model", "type": "setting", "label": "Modell", "datatype": "choice", "bind": { "adapter": "http", "key": "session.model" }, "effect": "next_activation" },
+                  { "id": "session.timeout", "type": "setting", "label": "Zeitlimit", "datatype": "int", "bind": { "adapter": "http", "key": "session.timeout" }, "min": 1, "max": 600 }
+                ]
+              },
+              {
+                "id": "session.wake_word",
+                "type": "group",
+                "label": "Aktivierungswort",
+                "children": [
+                  { "id": "wake_word.enabled", "type": "setting", "label": "Aktivierungswort verwenden", "datatype": "bool", "widget": "switch", "bind": { "adapter": "http", "key": "wake_word.enabled" } },
+                  {
+                    "id": "wake_word.sensitivity",
+                    "type": "setting",
+                    "label": "Empfindlichkeit",
+                    "datatype": "float",
+                    "widget": "slider_spin",
+                    "bind": { "adapter": "http", "key": "wake_word.sensitivity" },
+                    "min": 0,
+                    "max": 1,
+                    "step": 0.05,
+                    "precision": 2,
+                    "effect": "next_activation",
+                    "enabled": { "setting": "wake_word.enabled", "equals": true }
+                  },
+                  {
+                    "id": "wake_word.words",
+                    "type": "setting",
+                    "label": "Wörter",
+                    "datatype": "multi_choice",
+                    "bind": { "adapter": "http", "key": "wake_word.words" },
+                    "options": { "lines": 3 },
+                    "visible": { "setting": "wake_word.enabled", "equals": true }
+                  },
+                  { "id": "session.activate", "type": "action", "label": "Nächste Aktivierung simulieren", "action": { "adapter": "http", "name": "activate" } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "server.administration",
+            "type": "page",
+            "label": "Verwaltung",
+            "children": [
+              {
+                "id": "administration.defaults",
+                "type": "protected_group",
+                "label": "Serverstandards",
+                "description": "Freigabe mit dem Dummy-Schlüssel aus dem Szenarienbereich des TestLabs.",
+                "auth": { "adapter": "http", "scope": "admin", "fields": [ { "name": "key", "label": "Admin-Schlüssel" } ] },
+                "children": [
+                  {
+                    "id": "defaults.vad_threshold",
+                    "type": "setting",
+                    "label": "VAD-Schwelle",
+                    "datatype": "float",
+                    "widget": "slider_spin",
+                    "bind": { "adapter": "http", "key": "defaults.vad_threshold" },
+                    "min": 0,
+                    "max": 1,
+                    "step": 0.05,
+                    "precision": 2
+                  },
+                  {
+                    "id": "defaults.noise_suppression",
+                    "type": "setting",
+                    "label": "Rauschunterdrückung",
+                    "datatype": "choice",
+                    "widget": "choice_buttons",
+                    "bind": { "adapter": "http", "key": "defaults.noise_suppression" },
+                    "choices": [
+                      { "value": "off", "label": "Aus" },
+                      { "value": "standard", "label": "Standard" },
+                      { "value": "high", "label": "Stark" }
+                    ]
+                  },
+                  { "id": "defaults.max_sessions", "type": "setting", "label": "Gleichzeitige Sitzungen", "datatype": "int", "bind": { "adapter": "http", "key": "defaults.max_sessions" } },
+                  { "id": "defaults.service_key", "type": "setting", "label": "Dienstschlüssel", "datatype": "secret", "bind": { "adapter": "http", "key": "defaults.service_key" }, "optional": true },
+                  {
+                    "id": "administration.danger",
+                    "type": "protected_group",
+                    "label": "Gefahrenbereich",
+                    "auth": {
+                      "adapter": "http",
+                      "scope": "superadmin",
+                      "fields": [ { "name": "user", "label": "Benutzer", "secret": false }, { "name": "key", "label": "Schlüssel" } ]
+                    },
+                    "children": [
+                      { "id": "danger.maintenance", "type": "setting", "label": "Wartungsmodus", "datatype": "bool", "widget": "switch", "bind": { "adapter": "http", "key": "danger.maintenance" } },
+                      {
+                        "id": "danger.factory_reset",
+                        "type": "action",
+                        "label": "Auf Werkseinstellungen zurücksetzen",
+                        "confirm": "Den Testserver wirklich auf Werkseinstellungen zurücksetzen?",
+                        "action": { "adapter": "http", "name": "factory_reset" }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "administration.operator",
+                "type": "protected_group",
+                "label": "Betrieb (externe Berechtigung)",
+                "auth": { "adapter": "http", "scope": "operator", "mode": "external" },
+                "children": [
+                  { "id": "operator.notice", "type": "setting", "label": "Hinweistext", "datatype": "string", "bind": { "adapter": "http", "key": "operator.notice" } }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "server.more",
+            "type": "page",
+            "label": "Weitere Parameter",
+            "children": [
+              {
+                "id": "server.catch_all",
+                "type": "group",
+                "label": "Vom Server beschrieben",
+                "description": "Parameter ohne eigene lokale Darstellung erscheinen automatisch hier.",
+                "catch_all": { "adapter": "http" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

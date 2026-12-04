@@ -1,0 +1,4 @@
+# Build-Werkzeuge für den Release-Build (ohne Build-Isolation, hash-gesperrt).
+# Neu erzeugen: uv pip compile --universal --generate-hashes --python-version 3.11 scripts/release-requirements.in -o scripts/release-requirements.txt
+build==1.6.1
+setuptools==84.2.1

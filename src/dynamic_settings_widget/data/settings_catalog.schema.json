@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dynamic-settings:catalog:1",
+  "title": "Dynamic Settings – fachlicher Katalog",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "format": {
+      "const": "dynamic-settings-catalog"
+    },
+    "adapters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "default_adapter": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "setting"
+              },
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "permission": {
+                "$ref": "#/$defs/scope"
+              },
+              "read_only": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "object"
+              },
+              "datatype": {
+                "enum": [
+                  "bool",
+                  "int",
+                  "float",
+                  "string",
+                  "secret",
+                  "color",
+                  "font",
+                  "path",
+                  "hotkey",
+                  "choice",
+                  "multi_choice",
+                  "connection"
+                ]
+              },
+              "bind": {
+                "$ref": "#/$defs/binding"
+              },
+              "default": true,
+              "choices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/option"
+                }
+              },
+              "choices_from": {
+                "$ref": "#/$defs/choicesSource"
+              },
+              "apply": {
+                "enum": [
+                  "manual",
+                  "immediate",
+                  "explicit"
+                ]
+              },
+              "effect": {
+                "type": "string"
+              },
+              "optional": {
+                "type": "boolean"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "step": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "precision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              },
+              "unit": {
+                "type": "string"
+              },
+              "min_length": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_length": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "pattern": {
+                "type": "string",
+                "format": "regex"
+              },
+              "min_items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "alpha": {
+                "type": "boolean"
+              },
+              "actions": {
+                "type": "object",
+                "properties": {
+                  "test": {
+                    "$ref": "#/$defs/action"
+                  },
+                  "apply": {
+                    "$ref": "#/$defs/action"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "type",
+              "datatype",
+              "bind"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "action"
+              },
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "permission": {
+                "$ref": "#/$defs/scope"
+              },
+              "read_only": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "object"
+              },
+              "action": {
+                "$ref": "#/$defs/action"
+              },
+              "confirm": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "info"
+              },
+              "label": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "permission": {
+                "$ref": "#/$defs/scope"
+              },
+              "read_only": {
+                "type": "boolean"
+              },
+              "options": {
+                "type": "object"
+              },
+              "text": {
+                "type": "string"
+              },
+              "source": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 1,
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/binding"
+                  },
+                  "adapter_status": {
+                    "type": "string"
+                  },
+                  "action_result": {
+                    "$ref": "#/$defs/id"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]*$"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "scope"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "binding": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "key"
+          ],
+          "properties": {
+            "adapter": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "choicesSource": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "list"
+          ],
+          "properties": {
+            "adapter": {
+              "type": "string"
+            },
+            "list": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "adapter": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "params": {
+              "type": "object"
+            },
+            "params_from": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    "option": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/scalar"
+            },
+            "label": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "available": {
+              "type": "boolean"
+            },
+            "unavailable_reason": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

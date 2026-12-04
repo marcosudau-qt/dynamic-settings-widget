@@ -1,0 +1,23 @@
+{
+  "format": "dynamic-settings-catalog",
+  "version": 1,
+  "adapters": {
+    "app": "Anwendung"
+  },
+  "default_adapter": "app",
+  "entries": {
+    "reading.lines": {
+      "type": "setting",
+      "datatype": "int",
+      "bind": "reading.lines",
+      "label": "Sichtbare Zeilen",
+      "default": 12,
+      "min": 3,
+      "max": 60
+    },
+    "reading.hint": {
+      "type": "info",
+      "text": "Die Zeilenzahl gilt für die Leseansicht."
+    }
+  }
+}

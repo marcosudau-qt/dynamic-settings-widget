@@ -1,0 +1,1930 @@
+{
+  "format": "dynamic-settings-catalog",
+  "version": 1,
+  "adapters": {
+    "memory": "Offline-Demo"
+  },
+  "default_adapter": "memory",
+  "entries": {
+    "local.text_injection.append_space": {
+      "label": "Leerzeichen anhängen",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.text_injection.append_space",
+      "default": true,
+      "description": "Hängt nach jedem finalen Segment ein Leerzeichen an.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.clipboard.restore_previous": {
+      "label": "Zwischenablage wiederherstellen",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.clipboard.restore_previous",
+      "default": false,
+      "description": "Stellt vorherigen Clipboard-Inhalt nach dem Einfügen wieder her.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.history.persistent.max_entries": {
+      "label": "Maximale Verlaufseinträge",
+      "type": "setting",
+      "datatype": "int",
+      "bind": "local.history.persistent.max_entries",
+      "default": 100,
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "description": "0 deaktiviert das Anzahl-Limit.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.level": {
+      "label": "Loglevel",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "local.logging.level",
+      "default": "INFO",
+      "choices": [
+        {
+          "label": "DEBUG",
+          "value": "DEBUG"
+        },
+        {
+          "label": "INFO",
+          "value": "INFO"
+        },
+        {
+          "label": "WARNING",
+          "value": "WARNING"
+        },
+        {
+          "label": "ERROR",
+          "value": "ERROR"
+        }
+      ],
+      "description": "Anwendungsweiter Mindest-Loglevel.",
+      "effect": "app_restart",
+      "read_only": false
+    },
+    "local.audio.device": {
+      "label": "Mikrofon",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "local.audio.device",
+      "default": "default",
+      "choices": [
+        {
+          "value": "default",
+          "label": "Systemstandard"
+        },
+        {
+          "value": "mic-1",
+          "label": "Testgerät (simuliert)"
+        }
+      ],
+      "description": "Statische Eingabegeräteauswahl.",
+      "effect": "audio_restart",
+      "read_only": false
+    },
+    "local.audio.sample_rate": {
+      "label": "Samplerate",
+      "type": "setting",
+      "datatype": "int",
+      "bind": "local.audio.sample_rate",
+      "default": 16000,
+      "min": 8000,
+      "max": 192000,
+      "step": 1000,
+      "description": "Bevorzugte Audio-Samplerate.",
+      "effect": "audio_restart",
+      "read_only": false
+    },
+    "local.overlay.enabled": {
+      "label": "Overlay anzeigen",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.overlay.enabled",
+      "default": true,
+      "description": "Passives Transkript-Overlay aktivieren.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.overlay.show_realtime_text": {
+      "label": "Realtime-Text anzeigen",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.overlay.show_realtime_text",
+      "default": true,
+      "description": "Zeigt unverbindliche Zwischentexte ausschließlich visuell.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.overlay.position": {
+      "label": "Position",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "local.overlay.position",
+      "default": "bottom_center",
+      "choices": [
+        {
+          "label": "bottom_center",
+          "value": "bottom_center"
+        },
+        {
+          "label": "top_right",
+          "value": "top_right"
+        },
+        {
+          "label": "top_left",
+          "value": "top_left"
+        },
+        {
+          "label": "bottom_right",
+          "value": "bottom_right"
+        },
+        {
+          "label": "bottom_left",
+          "value": "bottom_left"
+        }
+      ],
+      "description": "Position des passiven Overlays.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.overlay.opacity": {
+      "label": "Deckkraft",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "local.overlay.opacity",
+      "default": 0.85,
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05,
+      "description": "Deckkraft des Overlays.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.overlay.font_size": {
+      "label": "Schriftgröße",
+      "type": "setting",
+      "datatype": "int",
+      "bind": "local.overlay.font_size",
+      "default": 14,
+      "min": 6,
+      "max": 72,
+      "step": 1,
+      "description": "Schriftgröße in Punkten.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.overlay.font_family": {
+      "label": "Schriftart",
+      "type": "setting",
+      "datatype": "font",
+      "bind": "local.overlay.font_family",
+      "default": null,
+      "optional": true,
+      "description": "Optionale installierte Schriftfamilie; leer verwendet den Qt-Standard.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.overlay.background_color": {
+      "label": "Hintergrundfarbe",
+      "type": "setting",
+      "datatype": "color",
+      "bind": "local.overlay.background_color",
+      "default": "#20242a",
+      "description": "Farbe im Format #RRGGBB.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.overlay.text_color": {
+      "label": "Schriftfarbe",
+      "type": "setting",
+      "datatype": "color",
+      "bind": "local.overlay.text_color",
+      "default": "#ffffff",
+      "description": "Farbe im Format #RRGGBB.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.sounds_enabled": {
+      "label": "Sounds",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.feedback.sounds_enabled",
+      "default": false,
+      "description": "Optionale nicht blockierende Tonsignale.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.wake_word_sound": {
+      "label": "Wake-Word-Sound",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.wake_word_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zu einem Soundasset.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.start_sound": {
+      "label": "Startsound",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.start_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zu einem Soundasset.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.stop_sound": {
+      "label": "Stopsound",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.stop_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zu einem Soundasset.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.complete_sound": {
+      "label": "Abschlusssound",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.complete_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zu einem Soundasset.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.cancel_sound": {
+      "label": "Abbruchsound",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.cancel_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zu einem Soundasset.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.warning_sound": {
+      "label": "Warnsound",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.warning_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zu einem Soundasset.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.error_sound": {
+      "label": "Fehlersound",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.error_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zu einem Soundasset.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.feedback.timeout_tick_sound": {
+      "label": "Timeout-Ticken",
+      "type": "setting",
+      "datatype": "string",
+      "bind": "local.feedback.timeout_tick_sound",
+      "default": null,
+      "optional": true,
+      "description": "Lokaler Pfad zum Tickton für die Diktatfenster-Vorwarnung.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.led.enabled": {
+      "label": "ReSpeaker-LED",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.led.enabled",
+      "default": true,
+      "description": "LED-Ring des XVF3800 automatisch verwenden.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.led.sink": {
+      "label": "LED-Ausgabe",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "local.led.sink",
+      "default": "respeaker",
+      "choices": [
+        {
+          "label": "ReSpeaker",
+          "value": "respeaker"
+        },
+        {
+          "label": "Simulator",
+          "value": "simulator"
+        },
+        {
+          "label": "Keine",
+          "value": "null"
+        }
+      ],
+      "description": "Hardware-Ring, Simulatorfenster (Zusatzpaket) oder keine Ausgabe.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.led.brightness": {
+      "label": "LED-Helligkeit",
+      "type": "setting",
+      "datatype": "int",
+      "bind": "local.led.brightness",
+      "default": 64,
+      "min": 0,
+      "max": 255,
+      "step": 1,
+      "description": "Helligkeit von 0 bis 255.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.enabled": {
+      "label": "Diagnose-Logging",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.logging.observability.enabled",
+      "default": true,
+      "description": "Erfasst Client- und Serverereignisse in der lokalen Diagnosehistorie. Der bestehende client.log-Weg bleibt davon unberührt.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.level": {
+      "label": "Diagnose-Loglevel",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "local.logging.observability.level",
+      "default": "INFO",
+      "choices": [
+        {
+          "label": "DEBUG",
+          "value": "DEBUG"
+        },
+        {
+          "label": "INFO",
+          "value": "INFO"
+        },
+        {
+          "label": "WARNING",
+          "value": "WARNING"
+        },
+        {
+          "label": "ERROR",
+          "value": "ERROR"
+        },
+        {
+          "label": "CRITICAL",
+          "value": "CRITICAL"
+        }
+      ],
+      "description": "Mindestlevel für die Diagnosehistorie. Gilt gleichermaßen für Python-Logzeilen und strukturierte Ereignisse.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.store_enabled": {
+      "label": "Lokale Datenbank verwenden",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.logging.observability.store_enabled",
+      "default": true,
+      "description": "Schreibt die Diagnosehistorie in eine lokale SQLite-Datei. Die Änderung wirkt erst nach einem Neustart der Anwendung.",
+      "effect": "app_restart",
+      "read_only": false
+    },
+    "local.logging.observability.retention_days": {
+      "label": "Aufbewahrung",
+      "type": "setting",
+      "datatype": "int",
+      "bind": "local.logging.observability.retention_days",
+      "default": 14,
+      "min": 0,
+      "max": 3650,
+      "step": 1,
+      "unit": "Tage",
+      "description": "Löscht Einträge, die älter sind. 0 deaktiviert die Altersgrenze.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.max_entries": {
+      "label": "Maximale Einträge",
+      "type": "setting",
+      "datatype": "int",
+      "bind": "local.logging.observability.max_entries",
+      "default": 200000,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000,
+      "description": "Obergrenze der gespeicherten Einträge. 0 deaktiviert die Anzahlgrenze. Beide Grenzen wirken; die erste greifende gewinnt.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.file_sink_enabled": {
+      "label": "Zusätzliche JSONL-Datei",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.logging.observability.file_sink_enabled",
+      "default": false,
+      "description": "Schreibt jeden Eintrag zusätzlich als eine Zeile JSON in eine tagesrotierende Datei.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.file_sink_dir": {
+      "label": "Verzeichnis",
+      "type": "setting",
+      "datatype": "path",
+      "bind": "local.logging.observability.file_sink_dir",
+      "default": null,
+      "optional": true,
+      "description": "Leer verwendet <Logverzeichnis>/observability. Nur Pfade innerhalb des Benutzerprofils sind zulässig.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.store_transcription_content": {
+      "label": "Transkripttexte speichern",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.logging.observability.store_transcription_content",
+      "default": false,
+      "description": "Speichert Transkripttexte in der Diagnosehistorie — betrifft auch technische Logzeilen. Ohne diese Option bleibt nur die Zeichenzahl erhalten.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "local.logging.observability.store_raw_payload": {
+      "label": "Server-Rohdaten speichern",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "local.logging.observability.store_raw_payload",
+      "default": true,
+      "description": "Speichert den Rohpayload eingehender Serverereignisse. Gilt nicht für den Channel performance.",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.primary_key": {
+      "label": "Primärer Hotkey",
+      "type": "setting",
+      "datatype": "hotkey",
+      "bind": "control.primary_key",
+      "default": "Ctrl+Shift+Space",
+      "optional": true,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.primary_action": {
+      "label": "Primäre Aktion",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "control.primary_action",
+      "default": "refresh",
+      "choices": [
+        {
+          "value": "refresh",
+          "label": "Refresh"
+        },
+        {
+          "value": "finish",
+          "label": "Fertigstellen"
+        },
+        {
+          "value": "cancel",
+          "label": "Abbrechen"
+        },
+        {
+          "value": "none",
+          "label": "Keine"
+        }
+      ],
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.secondary_key": {
+      "label": "Sekundärer Hotkey",
+      "type": "setting",
+      "datatype": "hotkey",
+      "bind": "control.secondary_key",
+      "default": null,
+      "optional": true,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.secondary_action": {
+      "label": "Sekundäre Aktion",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "control.secondary_action",
+      "default": "finish",
+      "choices": [
+        {
+          "value": "refresh",
+          "label": "Refresh"
+        },
+        {
+          "value": "finish",
+          "label": "Fertigstellen"
+        },
+        {
+          "value": "cancel",
+          "label": "Abbrechen"
+        },
+        {
+          "value": "none",
+          "label": "Keine"
+        }
+      ],
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.wake_pause_key": {
+      "label": "Wake-Pause-Hotkey",
+      "type": "setting",
+      "datatype": "hotkey",
+      "bind": "control.wake_pause_key",
+      "default": null,
+      "optional": true,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.reinsert_last_key": {
+      "label": "Letztes Transkript einfügen",
+      "type": "setting",
+      "datatype": "hotkey",
+      "bind": "control.reinsert_last_key",
+      "default": "Ctrl+Alt+Space",
+      "optional": true,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.overlay_toggle_key": {
+      "label": "Overlay umschalten",
+      "type": "setting",
+      "datatype": "hotkey",
+      "bind": "control.overlay_toggle_key",
+      "default": null,
+      "optional": true,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "control.enabled": {
+      "label": "Globale Hotkeys",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "control.enabled",
+      "default": true,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "profile.manual": {
+      "label": "Manueller Trigger",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "profile.manual",
+      "default": true,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "profile.wake_word": {
+      "label": "Wake-Word-Trigger",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "profile.wake_word",
+      "default": false,
+      "description": "",
+      "effect": "immediate",
+      "read_only": false
+    },
+    "session.activation.initialSpeechTimeoutMs": {
+      "label": "Warten auf erste Sprache",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.activation.initialSpeechTimeoutMs",
+      "default": 15.0,
+      "min": 0.1,
+      "max": 3600.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Wartezeit auf die erste Sprache einer neuen Activation.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.activation.initialSpeechTimeoutMs": {
+      "label": "Warten auf erste Sprache",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.activation.initialSpeechTimeoutMs",
+      "default": 15.0,
+      "min": 0.1,
+      "max": 3600.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Wartezeit auf die erste Sprache einer neuen Activation.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.activation.followupTimeoutMs": {
+      "label": "Nachsprechfenster",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.activation.followupTimeoutMs",
+      "default": 3.0,
+      "min": 0.1,
+      "max": 60.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Nachfragefenster nach einem beendeten Segment derselben Activation.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.activation.followupTimeoutMs": {
+      "label": "Nachsprechfenster",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.activation.followupTimeoutMs",
+      "default": 3.0,
+      "min": 0.1,
+      "max": 60.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Nachfragefenster nach einem beendeten Segment derselben Activation.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.activation.segmentWatchdogInitialMs": {
+      "label": "Aufnahme-Watchdog",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.activation.segmentWatchdogInitialMs",
+      "default": 600.0,
+      "min": 60.0,
+      "max": 3600.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Segment-Watchdog-Deadline beim Segmentstart.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.activation.segmentWatchdogInitialMs": {
+      "label": "Aufnahme-Watchdog",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.activation.segmentWatchdogInitialMs",
+      "default": 600.0,
+      "min": 60.0,
+      "max": 3600.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Segment-Watchdog-Deadline beim Segmentstart.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.activation.segmentWatchdogRefreshMs": {
+      "label": "Watchdog nach Refresh",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.activation.segmentWatchdogRefreshMs",
+      "default": 180.0,
+      "min": 30.0,
+      "max": 600.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Mindest-Restzeit, die ein Refresh in `segment_active` sichert.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.activation.segmentWatchdogRefreshMs": {
+      "label": "Watchdog nach Refresh",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.activation.segmentWatchdogRefreshMs",
+      "default": 180.0,
+      "min": 30.0,
+      "max": 600.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Mindest-Restzeit, die ein Refresh in `segment_active` sichert.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.activation.segmentWatchdogWarningMs": {
+      "label": "Watchdog-Vorwarnung",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.activation.segmentWatchdogWarningMs",
+      "default": 30.0,
+      "min": 5.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Vorwarnzeit vor dem Watchdog-Ablauf. Muss kleiner sein als die jeweils wirksame Watchdog-Frist.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.activation.segmentWatchdogWarningMs": {
+      "label": "Watchdog-Vorwarnung",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.activation.segmentWatchdogWarningMs",
+      "default": 30.0,
+      "min": 5.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Vorwarnzeit vor dem Watchdog-Ablauf. Muss kleiner sein als die jeweils wirksame Watchdog-Frist.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.activation.closingRecoveryTimeoutMs": {
+      "label": "Recoveryfrist",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.activation.closingRecoveryTimeoutMs",
+      "default": 5.0,
+      "min": 1.0,
+      "max": 30.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Recoveryfrist in `closing_input`.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.activation.closingRecoveryTimeoutMs": {
+      "label": "Recoveryfrist",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.activation.closingRecoveryTimeoutMs",
+      "default": 5.0,
+      "min": 1.0,
+      "max": 30.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Recoveryfrist in `closing_input`.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.wakeWord.sensitivity": {
+      "label": "Empfindlichkeit",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.wakeWord.sensitivity",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Gemeinsame Wake-Word-Empfindlichkeit der Session. Der Server validiert und veröffentlicht den tatsächlich aufgelösten Wert; die Detection selbst gehört AP-SRV-060.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.wakeWord.sensitivity": {
+      "label": "Empfindlichkeit",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.wakeWord.sensitivity",
+      "default": 0.5,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Gemeinsame Wake-Word-Empfindlichkeit der Session. Der Server validiert und veröffentlicht den tatsächlich aufgelösten Wert; die Detection selbst gehört AP-SRV-060.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.wakeWord.selection": {
+      "label": "Wake-Word-Auswahl",
+      "choices_from": "wakewords",
+      "type": "setting",
+      "datatype": "multi_choice",
+      "bind": "session.wakeWord.selection",
+      "default": [],
+      "description": "Kanonische IDs der für die Session gewählten Wake Words. Wirkt auf neu aufgebaute Sessions; die atomare Admission gehört AP-SRV-060.",
+      "effect": "next_session",
+      "read_only": false
+    },
+    "session.runtimeSuppression.manual": {
+      "label": "Manuell unterdrückt",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "session.runtimeSuppression.manual",
+      "default": false,
+      "description": "Laufzeit-Unterdrückung der manuellen Triggerquelle. Die Schreibautorität bleibt `trigger_suppression.set`. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "live",
+      "read_only": true
+    },
+    "session.runtimeSuppression.wakeWord": {
+      "label": "Wake Word unterdrückt",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "session.runtimeSuppression.wakeWord",
+      "default": false,
+      "description": "Laufzeit-Unterdrückung der Wake-Word-Quelle. Die Schreibautorität bleibt `trigger_suppression.set`. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "live",
+      "read_only": true
+    },
+    "session.wakeWord.minConsecutivePredictionFrames": {
+      "label": "Prediction-Frames",
+      "type": "setting",
+      "datatype": "int",
+      "bind": "session.wakeWord.minConsecutivePredictionFrames",
+      "default": 1,
+      "min": 1,
+      "unit": "predictionFrames",
+      "description": "Mindestanzahl aufeinanderfolgender OpenWakeWord-Prediction-Frames mit Score >= wakeWord.sensitivity, bevor ein Trefferbereich qualifiziert. Gezaehlt werden nur echte neue Prediction-Frames, keine Recorderchunks und kein intern wiederholter Score. Default 1 ist ein neutraler Startwert, KEINE Aussage, dass 1 empirisch optimal ist; die Kalibrierung (WW-18) erfordert reale positive Wake-Word-Aufnahmen und ist derzeit EVIDENCE_BLOCKED.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.wakeWord.minConsecutivePredictionFrames": {
+      "label": "Prediction-Frames",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "admin.wakeWord.minConsecutivePredictionFrames",
+      "default": 1,
+      "min": 1,
+      "unit": "predictionFrames",
+      "description": "Mindestanzahl aufeinanderfolgender OpenWakeWord-Prediction-Frames mit Score >= wakeWord.sensitivity, bevor ein Trefferbereich qualifiziert. Gezaehlt werden nur echte neue Prediction-Frames, keine Recorderchunks und kein intern wiederholter Score. Default 1 ist ein neutraler Startwert, KEINE Aussage, dass 1 empirisch optimal ist; die Kalibrierung (WW-18) erfordert reale positive Wake-Word-Aufnahmen und ist derzeit EVIDENCE_BLOCKED.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.wakeWord.cooldownMs": {
+      "label": "Cooldown",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.wakeWord.cooldownMs",
+      "default": 0.0,
+      "min": 0.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Expliziter Operator-Cooldown nach einem akzeptierten Wake-Hit. Er ist NICHT die interne Gruppierung desselben Trefferbereichs - die leistet der WakeHitTracker ohne Timer - und bleibt bewusst auch nach dem sicheren Eingabeschluss wirksam. Default 0 = kein zusaetzlicher Cooldown. ACHTUNG: Der kalibrierte Betriebswert (WW-18) erfordert reale positive Wake-Word-Aufnahmen und ist derzeit EVIDENCE_BLOCKED.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.wakeWord.cooldownMs": {
+      "label": "Cooldown",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.wakeWord.cooldownMs",
+      "default": 0.0,
+      "min": 0.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Expliziter Operator-Cooldown nach einem akzeptierten Wake-Hit. Er ist NICHT die interne Gruppierung desselben Trefferbereichs - die leistet der WakeHitTracker ohne Timer - und bleibt bewusst auch nach dem sicheren Eingabeschluss wirksam. Default 0 = kein zusaetzlicher Cooldown. ACHTUNG: Der kalibrierte Betriebswert (WW-18) erfordert reale positive Wake-Word-Aufnahmen und ist derzeit EVIDENCE_BLOCKED.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.wakeWord.preRollMs": {
+      "label": "Audio-Vorlauf",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.wakeWord.preRollMs",
+      "default": 0.0,
+      "min": 0.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Nutzsprachen-Pre-Roll vor dem operationalen Nullpunkt. Der Nullpunkt ist die Trailing Edge des gewonnenen qualifizierten Wake-Hits und eine bewusste serverseitige Produktdefinition. 0 ms gibt das Audio genau am Nullpunkt frei. Es gibt keine aus dem Classifier-Receptive-Field abgeleitete Obergrenze; die tatsaechliche Grenze ist die real vorgehaltene Audiohistorie, gegen die zur Laufzeit geclampt wird. Der kalibrierte Betriebswert (WW-19) erfordert reale positive Wake-Word-Aufnahmen und ist derzeit EVIDENCE_BLOCKED.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.wakeWord.preRollMs": {
+      "label": "Audio-Vorlauf",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.wakeWord.preRollMs",
+      "default": 0.0,
+      "min": 0.0,
+      "unit": "s",
+      "step": 0.001,
+      "precision": 3,
+      "description": "Nutzsprachen-Pre-Roll vor dem operationalen Nullpunkt. Der Nullpunkt ist die Trailing Edge des gewonnenen qualifizierten Wake-Hits und eine bewusste serverseitige Produktdefinition. 0 ms gibt das Audio genau am Nullpunkt frei. Es gibt keine aus dem Classifier-Receptive-Field abgeleitete Obergrenze; die tatsaechliche Grenze ist die real vorgehaltene Audiohistorie, gegen die zur Laufzeit geclampt wird. Der kalibrierte Betriebswert (WW-19) erfordert reale positive Wake-Word-Aufnahmen und ist derzeit EVIDENCE_BLOCKED.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.wakeWord.detectorGain": {
+      "label": "Detector-Gain",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.wakeWord.detectorGain",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 3.0,
+      "description": "Linearer Gain ausschliesslich auf einer PCM-Kopie fuer die Wake-Inferenz. Das Originalaudio fuer Aufnahme, Transkription und Audiohistorie bleibt unveraendert; die Kopie wird saettigend auf int16 geclippt.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "admin.wakeWord.detectorGain": {
+      "label": "Detector-Gain",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.wakeWord.detectorGain",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 3.0,
+      "description": "Linearer Gain ausschliesslich auf einer PCM-Kopie fuer die Wake-Inferenz. Das Originalaudio fuer Aufnahme, Transkription und Audiohistorie bleibt unveraendert; die Kopie wird saettigend auf int16 geclippt.",
+      "effect": "next_activation",
+      "read_only": false
+    },
+    "session.wakeWord.noiseSuppressionEnabled": {
+      "label": "Rauschunterdrückung",
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "session.wakeWord.noiseSuppressionEnabled",
+      "default": false,
+      "description": "Aktiviert die vorhandene OpenWakeWord/Speex-Rauschunterdrueckung der Wake-Inferenz. Sie wirkt beim Aufbau der Engine und damit auf neu aufgebaute Sessions. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "next_session",
+      "read_only": true
+    },
+    "admin.wakeWord.noiseSuppressionEnabled": {
+      "label": "Rauschunterdrückung",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "admin.wakeWord.noiseSuppressionEnabled",
+      "default": false,
+      "description": "Aktiviert die vorhandene OpenWakeWord/Speex-Rauschunterdrueckung der Wake-Inferenz. Sie wirkt beim Aufbau der Engine und damit auf neu aufgebaute Sessions.",
+      "effect": "next_session",
+      "read_only": false
+    },
+    "session.wakeWord.vadThreshold": {
+      "label": "Wake-VAD-Schwelle",
+      "type": "setting",
+      "datatype": "float",
+      "bind": "session.wakeWord.vadThreshold",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Schwelle des OpenWakeWord-internen VAD-Gates vor der Wake-Inferenz; 0.0 deaktiviert es. Das ist der dem Detector vorgeschaltete Wake-VAD ausserhalb einer Activation und eroeffnet keinen zweiten Betriebsstrang: innerhalb einer Activation gilt weiterhin die bestehende Speech-/Transkriptionslogik. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "next_session",
+      "read_only": true
+    },
+    "admin.wakeWord.vadThreshold": {
+      "label": "Wake-VAD-Schwelle",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "admin.wakeWord.vadThreshold",
+      "default": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "description": "Schwelle des OpenWakeWord-internen VAD-Gates vor der Wake-Inferenz; 0.0 deaktiviert es. Das ist der dem Detector vorgeschaltete Wake-VAD ausserhalb einer Activation und eroeffnet keinen zweiten Betriebsstrang: innerhalb einer Activation gilt weiterhin die bestehende Speech-/Transkriptionslogik.",
+      "effect": "next_session",
+      "read_only": false
+    },
+    "admin.wakeWord.inferenceBackend": {
+      "label": "Wake-Inferenzbackend",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "admin.wakeWord.inferenceBackend",
+      "default": "auto",
+      "choices": [
+        "auto",
+        "onnx",
+        "tflite"
+      ],
+      "description": "Gemeinsames Inference-Backend der Wake-Engine. 'auto' bevorzugt ONNX unter Windows und TFLite/LiteRT unter Linux und faellt fuer die GESAMTE ausgewaehlte Wake-Word-Menge auf das jeweils andere Backend zurueck. 'onnx' und 'tflite' erlauben ausschliesslich dieses Backend - ohne stillen Wechsel. Eine Live-Engine verwendet immer genau ein gemeinsames Backend fuer alle ausgewaehlten Wake Words.",
+      "effect": "next_session",
+      "read_only": false
+    },
+    "admin.wakeWord.globalDisabledIds": {
+      "label": "Global gesperrte Wake Words",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "choices_from": "wakewords",
+      "type": "setting",
+      "datatype": "multi_choice",
+      "bind": "admin.wakeWord.globalDisabledIds",
+      "default": [],
+      "description": "Global deaktivierte Wake-Word-Katalog-IDs. Wirkt auf neue Sessions; der Katalog selbst gehört AP-SRV-060.",
+      "effect": "next_session",
+      "read_only": false
+    },
+    "admin.kroko.forceCommunity": {
+      "label": "Community-Modus erzwingen",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "admin.kroko.forceCommunity",
+      "default": false,
+      "description": "Serverweiter Betreiberwunsch: nur Community-Modelle verwenden, keine Lizenzprüfung durchführen und keine Pro-Freigabe erteilen. Wirkt sofort und invalidiert eine bestehende Pro-Freigabe; der flüchtige Lizenzstatus wird neu bewertet. Persistiert als Betreiberabsicht; weder Keys noch Lizenzstatus werden je persistiert. Die Demo zeigt diesen Wert schreibgeschützt.",
+      "effect": "live",
+      "read_only": true
+    },
+    "server.transcription_engine": {
+      "label": "Finale Engine",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "server.transcription_engine",
+      "default": "faster_whisper",
+      "choices": [
+        {
+          "value": "faster_whisper",
+          "label": "Faster Whisper"
+        },
+        {
+          "value": "kroko_onnx",
+          "label": "Kroko ONNX"
+        }
+      ],
+      "description": "Originaler Serverparameter: transcription_engine; Demo mit Quellstandard.",
+      "effect": "explicit_operation",
+      "read_only": false
+    },
+    "server.model": {
+      "label": "Finales Modell",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "choices_from": "final_models",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "server.model",
+      "default": "faster-whisper-small",
+      "description": "Originaler Serverparameter: model; Demo mit Quellstandard.",
+      "effect": "explicit_operation",
+      "read_only": false
+    },
+    "server.use_main_model_for_realtime": {
+      "label": "Finales Modell für Realtime",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.use_main_model_for_realtime",
+      "default": false,
+      "description": "Originaler Serverparameter: use_main_model_for_realtime; Demo mit Quellstandard.",
+      "effect": "explicit_operation",
+      "read_only": false
+    },
+    "server.realtime_transcription_engine": {
+      "label": "Realtime-Engine",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "server.realtime_transcription_engine",
+      "default": "kroko_onnx",
+      "choices": [
+        {
+          "value": "faster_whisper",
+          "label": "Faster Whisper"
+        },
+        {
+          "value": "kroko_onnx",
+          "label": "Kroko ONNX"
+        }
+      ],
+      "description": "Originaler Serverparameter: realtime_transcription_engine; Demo mit Quellstandard.",
+      "effect": "explicit_operation",
+      "read_only": false
+    },
+    "server.realtime_model": {
+      "label": "Realtime-Modell",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "choices_from": "realtime_models",
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "server.realtime_model",
+      "default": "kroko-de-community-64-l",
+      "description": "Originaler Serverparameter: realtime_model; Demo mit Quellstandard.",
+      "effect": "explicit_operation",
+      "read_only": false
+    },
+    "server.language": {
+      "label": "Sprache",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "string",
+      "bind": "server.language",
+      "default": "de",
+      "description": "Originaler Serverparameter: language; Demo mit Quellstandard.",
+      "effect": "explicit_operation",
+      "read_only": false
+    },
+    "server.model_idle_unload_enabled": {
+      "label": "Automatisch entladen",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.model_idle_unload_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: model_idle_unload_enabled; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.model_idle_timeout_seconds": {
+      "label": "Inaktivitätsfrist (s)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "server.model_idle_timeout_seconds",
+      "default": 3600.0,
+      "min": 1,
+      "description": "Originaler Serverparameter: model_idle_timeout_seconds; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.model_memory_policy_enabled": {
+      "label": "CPU-Speicherpolicy",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.model_memory_policy_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: model_memory_policy_enabled; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.allow_two_medium_models": {
+      "label": "Zwei Medium-Modelle erlauben",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.allow_two_medium_models",
+      "default": true,
+      "description": "Originaler Serverparameter: allow_two_medium_models; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.max_sessions": {
+      "label": "Maximale Sessions",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.max_sessions",
+      "default": 4,
+      "min": 1,
+      "description": "Originaler Serverparameter: max_sessions; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.max_active_speakers": {
+      "label": "Maximale aktive Sprecher",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.max_active_speakers",
+      "default": 4,
+      "min": 1,
+      "description": "Originaler Serverparameter: max_active_speakers; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.max_audio_packet_bytes": {
+      "label": "Maximale Audiopaketgröße (Byte)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.max_audio_packet_bytes",
+      "default": 524288,
+      "min": 1,
+      "description": "Originaler Serverparameter: max_audio_packet_bytes; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.max_final_queue_depth_per_session": {
+      "label": "Final-Queue je Session",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.max_final_queue_depth_per_session",
+      "default": 8,
+      "min": 1,
+      "description": "Originaler Serverparameter: max_final_queue_depth_per_session; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.max_global_inference_queue_depth": {
+      "label": "Globale Inferenz-Queue",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.max_global_inference_queue_depth",
+      "default": 64,
+      "min": 1,
+      "description": "Originaler Serverparameter: max_global_inference_queue_depth; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.max_audio_queue_seconds_per_session": {
+      "label": "Audio-Queue je Session (s)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "float",
+      "bind": "server.max_audio_queue_seconds_per_session",
+      "default": 30.0,
+      "description": "Originaler Serverparameter: max_audio_queue_seconds_per_session; Demo mit Quellstandard.",
+      "effect": "next_session",
+      "read_only": false
+    },
+    "server.max_realtime_queue_age_ms": {
+      "label": "Maximales Realtime-Queue-Alter (ms)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.max_realtime_queue_age_ms",
+      "default": 1500,
+      "description": "Originaler Serverparameter: max_realtime_queue_age_ms; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.log_level": {
+      "label": "Server-Loglevel",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "choice",
+      "bind": "server.log_level",
+      "default": "INFO",
+      "choices": [
+        "DEBUG",
+        "INFO",
+        "WARNING",
+        "ERROR",
+        "CRITICAL"
+      ],
+      "description": "Originaler Serverparameter: log_level; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.request_logging_enabled": {
+      "label": "Audit/Request – Logging aktiv",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.request_logging_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: request_logging_enabled; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.request_log_stdout": {
+      "label": "Audit/Request – Standardausgabe",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.request_log_stdout",
+      "default": true,
+      "description": "Originaler Serverparameter: request_log_stdout; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.request_log_max_bytes": {
+      "label": "Audit/Request – Dateigröße (Byte)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.request_log_max_bytes",
+      "default": 10485760,
+      "min": 1,
+      "description": "Originaler Serverparameter: request_log_max_bytes; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.request_log_backup_count": {
+      "label": "Audit/Request – Backups",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.request_log_backup_count",
+      "default": 12,
+      "min": 0,
+      "description": "Originaler Serverparameter: request_log_backup_count; Demo mit Quellstandard. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "live",
+      "read_only": true
+    },
+    "server.request_log_retention_days": {
+      "label": "Audit/Request – Aufbewahrung (Tage)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.request_log_retention_days",
+      "default": 0,
+      "min": 0,
+      "description": "Originaler Serverparameter: request_log_retention_days; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.performance_logging_enabled": {
+      "label": "Performance – Logging aktiv",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.performance_logging_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: performance_logging_enabled; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.performance_log_stdout": {
+      "label": "Performance – Standardausgabe",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.performance_log_stdout",
+      "default": true,
+      "description": "Originaler Serverparameter: performance_log_stdout; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.performance_log_max_bytes": {
+      "label": "Performance – Dateigröße (Byte)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.performance_log_max_bytes",
+      "default": 10485760,
+      "min": 1,
+      "description": "Originaler Serverparameter: performance_log_max_bytes; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.performance_log_backup_count": {
+      "label": "Performance – Backups",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.performance_log_backup_count",
+      "default": 12,
+      "min": 0,
+      "description": "Originaler Serverparameter: performance_log_backup_count; Demo mit Quellstandard. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "live",
+      "read_only": true
+    },
+    "server.performance_log_retention_days": {
+      "label": "Performance – Aufbewahrung (Tage)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.performance_log_retention_days",
+      "default": 0,
+      "min": 0,
+      "description": "Originaler Serverparameter: performance_log_retention_days; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.transcription_logging_enabled": {
+      "label": "Transkription – Logging aktiv",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.transcription_logging_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: transcription_logging_enabled; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.transcription_log_stdout": {
+      "label": "Transkription – Standardausgabe",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.transcription_log_stdout",
+      "default": false,
+      "description": "Originaler Serverparameter: transcription_log_stdout; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.transcription_log_max_bytes": {
+      "label": "Transkription – Dateigröße (Byte)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.transcription_log_max_bytes",
+      "default": 10485760,
+      "min": 1,
+      "description": "Originaler Serverparameter: transcription_log_max_bytes; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.transcription_log_backup_count": {
+      "label": "Transkription – Backups",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.transcription_log_backup_count",
+      "default": 12,
+      "min": 0,
+      "description": "Originaler Serverparameter: transcription_log_backup_count; Demo mit Quellstandard. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "live",
+      "read_only": true
+    },
+    "server.transcription_log_retention_days": {
+      "label": "Transkription – Aufbewahrung (Tage)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.transcription_log_retention_days",
+      "default": 0,
+      "min": 0,
+      "description": "Originaler Serverparameter: transcription_log_retention_days; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.system_event_logging_enabled": {
+      "label": "System – Logging aktiv",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.system_event_logging_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: system_event_logging_enabled; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.system_event_log_stdout": {
+      "label": "System – Standardausgabe",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.system_event_log_stdout",
+      "default": false,
+      "description": "Originaler Serverparameter: system_event_log_stdout; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.system_event_log_max_bytes": {
+      "label": "System – Dateigröße (Byte)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.system_event_log_max_bytes",
+      "default": 10485760,
+      "min": 1,
+      "description": "Originaler Serverparameter: system_event_log_max_bytes; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.system_event_log_backup_count": {
+      "label": "System – Backups",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.system_event_log_backup_count",
+      "default": 12,
+      "min": 0,
+      "description": "Originaler Serverparameter: system_event_log_backup_count; Demo mit Quellstandard. Dieser Wert wird in dieser Ansicht vom Server vorgegeben.",
+      "effect": "live",
+      "read_only": true
+    },
+    "server.system_event_log_retention_days": {
+      "label": "System – Aufbewahrung (Tage)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "int",
+      "bind": "server.system_event_log_retention_days",
+      "default": 0,
+      "min": 0,
+      "description": "Originaler Serverparameter: system_event_log_retention_days; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.request_log_transcripts": {
+      "label": "Transkripttexte speichern",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.request_log_transcripts",
+      "default": true,
+      "description": "Originaler Serverparameter: request_log_transcripts; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.save_audio_files": {
+      "label": "Audio speichern",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.save_audio_files",
+      "default": false,
+      "description": "Originaler Serverparameter: save_audio_files; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.log_live_enabled": {
+      "label": "Live-Logs aktivieren",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.log_live_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: log_live_enabled; Demo mit Quellstandard.",
+      "effect": "live",
+      "read_only": false
+    },
+    "server.log_calendar_timezone": {
+      "label": "Log-Zeitzone",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "string",
+      "bind": "server.log_calendar_timezone",
+      "default": "Europe/Berlin",
+      "description": "Originaler Serverparameter: log_calendar_timezone; Demo mit Quellstandard. Die Serverprüfung der Zeitzonendatenbank wird in der Demo nicht ausgeführt.",
+      "effect": "live",
+      "read_only": true
+    },
+    "server.event_store_enabled": {
+      "label": "Eventstore (Startparameter)",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "setting",
+      "datatype": "bool",
+      "bind": "server.event_store_enabled",
+      "default": true,
+      "description": "Originaler Serverparameter: event_store_enabled; Demo mit Quellstandard. Startparameter. Die Demo bietet keine Serverneukonfiguration an.",
+      "effect": "explicit_operation",
+      "read_only": true
+    },
+    "connection.target": {
+      "label": "Serveradresse und Route",
+      "type": "setting",
+      "datatype": "connection",
+      "bind": "connection.target",
+      "default": {
+        "address": "localhost:8010",
+        "endpoint": "/ws/v2"
+      },
+      "description": "Nur lokaler Dummy; kein Netzwerk.",
+      "effect": "immediate",
+      "read_only": false,
+      "options": {
+        "schemes": [
+          "ws",
+          "wss"
+        ],
+        "endpoints": [
+          "/ws/v2"
+        ]
+      },
+      "actions": {
+        "test": {
+          "adapter": "memory",
+          "name": "connection_test"
+        },
+        "apply": {
+          "adapter": "memory",
+          "name": "connection_apply"
+        }
+      },
+      "apply": "explicit"
+    },
+    "action.reconnect": {
+      "label": "Neu verbinden",
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.reconnect"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.reload_meta": {
+      "label": "Metadaten neu laden",
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.reload_meta"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.mic_test": {
+      "label": "Mikrofon testen",
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.mic_test"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.led_reconnect": {
+      "label": "ReSpeaker neu verbinden",
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.led_reconnect"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.clear_history": {
+      "label": "Verlauf löschen",
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.clear_history"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher.",
+      "confirm": "Simulierten Verlauf im Arbeitsspeicher leeren?"
+    },
+    "action.show_logs": {
+      "label": "Logs anzeigen",
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.show_logs"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.clear_diagnostics": {
+      "label": "Diagnosehistorie löschen",
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.clear_diagnostics"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher.",
+      "confirm": "Simulierten Verlauf im Arbeitsspeicher leeren?"
+    },
+    "action.models_refresh": {
+      "label": "Modellkatalog aktualisieren",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.models_refresh"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.load": {
+      "label": "Modelle laden",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.load"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.unload": {
+      "label": "Modelle entladen",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.unload"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.license": {
+      "label": "Lizenz prüfen",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.license"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "action.wake_refresh": {
+      "label": "Wake-Katalog aktualisieren",
+      "permission": {
+        "adapter": "memory",
+        "scope": "local_admin"
+      },
+      "type": "action",
+      "action": {
+        "adapter": "memory",
+        "name": "action.wake_refresh"
+      },
+      "description": "Simulierte Aktion im Arbeitsspeicher."
+    },
+    "connection_status": {
+      "type": "info",
+      "label": "Status",
+      "text": "Quellstandards und Dummy-Werte im Arbeitsspeicher."
+    },
+    "connection_metadata": {
+      "type": "info",
+      "label": "Metadaten",
+      "source": {
+        "action_result": "action.reload_meta"
+      },
+      "text": "Statischer Katalog aus den geprüften Quellständen geladen."
+    },
+    "lefx": {
+      "type": "info",
+      "label": "LEFX",
+      "text": "Ereigniszuordnung separat im vorhandenen LEFX Config Widget."
+    }
+  }
+}

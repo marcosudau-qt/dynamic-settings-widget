@@ -1,0 +1,1190 @@
+{
+  "format": "dynamic-settings-layout",
+  "version": 1,
+  "title": "Voice STT V2 – Offline-Demo",
+  "presentation": {
+    "editor_mode": "inline",
+    "exclusive_editing": true,
+    "exclusive_scope": "dialog",
+    "show_edit_button": true,
+    "edit_on_value_click": true,
+    "show_description": "on_edit",
+    "show_status": true,
+    "status_display": "symbol",
+    "colorize_value": true,
+    "by_datatype": {
+      "bool": "always_visible"
+    },
+    "by_widget": {
+      "switch": "always_visible",
+      "checkbox": "always_visible",
+      "dropdown": "always_visible",
+      "choice_buttons": "always_visible",
+      "sound_selection": "always_visible",
+      "multi_choice": "expandable",
+      "server_connection": "expandable"
+    }
+  },
+  "root": {
+    "id": "root",
+    "type": "tabs",
+    "label": "Voice STT V2",
+    "options": {
+      "position": "left"
+    },
+    "children": [
+      {
+        "id": "connection",
+        "type": "page",
+        "label": "Verbindung",
+        "children": [
+          {
+            "id": "connection_g",
+            "type": "group",
+            "label": "Serververbindung",
+            "children": [
+              {
+                "ref": "connection.target",
+                "widget": "server_connection",
+                "id": "connection.target",
+                "name": "connection_target"
+              },
+              {
+                "ref": "connection_status",
+                "id": "connection_status"
+              },
+              {
+                "ref": "action.reconnect",
+                "id": "action.reconnect",
+                "name": "action_reconnect"
+              },
+              {
+                "ref": "action.reload_meta",
+                "id": "action.reload_meta",
+                "name": "action_reload_meta"
+              },
+              {
+                "ref": "connection_metadata",
+                "id": "connection_metadata"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "general",
+        "type": "page",
+        "label": "Allgemein",
+        "children": [
+          {
+            "id": "trigger_g",
+            "type": "group",
+            "label": "Trigger",
+            "children": [
+              {
+                "ref": "profile.manual",
+                "widget": "switch",
+                "id": "profile.manual",
+                "name": "profile_manual"
+              },
+              {
+                "ref": "profile.wake_word",
+                "widget": "switch",
+                "id": "profile.wake_word",
+                "name": "profile_wake_word"
+              },
+              {
+                "ref": "session.runtimeSuppression.manual",
+                "widget": "switch",
+                "id": "session.runtimeSuppression.manual",
+                "name": "session_runtimeSuppression_manual"
+              },
+              {
+                "ref": "session.runtimeSuppression.wakeWord",
+                "widget": "switch",
+                "id": "session.runtimeSuppression.wakeWord",
+                "name": "session_runtimeSuppression_wakeWord"
+              }
+            ]
+          },
+          {
+            "id": "hotkey_g",
+            "type": "group",
+            "label": "Hotkeys",
+            "children": [
+              {
+                "ref": "control.primary_key",
+                "id": "control.primary_key",
+                "name": "control_primary_key"
+              },
+              {
+                "ref": "control.primary_action",
+                "id": "control.primary_action",
+                "name": "control_primary_action"
+              },
+              {
+                "ref": "control.secondary_key",
+                "id": "control.secondary_key",
+                "name": "control_secondary_key"
+              },
+              {
+                "ref": "control.secondary_action",
+                "id": "control.secondary_action",
+                "name": "control_secondary_action"
+              },
+              {
+                "ref": "control.wake_pause_key",
+                "id": "control.wake_pause_key",
+                "name": "control_wake_pause_key"
+              },
+              {
+                "ref": "control.reinsert_last_key",
+                "id": "control.reinsert_last_key",
+                "name": "control_reinsert_last_key"
+              },
+              {
+                "ref": "control.overlay_toggle_key",
+                "id": "control.overlay_toggle_key",
+                "name": "control_overlay_toggle_key"
+              },
+              {
+                "ref": "control.enabled",
+                "widget": "switch",
+                "id": "control.enabled",
+                "name": "control_enabled"
+              }
+            ]
+          },
+          {
+            "id": "text_g",
+            "type": "group",
+            "label": "Textinjektion",
+            "children": [
+              {
+                "ref": "local.text_injection.append_space",
+                "widget": "switch",
+                "id": "local.text_injection.append_space",
+                "name": "local_text_injection_append_space"
+              },
+              {
+                "ref": "local.clipboard.restore_previous",
+                "widget": "switch",
+                "id": "local.clipboard.restore_previous",
+                "name": "local_clipboard_restore_previous"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "session",
+        "type": "tabs",
+        "label": "Session",
+        "options": {
+          "position": "top"
+        },
+        "children": [
+          {
+            "id": "timing",
+            "type": "page",
+            "label": "Diktatsteuerung",
+            "children": [
+              {
+                "id": "timing_g",
+                "type": "group",
+                "label": "Zeitparameter",
+                "children": [
+                  {
+                    "ref": "session.activation.initialSpeechTimeoutMs",
+                    "id": "session.activation.initialSpeechTimeoutMs",
+                    "name": "session_activation_initialSpeechTimeoutMs"
+                  },
+                  {
+                    "ref": "session.activation.followupTimeoutMs",
+                    "id": "session.activation.followupTimeoutMs",
+                    "name": "session_activation_followupTimeoutMs"
+                  },
+                  {
+                    "ref": "session.activation.segmentWatchdogInitialMs",
+                    "id": "session.activation.segmentWatchdogInitialMs",
+                    "name": "session_activation_segmentWatchdogInitialMs"
+                  },
+                  {
+                    "ref": "session.activation.segmentWatchdogRefreshMs",
+                    "id": "session.activation.segmentWatchdogRefreshMs",
+                    "name": "session_activation_segmentWatchdogRefreshMs"
+                  },
+                  {
+                    "ref": "session.activation.segmentWatchdogWarningMs",
+                    "id": "session.activation.segmentWatchdogWarningMs",
+                    "name": "session_activation_segmentWatchdogWarningMs"
+                  },
+                  {
+                    "ref": "session.activation.closingRecoveryTimeoutMs",
+                    "id": "session.activation.closingRecoveryTimeoutMs",
+                    "name": "session_activation_closingRecoveryTimeoutMs"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "wake",
+            "type": "page",
+            "label": "Wake Word",
+            "children": [
+              {
+                "id": "wake_g",
+                "type": "group",
+                "label": "Wake-Konfiguration",
+                "children": [
+                  {
+                    "ref": "session.wakeWord.sensitivity",
+                    "widget": "slider_spin",
+                    "id": "session.wakeWord.sensitivity",
+                    "name": "session_wakeWord_sensitivity"
+                  },
+                  {
+                    "ref": "session.wakeWord.selection",
+                    "id": "session.wakeWord.selection",
+                    "name": "session_wakeWord_selection",
+                    "options": {
+                      "max_lines": 8
+                    }
+                  },
+                  {
+                    "ref": "session.wakeWord.minConsecutivePredictionFrames",
+                    "id": "session.wakeWord.minConsecutivePredictionFrames",
+                    "name": "session_wakeWord_minConsecutivePredictionFrames"
+                  },
+                  {
+                    "ref": "session.wakeWord.cooldownMs",
+                    "id": "session.wakeWord.cooldownMs",
+                    "name": "session_wakeWord_cooldownMs"
+                  },
+                  {
+                    "ref": "session.wakeWord.preRollMs",
+                    "id": "session.wakeWord.preRollMs",
+                    "name": "session_wakeWord_preRollMs"
+                  },
+                  {
+                    "ref": "session.wakeWord.detectorGain",
+                    "widget": "slider_spin",
+                    "id": "session.wakeWord.detectorGain",
+                    "name": "session_wakeWord_detectorGain"
+                  },
+                  {
+                    "ref": "session.wakeWord.noiseSuppressionEnabled",
+                    "widget": "switch",
+                    "id": "session.wakeWord.noiseSuppressionEnabled",
+                    "name": "session_wakeWord_noiseSuppressionEnabled"
+                  },
+                  {
+                    "ref": "session.wakeWord.vadThreshold",
+                    "widget": "slider_spin",
+                    "id": "session.wakeWord.vadThreshold",
+                    "name": "session_wakeWord_vadThreshold"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "audio",
+        "type": "page",
+        "label": "Geräte & Audio",
+        "children": [
+          {
+            "id": "mic",
+            "type": "group",
+            "label": "Mikrofon",
+            "children": [
+              {
+                "ref": "local.audio.device",
+                "id": "local.audio.device",
+                "name": "local_audio_device"
+              },
+              {
+                "ref": "local.audio.sample_rate",
+                "widget": "slider_spin",
+                "id": "local.audio.sample_rate",
+                "name": "local_audio_sample_rate"
+              },
+              {
+                "ref": "action.mic_test",
+                "id": "action.mic_test",
+                "name": "action_mic_test"
+              }
+            ]
+          },
+          {
+            "id": "led_device",
+            "type": "group",
+            "label": "LED-Gerät",
+            "children": [
+              {
+                "ref": "local.led.sink",
+                "enabled": {
+                  "setting": "local.led.enabled",
+                  "equals": true
+                },
+                "id": "local.led.sink",
+                "name": "local_led_sink"
+              },
+              {
+                "ref": "action.led_reconnect",
+                "id": "action.led_reconnect",
+                "name": "action_led_reconnect"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "appearance",
+        "type": "page",
+        "label": "Erscheinungsbild",
+        "children": [
+          {
+            "id": "overlay",
+            "type": "group",
+            "label": "Overlay",
+            "children": [
+              {
+                "ref": "local.overlay.enabled",
+                "widget": "switch",
+                "id": "local.overlay.enabled",
+                "name": "local_overlay_enabled"
+              },
+              {
+                "ref": "local.overlay.show_realtime_text",
+                "widget": "switch",
+                "id": "local.overlay.show_realtime_text",
+                "name": "local_overlay_show_realtime_text"
+              },
+              {
+                "ref": "local.overlay.position",
+                "id": "local.overlay.position",
+                "name": "local_overlay_position"
+              },
+              {
+                "ref": "local.overlay.opacity",
+                "widget": "slider_spin",
+                "id": "local.overlay.opacity",
+                "name": "local_overlay_opacity"
+              },
+              {
+                "ref": "local.overlay.font_size",
+                "widget": "slider_spin",
+                "id": "local.overlay.font_size",
+                "name": "local_overlay_font_size"
+              },
+              {
+                "ref": "local.overlay.font_family",
+                "id": "local.overlay.font_family",
+                "name": "local_overlay_font_family"
+              },
+              {
+                "ref": "local.overlay.background_color",
+                "id": "local.overlay.background_color",
+                "name": "local_overlay_background_color"
+              },
+              {
+                "ref": "local.overlay.text_color",
+                "id": "local.overlay.text_color",
+                "name": "local_overlay_text_color"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "feedback",
+        "type": "tabs",
+        "label": "Feedback",
+        "options": {
+          "position": "top"
+        },
+        "children": [
+          {
+            "id": "sound",
+            "type": "page",
+            "label": "Akustisch",
+            "children": [
+              {
+                "id": "sound_g",
+                "type": "group",
+                "label": "Sound-Cues",
+                "children": [
+                  {
+                    "ref": "local.feedback.sounds_enabled",
+                    "widget": "switch",
+                    "id": "local.feedback.sounds_enabled",
+                    "name": "local_feedback_sounds_enabled"
+                  },
+                  {
+                    "ref": "local.feedback.wake_word_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.wake_word_sound",
+                    "name": "local_feedback_wake_word_sound"
+                  },
+                  {
+                    "ref": "local.feedback.start_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.start_sound",
+                    "name": "local_feedback_start_sound"
+                  },
+                  {
+                    "ref": "local.feedback.stop_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.stop_sound",
+                    "name": "local_feedback_stop_sound"
+                  },
+                  {
+                    "ref": "local.feedback.complete_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.complete_sound",
+                    "name": "local_feedback_complete_sound"
+                  },
+                  {
+                    "ref": "local.feedback.cancel_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.cancel_sound",
+                    "name": "local_feedback_cancel_sound"
+                  },
+                  {
+                    "ref": "local.feedback.warning_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.warning_sound",
+                    "name": "local_feedback_warning_sound"
+                  },
+                  {
+                    "ref": "local.feedback.error_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.error_sound",
+                    "name": "local_feedback_error_sound"
+                  },
+                  {
+                    "ref": "local.feedback.timeout_tick_sound",
+                    "widget": "sound_selection",
+                    "options": {
+                      "bundled_path": "assets/sounds",
+                      "auto_play": false
+                    },
+                    "enabled": {
+                      "setting": "local.feedback.sounds_enabled",
+                      "equals": true
+                    },
+                    "id": "local.feedback.timeout_tick_sound",
+                    "name": "local_feedback_timeout_tick_sound"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "visual",
+            "type": "page",
+            "label": "Visuell",
+            "children": [
+              {
+                "id": "led_g",
+                "type": "group",
+                "label": "LED",
+                "children": [
+                  {
+                    "ref": "local.led.enabled",
+                    "widget": "switch",
+                    "id": "local.led.enabled",
+                    "name": "local_led_enabled"
+                  },
+                  {
+                    "ref": "local.led.brightness",
+                    "widget": "slider_spin",
+                    "enabled": {
+                      "setting": "local.led.enabled",
+                      "equals": true
+                    },
+                    "id": "local.led.brightness",
+                    "name": "local_led_brightness"
+                  },
+                  {
+                    "ref": "lefx",
+                    "id": "lefx"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "type": "page",
+        "label": "Verlauf",
+        "children": [
+          {
+            "id": "history_g",
+            "type": "group",
+            "label": "Verlauf",
+            "children": [
+              {
+                "ref": "local.history.persistent.max_entries",
+                "widget": "slider_spin",
+                "id": "local.history.persistent.max_entries",
+                "name": "local_history_persistent_max_entries"
+              },
+              {
+                "ref": "action.clear_history",
+                "id": "action.clear_history",
+                "name": "action_clear_history"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "diagnostics",
+        "type": "page",
+        "label": "Logging & Diagnose",
+        "children": [
+          {
+            "id": "local_logging",
+            "type": "group",
+            "label": "Anwendung",
+            "children": [
+              {
+                "ref": "local.logging.level",
+                "id": "local.logging.level",
+                "name": "local_logging_level"
+              }
+            ]
+          },
+          {
+            "id": "observability",
+            "type": "group",
+            "label": "Diagnosehistorie",
+            "children": [
+              {
+                "ref": "local.logging.observability.enabled",
+                "widget": "switch",
+                "id": "local.logging.observability.enabled",
+                "name": "local_logging_observability_enabled"
+              },
+              {
+                "ref": "local.logging.observability.level",
+                "id": "local.logging.observability.level",
+                "name": "local_logging_observability_level"
+              },
+              {
+                "ref": "local.logging.observability.store_enabled",
+                "widget": "switch",
+                "id": "local.logging.observability.store_enabled",
+                "name": "local_logging_observability_store_enabled"
+              },
+              {
+                "ref": "local.logging.observability.retention_days",
+                "widget": "slider_spin",
+                "id": "local.logging.observability.retention_days",
+                "name": "local_logging_observability_retention_days"
+              },
+              {
+                "ref": "local.logging.observability.max_entries",
+                "widget": "slider_spin",
+                "id": "local.logging.observability.max_entries",
+                "name": "local_logging_observability_max_entries"
+              },
+              {
+                "ref": "local.logging.observability.file_sink_enabled",
+                "widget": "switch",
+                "id": "local.logging.observability.file_sink_enabled",
+                "name": "local_logging_observability_file_sink_enabled"
+              },
+              {
+                "ref": "local.logging.observability.file_sink_dir",
+                "options": {
+                  "mode": "directory"
+                },
+                "enabled": {
+                  "setting": "local.logging.observability.file_sink_enabled",
+                  "equals": true
+                },
+                "id": "local.logging.observability.file_sink_dir",
+                "name": "local_logging_observability_file_sink_dir"
+              },
+              {
+                "ref": "local.logging.observability.store_transcription_content",
+                "widget": "switch",
+                "id": "local.logging.observability.store_transcription_content",
+                "name": "local_logging_observability_store_transcription_content"
+              },
+              {
+                "ref": "local.logging.observability.store_raw_payload",
+                "widget": "switch",
+                "id": "local.logging.observability.store_raw_payload",
+                "name": "local_logging_observability_store_raw_payload"
+              },
+              {
+                "ref": "action.show_logs",
+                "id": "action.show_logs",
+                "name": "action_show_logs"
+              },
+              {
+                "ref": "action.clear_diagnostics",
+                "id": "action.clear_diagnostics",
+                "name": "action_clear_diagnostics"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "admin",
+        "type": "page",
+        "label": "Administration",
+        "children": [
+          {
+            "id": "protected",
+            "type": "protected_group",
+            "label": "Admin-Authentifizierung",
+            "auth": {
+              "adapter": "memory",
+              "scope": "local_admin",
+              "fields": [
+                {
+                  "name": "key",
+                  "label": "Dummy-Key"
+                }
+              ],
+              "locked_display": "hidden"
+            },
+            "children": [
+              {
+                "id": "admin_tabs",
+                "type": "tabs",
+                "label": "Serververwaltung",
+                "options": {
+                  "position": "top"
+                },
+                "children": [
+                  {
+                    "id": "models",
+                    "type": "page",
+                    "label": "Engines & Modelle",
+                    "children": [
+                      {
+                        "id": "models_g",
+                        "type": "group",
+                        "label": "Aktive Modelle",
+                        "children": [
+                          {
+                            "ref": "server.transcription_engine",
+                            "id": "server.transcription_engine",
+                            "name": "server_transcription_engine"
+                          },
+                          {
+                            "ref": "server.model",
+                            "id": "server.model",
+                            "name": "server_model"
+                          },
+                          {
+                            "ref": "server.use_main_model_for_realtime",
+                            "widget": "switch",
+                            "id": "server.use_main_model_for_realtime",
+                            "name": "server_use_main_model_for_realtime"
+                          },
+                          {
+                            "ref": "server.realtime_transcription_engine",
+                            "id": "server.realtime_transcription_engine",
+                            "name": "server_realtime_transcription_engine",
+                            "enabled": {
+                              "setting": "server.use_main_model_for_realtime",
+                              "equals": false
+                            }
+                          },
+                          {
+                            "ref": "server.realtime_model",
+                            "id": "server.realtime_model",
+                            "name": "server_realtime_model",
+                            "enabled": {
+                              "setting": "server.use_main_model_for_realtime",
+                              "equals": false
+                            }
+                          },
+                          {
+                            "ref": "server.language",
+                            "id": "server.language",
+                            "name": "server_language"
+                          },
+                          {
+                            "ref": "action.models_refresh",
+                            "id": "action.models_refresh",
+                            "name": "action_models_refresh"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lifecycle",
+                    "type": "page",
+                    "label": "Modell-Lifecycle",
+                    "children": [
+                      {
+                        "id": "lifecycle_g",
+                        "type": "group",
+                        "label": "Modellverwaltung",
+                        "children": [
+                          {
+                            "ref": "server.model_idle_unload_enabled",
+                            "widget": "switch",
+                            "id": "server.model_idle_unload_enabled",
+                            "name": "server_model_idle_unload_enabled"
+                          },
+                          {
+                            "ref": "server.model_idle_timeout_seconds",
+                            "id": "server.model_idle_timeout_seconds",
+                            "name": "server_model_idle_timeout_seconds"
+                          },
+                          {
+                            "ref": "server.model_memory_policy_enabled",
+                            "widget": "switch",
+                            "id": "server.model_memory_policy_enabled",
+                            "name": "server_model_memory_policy_enabled"
+                          },
+                          {
+                            "ref": "server.allow_two_medium_models",
+                            "widget": "switch",
+                            "id": "server.allow_two_medium_models",
+                            "name": "server_allow_two_medium_models"
+                          },
+                          {
+                            "ref": "action.load",
+                            "id": "action.load",
+                            "name": "action_load"
+                          },
+                          {
+                            "ref": "action.unload",
+                            "id": "action.unload",
+                            "name": "action_unload"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kroko",
+                    "type": "page",
+                    "label": "Kroko",
+                    "children": [
+                      {
+                        "id": "kroko_g",
+                        "type": "group",
+                        "label": "Lizenz",
+                        "children": [
+                          {
+                            "ref": "admin.kroko.forceCommunity",
+                            "widget": "switch",
+                            "id": "admin.kroko.forceCommunity",
+                            "name": "admin_kroko_forceCommunity"
+                          },
+                          {
+                            "ref": "action.license",
+                            "id": "action.license",
+                            "name": "action_license"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "admin_timing",
+                    "type": "page",
+                    "label": "Diktat-Standards",
+                    "children": [
+                      {
+                        "id": "admin_timing_g",
+                        "type": "group",
+                        "label": "Serverdefaults",
+                        "children": [
+                          {
+                            "ref": "admin.activation.initialSpeechTimeoutMs",
+                            "id": "admin.activation.initialSpeechTimeoutMs",
+                            "name": "admin_activation_initialSpeechTimeoutMs"
+                          },
+                          {
+                            "ref": "admin.activation.followupTimeoutMs",
+                            "id": "admin.activation.followupTimeoutMs",
+                            "name": "admin_activation_followupTimeoutMs"
+                          },
+                          {
+                            "ref": "admin.activation.segmentWatchdogInitialMs",
+                            "id": "admin.activation.segmentWatchdogInitialMs",
+                            "name": "admin_activation_segmentWatchdogInitialMs"
+                          },
+                          {
+                            "ref": "admin.activation.segmentWatchdogRefreshMs",
+                            "id": "admin.activation.segmentWatchdogRefreshMs",
+                            "name": "admin_activation_segmentWatchdogRefreshMs"
+                          },
+                          {
+                            "ref": "admin.activation.segmentWatchdogWarningMs",
+                            "id": "admin.activation.segmentWatchdogWarningMs",
+                            "name": "admin_activation_segmentWatchdogWarningMs"
+                          },
+                          {
+                            "ref": "admin.activation.closingRecoveryTimeoutMs",
+                            "id": "admin.activation.closingRecoveryTimeoutMs",
+                            "name": "admin_activation_closingRecoveryTimeoutMs"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "admin_wake",
+                    "type": "page",
+                    "label": "Wake-Standards",
+                    "children": [
+                      {
+                        "id": "admin_wake_g",
+                        "type": "group",
+                        "label": "Serverdefaults",
+                        "children": [
+                          {
+                            "ref": "admin.wakeWord.sensitivity",
+                            "widget": "slider_spin",
+                            "id": "admin.wakeWord.sensitivity",
+                            "name": "admin_wakeWord_sensitivity"
+                          },
+                          {
+                            "ref": "admin.wakeWord.minConsecutivePredictionFrames",
+                            "id": "admin.wakeWord.minConsecutivePredictionFrames",
+                            "name": "admin_wakeWord_minConsecutivePredictionFrames"
+                          },
+                          {
+                            "ref": "admin.wakeWord.cooldownMs",
+                            "id": "admin.wakeWord.cooldownMs",
+                            "name": "admin_wakeWord_cooldownMs"
+                          },
+                          {
+                            "ref": "admin.wakeWord.preRollMs",
+                            "id": "admin.wakeWord.preRollMs",
+                            "name": "admin_wakeWord_preRollMs"
+                          },
+                          {
+                            "ref": "admin.wakeWord.detectorGain",
+                            "widget": "slider_spin",
+                            "id": "admin.wakeWord.detectorGain",
+                            "name": "admin_wakeWord_detectorGain"
+                          },
+                          {
+                            "ref": "admin.wakeWord.noiseSuppressionEnabled",
+                            "widget": "switch",
+                            "id": "admin.wakeWord.noiseSuppressionEnabled",
+                            "name": "admin_wakeWord_noiseSuppressionEnabled"
+                          },
+                          {
+                            "ref": "admin.wakeWord.vadThreshold",
+                            "widget": "slider_spin",
+                            "id": "admin.wakeWord.vadThreshold",
+                            "name": "admin_wakeWord_vadThreshold"
+                          },
+                          {
+                            "ref": "admin.wakeWord.inferenceBackend",
+                            "id": "admin.wakeWord.inferenceBackend",
+                            "name": "admin_wakeWord_inferenceBackend"
+                          },
+                          {
+                            "ref": "admin.wakeWord.globalDisabledIds",
+                            "id": "admin.wakeWord.globalDisabledIds",
+                            "name": "admin_wakeWord_globalDisabledIds",
+                            "options": {
+                              "max_lines": 8
+                            }
+                          },
+                          {
+                            "ref": "action.wake_refresh",
+                            "id": "action.wake_refresh",
+                            "name": "action_wake_refresh"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "limits",
+                    "type": "page",
+                    "label": "Ressourcen",
+                    "children": [
+                      {
+                        "id": "limits_g",
+                        "type": "group",
+                        "label": "Serverlimits",
+                        "children": [
+                          {
+                            "ref": "server.max_sessions",
+                            "id": "server.max_sessions",
+                            "name": "server_max_sessions"
+                          },
+                          {
+                            "ref": "server.max_active_speakers",
+                            "id": "server.max_active_speakers",
+                            "name": "server_max_active_speakers"
+                          },
+                          {
+                            "ref": "server.max_audio_packet_bytes",
+                            "id": "server.max_audio_packet_bytes",
+                            "name": "server_max_audio_packet_bytes"
+                          },
+                          {
+                            "ref": "server.max_final_queue_depth_per_session",
+                            "id": "server.max_final_queue_depth_per_session",
+                            "name": "server_max_final_queue_depth_per_session"
+                          },
+                          {
+                            "ref": "server.max_global_inference_queue_depth",
+                            "id": "server.max_global_inference_queue_depth",
+                            "name": "server_max_global_inference_queue_depth"
+                          },
+                          {
+                            "ref": "server.max_audio_queue_seconds_per_session",
+                            "id": "server.max_audio_queue_seconds_per_session",
+                            "name": "server_max_audio_queue_seconds_per_session"
+                          },
+                          {
+                            "ref": "server.max_realtime_queue_age_ms",
+                            "id": "server.max_realtime_queue_age_ms",
+                            "name": "server_max_realtime_queue_age_ms"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "server_log",
+                    "type": "page",
+                    "label": "Server-Logging",
+                    "children": [
+                      {
+                        "id": "server_log_g",
+                        "type": "group",
+                        "label": "Server-Logging",
+                        "children": [
+                          {
+                            "ref": "server.log_level",
+                            "id": "server.log_level",
+                            "name": "server_log_level"
+                          },
+                          {
+                            "ref": "server.request_logging_enabled",
+                            "widget": "switch",
+                            "id": "server.request_logging_enabled",
+                            "name": "server_request_logging_enabled"
+                          },
+                          {
+                            "ref": "server.request_log_stdout",
+                            "widget": "switch",
+                            "id": "server.request_log_stdout",
+                            "name": "server_request_log_stdout"
+                          },
+                          {
+                            "ref": "server.request_log_max_bytes",
+                            "id": "server.request_log_max_bytes",
+                            "name": "server_request_log_max_bytes"
+                          },
+                          {
+                            "ref": "server.request_log_backup_count",
+                            "id": "server.request_log_backup_count",
+                            "name": "server_request_log_backup_count"
+                          },
+                          {
+                            "ref": "server.request_log_retention_days",
+                            "id": "server.request_log_retention_days",
+                            "name": "server_request_log_retention_days"
+                          },
+                          {
+                            "ref": "server.performance_logging_enabled",
+                            "widget": "switch",
+                            "id": "server.performance_logging_enabled",
+                            "name": "server_performance_logging_enabled"
+                          },
+                          {
+                            "ref": "server.performance_log_stdout",
+                            "widget": "switch",
+                            "id": "server.performance_log_stdout",
+                            "name": "server_performance_log_stdout"
+                          },
+                          {
+                            "ref": "server.performance_log_max_bytes",
+                            "id": "server.performance_log_max_bytes",
+                            "name": "server_performance_log_max_bytes"
+                          },
+                          {
+                            "ref": "server.performance_log_backup_count",
+                            "id": "server.performance_log_backup_count",
+                            "name": "server_performance_log_backup_count"
+                          },
+                          {
+                            "ref": "server.performance_log_retention_days",
+                            "id": "server.performance_log_retention_days",
+                            "name": "server_performance_log_retention_days"
+                          },
+                          {
+                            "ref": "server.transcription_logging_enabled",
+                            "widget": "switch",
+                            "id": "server.transcription_logging_enabled",
+                            "name": "server_transcription_logging_enabled"
+                          },
+                          {
+                            "ref": "server.transcription_log_stdout",
+                            "widget": "switch",
+                            "id": "server.transcription_log_stdout",
+                            "name": "server_transcription_log_stdout"
+                          },
+                          {
+                            "ref": "server.transcription_log_max_bytes",
+                            "id": "server.transcription_log_max_bytes",
+                            "name": "server_transcription_log_max_bytes"
+                          },
+                          {
+                            "ref": "server.transcription_log_backup_count",
+                            "id": "server.transcription_log_backup_count",
+                            "name": "server_transcription_log_backup_count"
+                          },
+                          {
+                            "ref": "server.transcription_log_retention_days",
+                            "id": "server.transcription_log_retention_days",
+                            "name": "server_transcription_log_retention_days"
+                          },
+                          {
+                            "ref": "server.system_event_logging_enabled",
+                            "widget": "switch",
+                            "id": "server.system_event_logging_enabled",
+                            "name": "server_system_event_logging_enabled"
+                          },
+                          {
+                            "ref": "server.system_event_log_stdout",
+                            "widget": "switch",
+                            "id": "server.system_event_log_stdout",
+                            "name": "server_system_event_log_stdout"
+                          },
+                          {
+                            "ref": "server.system_event_log_max_bytes",
+                            "id": "server.system_event_log_max_bytes",
+                            "name": "server_system_event_log_max_bytes"
+                          },
+                          {
+                            "ref": "server.system_event_log_backup_count",
+                            "id": "server.system_event_log_backup_count",
+                            "name": "server_system_event_log_backup_count"
+                          },
+                          {
+                            "ref": "server.system_event_log_retention_days",
+                            "id": "server.system_event_log_retention_days",
+                            "name": "server_system_event_log_retention_days"
+                          },
+                          {
+                            "ref": "server.request_log_transcripts",
+                            "widget": "switch",
+                            "id": "server.request_log_transcripts",
+                            "name": "server_request_log_transcripts"
+                          },
+                          {
+                            "ref": "server.save_audio_files",
+                            "widget": "switch",
+                            "id": "server.save_audio_files",
+                            "name": "server_save_audio_files"
+                          },
+                          {
+                            "ref": "server.log_live_enabled",
+                            "widget": "switch",
+                            "id": "server.log_live_enabled",
+                            "name": "server_log_live_enabled"
+                          },
+                          {
+                            "ref": "server.log_calendar_timezone",
+                            "id": "server.log_calendar_timezone",
+                            "name": "server_log_calendar_timezone"
+                          },
+                          {
+                            "ref": "server.event_store_enabled",
+                            "widget": "switch",
+                            "id": "server.event_store_enabled",
+                            "name": "server_event_store_enabled"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "description": "Offline-Vorschau mit Quellstandards und simuliertem Modell- und Lizenzstatus."
+          }
+        ],
+        "options": {
+          "scroll": false
+        }
+      }
+    ]
+  }
+}

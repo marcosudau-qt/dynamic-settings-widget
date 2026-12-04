@@ -1,0 +1,255 @@
+{
+  "$schema": "../../data/settings_definition.schema.json",
+  "format": "dynamic-settings",
+  "version": 1,
+  "title": "Widget- und Container-Galerie",
+  "adapters": { "memory": "In-Memory-Dummy" },
+  "default_adapter": "memory",
+  "root": {
+    "type": "tabs",
+    "options": { "position": "bottom" },
+    "children": [
+      {
+        "id": "g.widgets",
+        "type": "tabs",
+        "label": "Widgets",
+        "options": { "position": "right" },
+        "children": [
+          {
+            "id": "g.text",
+            "type": "page",
+            "label": "Text & Dateien",
+            "children": [
+              { "id": "gallery.text", "type": "setting", "label": "Texteditor", "datatype": "string", "bind": "gallery.text", "max_length": 60, "help": "Einzeilige Texteingabe" },
+              { "id": "gallery.editable", "type": "setting", "label": "Bearbeitbare Beschriftung", "description": "Doppelklick, F2 oder Stift öffnet das Feld; Eingabe übernimmt, Esc verwirft.", "datatype": "string", "widget": "editable_label", "bind": "gallery.editable", "max_length": 40 },
+              { "id": "gallery.multiline", "type": "setting", "label": "Texteditor mehrzeilig", "datatype": "string", "bind": "gallery.multiline", "options": { "multiline": true, "lines": 3 } },
+              { "id": "gallery.password", "type": "setting", "label": "Passwort-/Key-Editor", "datatype": "secret", "bind": "gallery.password", "optional": true },
+              { "id": "gallery.path", "type": "setting", "label": "Dateieditor", "datatype": "path", "bind": "gallery.path" },
+              { "id": "gallery.directory", "type": "setting", "label": "Ordner", "datatype": "path", "bind": "gallery.directory", "options": { "mode": "directory" } },
+              { "id": "gallery.path_checked", "type": "setting", "label": "Datei mit Prüfung (Hinweis)", "datatype": "path", "bind": "gallery.path_checked", "options": { "mode": "open", "check": "warn", "filter": "Textdateien (*.txt *.md);;Alle Dateien (*)" } },
+              { "id": "gallery.save_path", "type": "setting", "label": "Speicherort (Pflichtprüfung)", "datatype": "path", "bind": "gallery.save_path", "options": { "mode": "save", "check": "require", "filter": "CSV (*.csv)" } },
+              { "id": "gallery.directory_checked", "type": "setting", "label": "Ordner (Pflichtprüfung)", "datatype": "path", "bind": "gallery.directory_checked", "options": { "mode": "directory", "check": "require" } },
+              { "id": "gallery.read_only", "type": "setting", "label": "Schreibgeschützt laut Adapter", "datatype": "string", "bind": "gallery.read_only" }
+            ]
+          },
+          {
+            "id": "g.numbers",
+            "type": "page",
+            "label": "Zahlen",
+            "children": [
+              { "id": "gallery.int", "type": "setting", "label": "Integer-Spinbox", "datatype": "int", "bind": "gallery.int", "min": 0, "max": 10, "unit": "Stück", "default": 5 },
+              { "id": "gallery.float", "type": "setting", "label": "Float-Spinbox", "datatype": "float", "bind": "gallery.float", "min": 0, "max": 10, "step": 0.25, "precision": 2, "unit": "s" },
+              { "id": "gallery.int_inline", "type": "setting", "label": "Integer-Spinbox (inline)", "description": "Klick, Eingabe oder F2 öffnet die Spinbox; Esc stellt den alten Wert her.", "datatype": "int", "bind": "gallery.int_inline", "min": 1, "max": 16, "options": { "inline_edit": true } },
+              { "id": "gallery.slider_int", "type": "setting", "label": "SliderSpinBox (Integer)", "datatype": "int", "widget": "slider_spin", "bind": "gallery.slider_int", "min": 0, "max": 100, "step": 5, "unit": "%" },
+              { "id": "gallery.slider_float", "type": "setting", "label": "SliderSpinBox (Float)", "description": "Anfangswert 0,333 liegt bewusst zwischen zwei Rasterpunkten.", "datatype": "float", "widget": "slider_spin", "bind": "gallery.slider_float", "min": 0, "max": 1, "step": 0.1, "precision": 3 },
+              { "id": "gallery.slider_inline", "type": "setting", "label": "SliderSpinBox (inline, Wert links)", "datatype": "int", "widget": "slider_spin", "bind": "gallery.slider_inline", "min": 0, "max": 100, "unit": "%", "options": { "inline_edit": true, "value_position": "left" } },
+              { "id": "gallery.optional_int", "type": "setting", "label": "Optionale Zahl", "datatype": "int", "bind": "gallery.optional_int", "optional": true, "min": -5, "max": 5 }
+            ]
+          },
+          {
+            "id": "g.choices",
+            "type": "page",
+            "label": "Auswahl",
+            "children": [
+              { "id": "gallery.checkbox", "type": "setting", "label": "Checkbox", "datatype": "bool", "bind": "gallery.checkbox" },
+              { "id": "gallery.switch", "type": "setting", "label": "Switch", "datatype": "bool", "widget": "switch", "bind": "gallery.switch" },
+              {
+                "id": "gallery.dropdown",
+                "type": "setting",
+                "label": "Dropdown",
+                "datatype": "choice",
+                "bind": "gallery.dropdown",
+                "choices": [ { "value": "a", "label": "Option A" }, { "value": "b", "label": "Option B" }, { "value": "c", "label": "Option C" } ]
+              },
+              { "id": "gallery.dynamic", "type": "setting", "label": "Dropdown, dynamisch geliefert", "datatype": "choice", "bind": "gallery.dynamic", "choices_from": "audio_devices" },
+              {
+                "id": "gallery.buttons",
+                "type": "setting",
+                "label": "ChoiceButtons",
+                "datatype": "choice",
+                "widget": "choice_buttons",
+                "bind": "gallery.buttons",
+                "choices": [ { "value": 1, "label": "Eins" }, { "value": 2, "label": "Zwei" }, { "value": 3, "label": "Drei" } ]
+              },
+              { "id": "gallery.multi", "type": "setting", "label": "Mehrfachauswahl, dynamisch", "description": "Wächst mit der Zahl der Optionen (Szenario „Auswahllisten ändern“).", "datatype": "multi_choice", "bind": "gallery.multi", "choices_from": "sounds" },
+              { "id": "gallery.multi_long", "type": "setting", "label": "Mehrfachauswahl, lange Liste begrenzt", "description": "max_lines 5 – nur hier scrollt die Liste selbst.", "datatype": "multi_choice", "bind": "gallery.multi_long", "choices": [ "Wort 1", "Wort 2", "Wort 3", "Wort 4", "Wort 5", "Wort 6", "Wort 7", "Wort 8", "Wort 9", "Wort 10", "Wort 11", "Wort 12" ], "options": { "max_lines": 5 } },
+              { "id": "gallery.color", "type": "setting", "label": "Farbeditor", "datatype": "color", "bind": "gallery.color" },
+              { "id": "gallery.color_alpha", "type": "setting", "label": "Farbeditor mit Alpha", "datatype": "color", "bind": "gallery.color_alpha", "alpha": true },
+              { "id": "gallery.font", "type": "setting", "label": "Schriftarteditor (optional)", "description": "Ohne eigene Auswahl gilt die Systemschrift; sie wird mit Namen und Vorschau gezeigt.", "datatype": "font", "bind": "gallery.font", "optional": true },
+              { "id": "gallery.font_required", "type": "setting", "label": "Schriftarteditor (Pflicht)", "datatype": "font", "bind": "gallery.font_required" }
+            ]
+          },
+          {
+            "id": "g.sounds",
+            "type": "page",
+            "label": "Sounds",
+            "children": [
+              { "id": "gallery.sound_manual", "type": "setting", "label": "Manuelle Vorschau", "datatype": "string", "widget": "sound_selection", "bind": "gallery.sound_manual", "optional": true, "options": { "bundled_path": "assets/sounds", "additional_paths": ["assets/extra_sounds"], "env_variable": "APP_SOUND_PATHS" } },
+              { "id": "gallery.sound_auto", "type": "setting", "label": "Vorschau bei Auswahl", "datatype": "string", "widget": "sound_selection", "bind": "gallery.sound_auto", "optional": true, "options": { "bundled_path": "assets/sounds", "auto_play": true } },
+              { "id": "gallery.sound_missing", "type": "setting", "label": "Sounddatei fehlt", "datatype": "string", "widget": "sound_selection", "bind": "gallery.sound_missing", "optional": true, "options": { "bundled_path": "assets/sounds" } }
+            ]
+          },
+          {
+            "id": "g.special",
+            "type": "page",
+            "label": "Spezial",
+            "children": [
+              {
+                "id": "gallery.hotkey",
+                "type": "setting",
+                "label": "HotkeyEditor",
+                "datatype": "hotkey",
+                "bind": "gallery.hotkey",
+                "optional": true,
+                "options": { "conflicts_from": "used_hotkeys", "reserved": { "Alt+F4": "Fenster schließen" } }
+              },
+              {
+                "id": "gallery.connection",
+                "type": "setting",
+                "label": "ServerConnectionEditor",
+                "description": "Adressen mit „fail“ scheitern in der Simulation.",
+                "datatype": "connection",
+                "bind": "gallery.connection",
+                "choices_from": "endpoints",
+                "actions": {
+                  "test": { "adapter": "memory", "name": "connection_test" },
+                  "apply": { "adapter": "memory", "name": "connection_apply" }
+                },
+                "options": { "schemes": [ "http", "https" ] }
+              },
+              { "id": "gallery.rating", "type": "setting", "label": "Custom-Widget", "datatype": "int", "widget": "rating", "bind": "gallery.rating", "min": 0, "max": 5 },
+              { "id": "gallery.action", "type": "action", "label": "Aktion mit Rückmeldung", "action": { "adapter": "memory", "name": "activate" } },
+              { "id": "gallery.action_fail", "type": "action", "label": "Aktion mit Fehlschlag", "action": { "adapter": "memory", "name": "fail" } },
+              { "id": "gallery.info", "type": "info", "text": "Informationselement: Hinweistext", "options": { "style": "info" } },
+              { "id": "gallery.warning", "type": "info", "text": "Informationselement: Warnung", "options": { "style": "warning" } },
+              { "id": "gallery.result", "type": "info", "label": "Ergebnis der Aktion", "source": { "action_result": "gallery.action_fail" } },
+              { "id": "gallery.live", "type": "info", "label": "Wirksamer Switch-Wert", "source": { "value": "gallery.switch" } }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "g.containers",
+        "type": "page",
+        "label": "Container",
+        "children": [
+          {
+            "id": "g.group",
+            "type": "group",
+            "label": "Groupbox mit horizontalem Container",
+            "children": [
+              {
+                "id": "g.hbox",
+                "type": "hbox",
+                "children": [
+                  {
+                    "id": "g.vbox_a",
+                    "type": "vbox",
+                    "label": "Vertikal A",
+                    "children": [
+                      { "id": "g.info_a1", "type": "info", "text": "Links oben" },
+                      { "id": "g.info_a2", "type": "info", "text": "Links unten" }
+                    ]
+                  },
+                  {
+                    "id": "g.vbox_b",
+                    "type": "vbox",
+                    "label": "Vertikal B",
+                    "children": [
+                      { "id": "g.info_b1", "type": "info", "text": "Rechts oben" },
+                      { "id": "g.info_b2", "type": "info", "text": "Rechts unten" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "g.collapsible",
+            "type": "collapsible",
+            "label": "Aufklappbare Gruppe",
+            "children": [
+              { "id": "gallery.deferred", "type": "setting", "label": "Zeitversetzt wirksam", "datatype": "int", "bind": "gallery.deferred", "min": 0, "max": 10, "default": 5, "effect": "next_activation" },
+              { "id": "gallery.immediate", "type": "setting", "label": "Sofort übernommen", "datatype": "bool", "widget": "switch", "bind": "gallery.immediate", "apply": "immediate" }
+            ]
+          },
+          {
+            "id": "g.grid",
+            "type": "grid",
+            "label": "Benutzerdefinierter Container (Raster)",
+            "options": { "columns": 2 },
+            "children": [
+              { "id": "g.cell1", "type": "info", "text": "Zelle 1", "options": { "style": "success" } },
+              { "id": "g.cell2", "type": "info", "text": "Zelle 2", "options": { "style": "info" } },
+              { "id": "g.cell3", "type": "info", "text": "Zelle 3", "options": { "style": "warning" } },
+              { "id": "g.cell4", "type": "info", "text": "Zelle 4", "options": { "style": "error" } }
+            ]
+          },
+          { "id": "g.catch_all", "type": "group", "label": "Auffanggruppe", "catch_all": { "adapter": "memory", "include": [ "gallery.extra_*" ] } }
+        ]
+      },
+      {
+        "id": "g.protected",
+        "type": "page",
+        "label": "Geschützt",
+        "children": [
+          {
+            "id": "g.protected_group",
+            "type": "protected_group",
+            "label": "Protected Groupbox",
+            "auth": { "scope": "local_admin" },
+            "children": [
+              { "id": "gallery.protected", "type": "setting", "label": "Geschützter Wert", "datatype": "int", "bind": "gallery.protected", "min": 0, "max": 10 },
+              { "id": "gallery.protected_action", "type": "action", "label": "Geschützte Aktion", "action": { "adapter": "memory", "name": "protected_task" } },
+              {
+                "id": "g.inner",
+                "type": "protected_group",
+                "label": "Verschachtelt",
+                "auth": { "scope": "inner" },
+                "children": [
+                  { "id": "gallery.inner", "type": "setting", "label": "Innerer Wert", "datatype": "string", "bind": "gallery.inner" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "g.external",
+            "type": "protected_group",
+            "label": "Extern verwaltete Berechtigung",
+            "auth": { "scope": "operator", "mode": "external" },
+            "children": [
+              { "id": "gallery.external", "type": "setting", "label": "Wert", "datatype": "string", "bind": "gallery.external" }
+            ]
+          },
+          {
+            "id": "g.hidden",
+            "type": "protected_group",
+            "label": "Variante „verborgen“",
+            "auth": { "scope": "local_admin", "locked_display": "hidden" },
+            "children": [
+              { "id": "gallery.hidden", "type": "setting", "label": "Verborgener Wert", "datatype": "string", "bind": "gallery.hidden" }
+            ]
+          },
+          {
+            "id": "g.readable",
+            "type": "protected_group",
+            "label": "Variante „nur lesbar“",
+            "auth": { "scope": "local_admin", "locked_display": "read_only" },
+            "children": [
+              { "id": "gallery.readable", "type": "setting", "label": "Lesbarer Wert", "datatype": "string", "bind": "gallery.readable" }
+            ]
+          },
+          { "id": "g.auth", "type": "auth", "label": "Authentifizierungswidget", "auth": { "scope": "local_admin" } }
+        ]
+      },
+      {
+        "id": "g.custom_page",
+        "type": "page",
+        "label": "Eigene Seite",
+        "children": [
+          { "id": "g.swatch", "type": "swatch_page", "options": { "caption": "Individuell gezeichnete Seite (registrierter Typ)" } }
+        ]
+      }
+    ]
+  }
+}

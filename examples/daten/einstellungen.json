@@ -1,0 +1,49 @@
+{
+  "$schema": "../../src/dynamic_settings_widget/data/settings_definition.schema.json",
+  "format": "dynamic-settings",
+  "version": 1,
+  "title": "Beispielanwendung",
+  "adapters": { "app": "Anwendung" },
+  "default_adapter": "app",
+  "root": {
+    "type": "tabs",
+    "children": [
+      {
+        "id": "general",
+        "type": "page",
+        "label": "Allgemein",
+        "children": [
+          { "id": "general.name", "type": "setting", "label": "Profilname", "datatype": "string", "bind": "profile.name", "min_length": 1 },
+          {
+            "id": "general.language",
+            "type": "setting",
+            "label": "Sprache",
+            "datatype": "choice",
+            "bind": "ui.language",
+            "choices": [ { "value": "de", "label": "Deutsch" }, { "value": "en", "label": "Englisch" } ]
+          },
+          { "id": "general.autostart", "type": "setting", "label": "Beim Anmelden starten", "datatype": "bool", "widget": "switch", "bind": "app.autostart" }
+        ]
+      },
+      {
+        "id": "appearance",
+        "type": "page",
+        "label": "Darstellung",
+        "children": [
+          {
+            "id": "appearance.font_size",
+            "type": "setting",
+            "label": "Schriftgröße",
+            "datatype": "int",
+            "widget": "slider_spin",
+            "bind": "ui.font_size",
+            "min": 8,
+            "max": 32,
+            "unit": "pt"
+          },
+          { "id": "appearance.accent", "type": "setting", "label": "Akzentfarbe", "datatype": "color", "bind": "ui.accent" }
+        ]
+      }
+    ]
+  }
+}

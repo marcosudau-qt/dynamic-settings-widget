@@ -1,0 +1,41 @@
+{
+  "$schema": "../../data/settings_override.schema.json",
+  "format": "dynamic-settings-override",
+  "version": 1,
+  "description": "Teilüberschreiben, Ergänzen, Verschieben, Umordnen und Ausblenden in demo.json.",
+  "operations": [
+    {
+      "op": "update",
+      "target": "appearance.font_size",
+      "set": { "label": "Schriftgröße der Anzeige", "max": 24, "widget": "int_spin" }
+    },
+    { "op": "update", "target": "/client/audio", "set": { "label": "Ton" } },
+    { "op": "update", "target": "server", "set": { "options": { "position": "right" } } },
+    { "op": "move", "target": "/client/history", "before": "client.general" },
+    { "op": "move", "target": "ui.language", "parent": "/client/appearance/main", "index": 0 },
+    { "op": "hide", "target": "client.diagnostics" },
+    {
+      "op": "add",
+      "parent": "/client/general",
+      "before": "client.clipboard",
+      "element": {
+        "id": "override.hint",
+        "type": "info",
+        "text": "Dieses Element stammt aus der Override-Datei.",
+        "options": { "style": "success" }
+      }
+    },
+    {
+      "op": "add",
+      "parent": "/server/session",
+      "element": {
+        "id": "override.vad",
+        "type": "setting",
+        "label": "VAD-Schwelle (Zweitdarstellung, erbt die Sperre)",
+        "datatype": "float",
+        "bind": { "adapter": "http", "key": "defaults.vad_threshold" }
+      }
+    },
+    { "op": "move", "target": "defaults.max_sessions", "parent": "/server/session" }
+  ]
+}

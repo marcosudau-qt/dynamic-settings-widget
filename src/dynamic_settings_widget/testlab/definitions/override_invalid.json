@@ -1,0 +1,11 @@
+{
+  "format": "dynamic-settings-override",
+  "version": 1,
+  "description": "Fehlerfall: unbekanntes Ziel, doppelte ID, unzulässiges Verschieben – wird vollständig verworfen.",
+  "operations": [
+    { "op": "update", "target": "audio.gain", "set": { "label": "Darf nicht teilweise wirken" } },
+    { "op": "hide", "target": "/client/gibt_es_nicht" },
+    { "op": "add", "parent": "/client", "element": { "id": "audio.gain", "type": "page" } },
+    { "op": "move", "target": "client", "parent": "client.audio" }
+  ]
+}

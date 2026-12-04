@@ -1,0 +1,10 @@
+{
+  "format": "dynamic-settings-override",
+  "version": 1,
+  "description": "Fehlerfall: versucht, Schutz und Bindung abzuschwächen – wird verworfen.",
+  "operations": [
+    { "op": "update", "target": "audio.gain", "set": { "max": 99 } },
+    { "op": "update", "target": "administration.defaults", "set": { "auth": null, "type": "group" } },
+    { "op": "update", "target": "defaults.max_sessions", "set": { "bind": { "adapter": "memory", "key": "gallery.int" } } }
+  ]
+}

@@ -1,0 +1,10 @@
+# The repository intentionally stores files with their original line endings
+# (the qualified 1.2.0 runtime mixes LF and CRLF). Disable any end-of-line
+# conversion so that every checkout - regardless of core.autocrlf - contains
+# exactly the committed bytes and builds a byte-identical wheel.
+* -text whitespace=cr-at-eol
+
+# Binary resources: no conversion, no textual diff or merge.
+*.wav binary
+*.png binary
+*.whl binary

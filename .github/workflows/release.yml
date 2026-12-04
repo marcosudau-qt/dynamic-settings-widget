@@ -1,0 +1,256 @@
+# Qualify one immutable default-branch commit BEFORE creating its release tag.
+# CI is reused in this run; the build artifact ID and manifest digest bind every write job.
+# dry_run=true never creates a tag or publishes. No rebuild after qualification.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version, e.g. 2.0.0"
+        required: true
+        type: string
+      commit:
+        description: "Full SHA of the candidate on the default branch"
+        required: true
+        type: string
+      confirm:
+        description: "Repeat the intended tag (vVERSION)"
+        required: true
+        type: string
+      dry_run:
+        description: "Qualify only; never tag or publish"
+        required: true
+        type: boolean
+        default: true
+
+permissions: {}
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check release identity before running candidate code
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+          CONFIRM: ${{ inputs.confirm }}
+          REF: ${{ github.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "marcosudau-qt/dynamic-settings-widget"
+          test "$REF" = "refs/heads/$DEFAULT_BRANCH"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$ ]]
+          [[ "$COMMIT" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          test "$COMMIT" = "$RUN_SHA"
+          test "$CONFIRM" = "v$VERSION"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Verify candidate version and full MIT license without a tag
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          python scripts/release_guard.py --tag "v$VERSION" --confirm "v$VERSION" --approved-version "$VERSION" --skip-git
+
+  qualify:
+    needs: preflight
+    permissions:
+      contents: read
+    # A job-level local reusable workflow resolves to the caller's commit.
+    # actionlint 1.7.12 does not support the newer self-repository spelling.
+    uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository]
+
+  dry-run-report:
+    if: ${{ inputs.dry_run }}
+    needs: [preflight, qualify]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.qualify.outputs.artifact_id }}
+          path: artifact
+      - name: Verify the exact qualified files
+        env:
+          MANIFEST_SHA: ${{ needs.qualify.outputs.manifest_sha }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          test "$(sha256sum artifact/SHA256SUMS.txt | cut -d' ' -f1)" = "$MANIFEST_SHA"
+          test "$(find artifact -type f | wc -l)" -eq 3
+          test -f "artifact/dynamic_settings_widget-$VERSION-py3-none-any.whl"
+          test -f "artifact/dynamic_settings_widget-$VERSION.tar.gz"
+          (cd artifact && sha256sum --check --strict SHA256SUMS.txt)
+      - name: Qualification report (no write jobs)
+        env:
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          echo "Qualified commit: $COMMIT" >> "$GITHUB_STEP_SUMMARY"
+          cat artifact/SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "DRY RUN: no tag, no PyPI upload, no GitHub release." >> "$GITHUB_STEP_SUMMARY"
+
+  tag:
+    if: ${{ inputs.dry_run == false }}
+    needs: [preflight, qualify]
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.qualify.outputs.artifact_id }}
+          path: artifact
+      - name: Verify the exact qualified files
+        env:
+          MANIFEST_SHA: ${{ needs.qualify.outputs.manifest_sha }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          test "$(sha256sum artifact/SHA256SUMS.txt | cut -d' ' -f1)" = "$MANIFEST_SHA"
+          test "$(find artifact -type f | wc -l)" -eq 3
+          test -f "artifact/dynamic_settings_widget-$VERSION-py3-none-any.whl"
+          test -f "artifact/dynamic_settings_widget-$VERSION.tar.gz"
+          (cd artifact && sha256sum --check --strict SHA256SUMS.txt)
+      - name: Check explicit approval and create annotated tag only now
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+          VERSION: ${{ inputs.version }}
+          APPROVED_VERSION: ${{ vars.RELEASE_APPROVED_VERSION }}
+          APPROVED_COMMIT: ${{ vars.RELEASE_APPROVED_COMMIT }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_VERSION" = "$VERSION"
+          test "$APPROVED_COMMIT" = "$COMMIT"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$DEFAULT_BRANCH" --jq .object.sha)" = "$COMMIT"
+          refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG")
+          existing=$(jq -r --arg ref "refs/tags/$TAG" '.[] | select(.ref == $ref) | .object.sha' <<< "$refs")
+          if [ -z "$existing" ]; then
+            object=$(gh api --method POST "repos/$GITHUB_REPOSITORY/git/tags" -f tag="$TAG" -f message="Qualified release $TAG" -f object="$COMMIT" -f type=commit --jq .sha)
+            [[ "$object" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+            test "${#object}" = "${#COMMIT}"
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$object" >/dev/null
+          fi
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG")
+          test "$(jq -r '.object.type' <<< "$ref")" = tag
+          object=$(jq -r '.object.sha' <<< "$ref")
+          [[ "$object" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          test "${#object}" = "${#COMMIT}"
+          annotated=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$object")
+          test "$(jq -r '.object.type' <<< "$annotated")" = commit
+          test "$(jq -r '.object.sha' <<< "$annotated")" = "$COMMIT"
+          test "$(jq -r '.tag' <<< "$annotated")" = "$TAG"
+
+  pypi:
+    if: ${{ inputs.dry_run == false }}
+    needs: [preflight, qualify, tag]
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.qualify.outputs.artifact_id }}
+          path: artifact
+      - name: Verify the exact qualified files
+        env:
+          MANIFEST_SHA: ${{ needs.qualify.outputs.manifest_sha }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          test "$(sha256sum artifact/SHA256SUMS.txt | cut -d' ' -f1)" = "$MANIFEST_SHA"
+          test "$(find artifact -type f | wc -l)" -eq 3
+          test -f "artifact/dynamic_settings_widget-$VERSION-py3-none-any.whl"
+          test -f "artifact/dynamic_settings_widget-$VERSION.tar.gz"
+          (cd artifact && sha256sum --check --strict SHA256SUMS.txt)
+      - name: Recheck approval and immutable tag before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+          VERSION: ${{ inputs.version }}
+          APPROVED_VERSION: ${{ vars.RELEASE_APPROVED_VERSION }}
+          APPROVED_COMMIT: ${{ vars.RELEASE_APPROVED_COMMIT }}
+        run: |
+          set -euo pipefail
+          test "$APPROVED_VERSION" = "$VERSION"
+          test "$APPROVED_COMMIT" = "$COMMIT"
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG")
+          test "$(jq -r '.object.type' <<< "$ref")" = tag
+          object=$(jq -r '.object.sha' <<< "$ref")
+          [[ "$object" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          test "${#object}" = "${#COMMIT}"
+          annotated=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$object")
+          test "$(jq -r '.object.type' <<< "$annotated")" = commit
+          test "$(jq -r '.object.sha' <<< "$annotated")" = "$COMMIT"
+          test "$(jq -r '.tag' <<< "$annotated")" = "$TAG"
+          mkdir dist
+          cp artifact/*.whl artifact/*.tar.gz dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
+
+  github-release:
+    if: ${{ inputs.dry_run == false }}
+    needs: [preflight, qualify, tag, pypi]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.qualify.outputs.artifact_id }}
+          path: artifact
+      - name: Verify the exact qualified files
+        env:
+          MANIFEST_SHA: ${{ needs.qualify.outputs.manifest_sha }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          test "$(sha256sum artifact/SHA256SUMS.txt | cut -d' ' -f1)" = "$MANIFEST_SHA"
+          test "$(find artifact -type f | wc -l)" -eq 3
+          test -f "artifact/dynamic_settings_widget-$VERSION-py3-none-any.whl"
+          test -f "artifact/dynamic_settings_widget-$VERSION.tar.gz"
+          (cd artifact && sha256sum --check --strict SHA256SUMS.txt)
+      - name: Recheck tag and create GitHub release with qualified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG")
+          test "$(jq -r '.object.type' <<< "$ref")" = tag
+          object=$(jq -r '.object.sha' <<< "$ref")
+          [[ "$object" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]]
+          test "${#object}" = "${#COMMIT}"
+          annotated=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$object")
+          test "$(jq -r '.object.type' <<< "$annotated")" = commit
+          test "$(jq -r '.object.sha' <<< "$annotated")" = "$COMMIT"
+          test "$(jq -r '.tag' <<< "$annotated")" = "$TAG"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes-file artifact/SHA256SUMS.txt artifact/*.whl artifact/*.tar.gz artifact/SHA256SUMS.txt

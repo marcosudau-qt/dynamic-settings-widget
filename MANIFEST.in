@@ -1,0 +1,23 @@
+# Source distribution contents. The wheel contents are defined in
+# pyproject.toml ([tool.setuptools.package-data]); this file affects the sdist only.
+include pyproject.toml README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include LICENSE* NOTICE*
+
+graft src
+graft tests
+graft docs
+graft examples
+graft scripts
+recursive-include .github/workflows *
+
+# Local Windows helper scripts expect a project-local .venv and are not part of the sdist.
+exclude start_testlab.bat start_testserver.bat
+
+global-exclude __pycache__ *.py[cod] *.so *.pyd *.log
+prune build
+prune dist
+prune .venv
+prune venv
+prune arbeitsdateien
+prune quellen
+prune work

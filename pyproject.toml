@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynamic-settings-widget"
+# Keep in sync with dynamic_settings_widget.__version__
+# (src/dynamic_settings_widget/__init__.py).
+version = "2.0.0"
+description = "Declarative PySide6 settings dialogs generated from JSON definitions"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "marcosudau-qt" }]
+keywords = ["pyside6", "qt", "settings", "preferences", "json", "widgets", "gui"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: User Interfaces",
+    "Typing :: Typed",
+]
+dependencies = ["PySide6-Essentials>=6.8"]
+
+[project.urls]
+Homepage = "https://github.com/marcosudau-qt/dynamic-settings-widget"
+Repository = "https://github.com/marcosudau-qt/dynamic-settings-widget"
+Issues = "https://github.com/marcosudau-qt/dynamic-settings-widget/issues"
+Changelog = "https://github.com/marcosudau-qt/dynamic-settings-widget/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.20"]
+audio = ["PySide6-Addons>=6.8"]
+
+[project.gui-scripts]
+dynamic-settings-testlab = "dynamic_settings_widget.testlab.app:main"
+
+[project.scripts]
+dynamic-settings-testserver = "dynamic_settings_widget.testlab.http_server:main"
+
+[tool.setuptools]
+# Only the explicitly listed package data below is shipped in the wheel;
+# MANIFEST.in controls the sdist only.
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["dynamic_settings_widget", "dynamic_settings_widget.*"]
+
+[tool.setuptools.package-data]
+"dynamic_settings_widget" = ["data/*.json", "py.typed"]
+"dynamic_settings_widget.testlab" = ["definitions/*.json", "definitions/voice_v2/*.json", "assets/sounds/*.wav", "assets/sounds/*/*.wav", "assets/extra_sounds/*.wav"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

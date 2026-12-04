@@ -1,0 +1,25 @@
+{
+  "format": "dynamic-settings",
+  "version": 1,
+  "title": "Fehlerhafte Basisdefinition",
+  "adapters": { "memory": "Dummy" },
+  "default_adapter": "memory",
+  "root": {
+    "type": "tabs",
+    "children": [
+      {
+        "id": "page",
+        "type": "page",
+        "children": [
+          { "id": "a", "type": "setting", "datatype": "int", "widget": "color", "bind": "x" },
+          { "id": "b", "type": "unbekannt" },
+          { "id": "a", "type": "info", "text": "doppelte ID" },
+          { "id": "c", "type": "setting", "datatype": "int", "bind": "y", "min": 10, "max": 1 },
+          { "id": "d", "type": "setting", "datatype": "bool", "bind": { "adapter": "fremd", "key": "z" } },
+          { "id": "e", "type": "info", "text": "?", "visible": { "setting": "gibt_es_nicht", "equals": 1 } }
+        ]
+      },
+      { "id": "wert", "type": "info", "text": "Kein Container im Register" }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "alexa",
+    "displayName": "Alexa",
+    "aliases": []
+  },
+  {
+    "id": "alice",
+    "displayName": "Alice",
+    "aliases": []
+  },
+  {
+    "id": "computer",
+    "displayName": "Computer",
+    "aliases": []
+  },
+  {
+    "id": "hey_alfred",
+    "displayName": "Hey Alfred",
+    "aliases": [
+      "alfred"
+    ]
+  },
+  {
+    "id": "hey_billy",
+    "displayName": "Hey Billy",
+    "aliases": [
+      "billy"
+    ]
+  },
+  {
+    "id": "hey_bro",
+    "displayName": "Hey Bro",
+    "aliases": [
+      "bro"
+    ]
+  },
+  {
+    "id": "hey_glados",
+    "displayName": "Hey GLaDOS",
+    "aliases": [
+      "glados"
+    ]
+  },
+  {
+    "id": "hey_hermes",
+    "displayName": "Hey Hermes",
+    "aliases": [
+      "hermes"
+    ]
+  },
+  {
+    "id": "hey_jarvis",
+    "displayName": "Hey Jarvis",
+    "aliases": [
+      "jarvis"
+    ]
+  },
+  {
+    "id": "hey_lucy",
+    "displayName": "Hey Lucy",
+    "aliases": [
+      "lucy"
+    ]
+  },
+  {
+    "id": "hey_luna",
+    "displayName": "Hey Luna",
+    "aliases": [
+      "luna"
+    ]
+  },
+  {
+    "id": "hey_max",
+    "displayName": "Hey Max",
+    "aliases": [
+      "max"
+    ]
+  },
+  {
+    "id": "hey_mira",
+    "displayName": "Hey Mira",
+    "aliases": [
+      "mira"
+    ]
+  },
+  {
+    "id": "hey_mycroft",
+    "displayName": "Hey Mycroft",
+    "aliases": [
+      "mycroft"
+    ]
+  },
+  {
+    "id": "hey_nabu",
+    "displayName": "Hey Nabu",
+    "aliases": [
+      "nabu"
+    ]
+  },
+  {
+    "id": "hey_nexus",
+    "displayName": "Hey Nexus",
+    "aliases": [
+      "nexus"
+    ]
+  },
+  {
+    "id": "hey_nova",
+    "displayName": "Hey Nova",
+    "aliases": [
+      "nova"
+    ]
+  },
+  {
+    "id": "hey_oracle",
+    "displayName": "Hey Oracle",
+    "aliases": [
+      "oracle"
+    ]
+  },
+  {
+    "id": "hey_rhasspy",
+    "displayName": "Hey Rhasspy",
+    "aliases": [
+      "rhasspy"
+    ]
+  },
+  {
+    "id": "hey_rocky",
+    "displayName": "Hey Rocky",
+    "aliases": [
+      "rocky"
+    ]
+  },
+  {
+    "id": "ivy",
+    "displayName": "Ivy",
+    "aliases": []
+  },
+  {
+    "id": "pico",
+    "displayName": "Pico",
+    "aliases": []
+  },
+  {
+    "id": "stop",
+    "displayName": "Stop",
+    "aliases": []
+  },
+  {
+    "id": "timer",
+    "displayName": "Timer",
+    "aliases": []
+  },
+  {
+    "id": "weather",
+    "displayName": "Weather",
+    "aliases": []
+  }
+]

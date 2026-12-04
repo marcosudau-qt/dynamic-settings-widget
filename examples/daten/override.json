@@ -1,0 +1,15 @@
+{
+  "$schema": "../../src/dynamic_settings_widget/data/settings_override.schema.json",
+  "format": "dynamic-settings-override",
+  "version": 1,
+  "description": "Passt die Beispieldefinition an, ohne sie zu ändern.",
+  "operations": [
+    { "op": "update", "target": "appearance.font_size", "set": { "label": "Schriftgröße (höchstens 20 pt)", "max": 20 } },
+    { "op": "move", "target": "general.language", "parent": "/appearance", "index": 0 },
+    {
+      "op": "add",
+      "parent": "/general",
+      "element": { "id": "override.hint", "type": "info", "text": "Dieser Hinweis stammt aus der Override-Datei.", "options": { "style": "info" } }
+    }
+  ]
+}

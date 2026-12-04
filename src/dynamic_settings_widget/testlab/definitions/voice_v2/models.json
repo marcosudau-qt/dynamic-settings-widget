@@ -1,0 +1,141 @@
+[
+  {
+    "id": "faster-whisper-tiny",
+    "engine": "faster_whisper",
+    "model": "tiny"
+  },
+  {
+    "id": "faster-whisper-tiny.en",
+    "engine": "faster_whisper",
+    "model": "tiny.en"
+  },
+  {
+    "id": "faster-whisper-base",
+    "engine": "faster_whisper",
+    "model": "base"
+  },
+  {
+    "id": "faster-whisper-base.en",
+    "engine": "faster_whisper",
+    "model": "base.en"
+  },
+  {
+    "id": "faster-whisper-small",
+    "engine": "faster_whisper",
+    "model": "small"
+  },
+  {
+    "id": "faster-whisper-small.en",
+    "engine": "faster_whisper",
+    "model": "small.en"
+  },
+  {
+    "id": "faster-whisper-medium",
+    "engine": "faster_whisper",
+    "model": "medium"
+  },
+  {
+    "id": "faster-whisper-medium.en",
+    "engine": "faster_whisper",
+    "model": "medium.en"
+  },
+  {
+    "id": "faster-whisper-large-v2",
+    "engine": "faster_whisper",
+    "model": "large-v2"
+  },
+  {
+    "id": "faster-whisper-large-v3",
+    "engine": "faster_whisper",
+    "model": "large-v3"
+  },
+  {
+    "id": "faster-whisper-large-v3-turbo",
+    "engine": "faster_whisper",
+    "model": "large-v3-turbo"
+  },
+  {
+    "id": "kroko-de-community-64-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Community-64-L-Streaming-001.data",
+    "tier": "community",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-community-128-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Community-128-L-Streaming-001.data",
+    "tier": "community",
+    "language": "de"
+  },
+  {
+    "id": "kroko-en-community-64-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-EN-Community-64-L-Streaming-001.data",
+    "tier": "community",
+    "language": "en"
+  },
+  {
+    "id": "kroko-en-community-128-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-EN-Community-128-L-Streaming-001.data",
+    "tier": "community",
+    "language": "en"
+  },
+  {
+    "id": "kroko-de-pro-16-m",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-16-M-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-pro-16-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-16-L-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-pro-32-m",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-32-M-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-pro-32-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-32-L-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-pro-64-m",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-64-M-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-pro-64-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-64-L-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-pro-128-m",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-128-M-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  },
+  {
+    "id": "kroko-de-pro-128-l",
+    "engine": "kroko_onnx",
+    "model": "Kroko-DE-Pro-128-L-Streaming-001.data",
+    "tier": "pro",
+    "language": "de"
+  }
+]
