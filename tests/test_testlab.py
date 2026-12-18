@@ -185,8 +185,8 @@ def test_gallery_definition_and_regeneration(lab):
 
 
 def test_standalone_gallery_covers_all_widgets(lab):
-    # Korrekturlauf 01: Galerie um neue Varianten erweitert (17 → 25); jede autarke Klasse ist direkt vertreten.
-    assert set(lab.gallery.editors) == set(EDITORS) and len(EDITORS) == 28
+    # Vier generische F3-Komponenten ergänzen die zuvor 28 Galerieeinträge.
+    assert set(lab.gallery.editors) == set(EDITORS) and len(EDITORS) == 32
     from dynamic_settings_widget import standalone
 
     shown = {type(e) for e in lab.gallery.editors.values()} | {type(lab.gallery.action), type(lab.gallery.auth),
@@ -194,6 +194,7 @@ def test_standalone_gallery_covers_all_widgets(lab):
     for name in ("TextEditor", "EditableLabel", "PasswordEditor", "IntSpinBox", "FloatSpinBox", "SliderSpinBox",
                  "HotkeyEditor", "CheckBoxEditor", "SwitchEditor", "DropdownEditor", "ChoiceButtonsEditor",
                  "MultiChoiceEditor", "ColorEditor", "FontEditor", "PathEditor", "ServerConnectionEditor",
+                 "ExactIntEditor", "TypedListEditor", "StringMapEditor", "StructureViewer",
                  "ActionButton", "AuthWidget", "ProtectedGroupBox"):  # fmt: skip
         assert getattr(standalone, name) in shown, name
     lab.tabs.setCurrentWidget(lab.gallery)

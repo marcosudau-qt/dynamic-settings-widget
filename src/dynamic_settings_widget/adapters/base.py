@@ -15,7 +15,7 @@ from typing import Any
 
 from ..core.common import SecretValue, UNSET
 from ..core.datatypes import Option
-from ..core.state import ValueReport, WriteRequest, WriteResult
+from ..core.state import ChangeDetails, ValueReport, WriteRequest, WriteResult, WriteStatus
 
 
 class AdapterError(Exception):
@@ -32,6 +32,19 @@ class PermissionDenied(AdapterError):
 
 class OutcomeUnknown(AdapterError):
     """Es ist unklar, ob die Operation ausgeführt wurde (z. B. Zeitüberschreitung)."""
+
+
+@dataclass(frozen=True)
+class OperationMeta:
+    """Entdeckbare Fähigkeit für einen Key; der Adapter prüft jeden Aufruf erneut."""
+
+    action: str
+    available: bool = True
+    reason: str = ""
+    required_params: tuple[str, ...] = ()
+    requires_revision: bool = True
+    permission: str | None = None
+    mutating: bool = True
 
 
 @dataclass(frozen=True)
@@ -52,6 +65,7 @@ class KeyMeta:
     choices_list: str | None = None
     default: Any = UNSET
     effect: str = ""
+    operations: Mapping[str, OperationMeta] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -72,6 +86,8 @@ class ActionResult:
     ok: bool
     message: str = ""
     data: Any = None
+    details: ChangeDetails | None = None
+    status: WriteStatus | None = None
 
 
 @dataclass(frozen=True)

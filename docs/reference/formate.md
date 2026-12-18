@@ -246,3 +246,15 @@ Optionsnamen und -werte, Darstellungsfelder und -Enums, Bedingungsoperatoren, We
 Adapterstatus, Override-Operationen und deren Felder sowie die tatsächliche Verwendung jeder
 registrierten Option im Code. Jede Abweichung ist ein Befund, keine stillschweigende
 Toleranz.
+
+## Strukturwerte und Bindungsaktionen
+
+`string_list`, `int_list` und `float_list` verwenden `typed_list`.
+`string_map` ist Datentyp und Standardeditor für Textzuordnungen.
+`object` und `object_list` verwenden `structure_view`. `exact_int` bearbeitet
+`int` mit exakter Darstellung. `items`, `keys`, `values`, `properties`,
+`required`, `additional_properties` und `unique_items` sind die zusätzlichen
+Strukturgrenzen. `action.operation` und `action.setting` binden eine Aktion
+an Adaptermetadaten und eine Einstellung.
+
+Details und Beispiele stehen im [Definitionsformat](../DEFINITIONSFORMAT.md).

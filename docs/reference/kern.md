@@ -222,6 +222,9 @@ Verweis auf eine Aktion. Felder `adapter` (`None` = Anwendungsaktion aus
 `register_action`), `name`, `params` (feste Parameter) und `params_from`
 (Parametername → Element-ID, deren angezeigter Wert übergeben wird).
 
+`operation` und `setting` aktivieren optional eine Bindungsoperation und
+benennen ihre Operations-ID sowie die Einstellung.
+
 <!-- ref: dynamic_settings_widget.core.model.AuthSpec -->
 ### `AuthSpec` (indirekt)
 
@@ -280,6 +283,11 @@ Fachliche Grenzen eines Werts. Felder (alle optional): `optional` (`False`), `mi
 Welche Felder zu welchem Datentyp passen, steht in [Formate](formate.md#datentypen).
 `merged(**changes)` liefert eine Kopie mit geänderten Feldern. Die Sitzung schneidet
 lokale und Adaptergrenzen; es gilt stets die strengere (`SettingsSession.constraints()`).
+
+`items` begrenzt Listeneinträge, `keys` und `values` begrenzen Map-Einträge.
+`properties` typisiert einzelne Objekteigenschaften. `required` verlangt
+Feldnamen und `additional_properties` steuert zusätzliche Felder.
+`unique_items` verlangt eindeutige Listeneinträge.
 
 <!-- ref: dynamic_settings_widget.core.datatypes.Option -->
 ### `Option(value, label, description="", available=True, unavailable_reason="")`
@@ -458,6 +466,29 @@ Freitext `message`, Wirksamkeitszeitpunkt `effective_from` und `sequence` (wäch
 jeder Zustandsänderung; ordnet sich überholende Meldungen). `UNSET` heißt „nicht
 gemeldet“.
 
+`requested_source`, `effective_source` und `apply_info` melden Quellen und
+Anwendungszustand. Mit `authoritative` ersetzen auch `UNSET`-Felder den
+früheren Zustand.
+
+<!-- ref: dynamic_settings_widget.core.state.ValueSource -->
+### ValueSource
+
+`kind` benennt die Herkunftsart. `label` ist eine optionale Anzeige für die
+Quellschicht, `reference` eine Referenz des Adapters.
+
+<!-- ref: dynamic_settings_widget.core.state.ApplyInfo -->
+### ApplyInfo
+
+`status` benennt den Anwendungszustand. `message` erklärt ihn und `when`
+beschreibt optional den Wirksamkeitszeitpunkt.
+
+<!-- ref: dynamic_settings_widget.core.state.ChangeDetails -->
+### ChangeDetails
+
+`apply_info` ergänzt den Anwendungszustand. `field_errors` ordnet Meldungen
+Feld-IDs zu. `affected_keys` nennt betroffene Bindungen desselben Adapters.
+`reports` enthält deren bestätigte Folgeberichte.
+
 <!-- ref: dynamic_settings_widget.core.state.WriteRequest -->
 ### `WriteRequest(key, value, base_revision=None)`
 
@@ -475,6 +506,9 @@ Stufe: stabil · unveränderliche Datenklasse · Quelle: [core/state.py](../../s
 Antwort je `WriteRequest`: `key`, `status` (`WriteStatus`), Begründung `message` und
 optional der neue Stand `report` (`ValueReport`). Fehlt ein Ergebnis, wertet die Sitzung
 den Schlüssel als `UNKNOWN`.
+
+`details` liefert zusätzliche Anwendungs- und Ergebnisinformationen.
+Beim erweiterten Vertrag bestätigt `report` den geschriebenen Hauptwert.
 
 <!-- ref: dynamic_settings_widget.core.state.ValueState -->
 ### `ValueState`
@@ -508,3 +542,6 @@ Methoden der Sitzung (kein Anwendungsvertrag): `equal(a, b)`, `edit(value)`,
 `discard()`, `begin_submit(token)`, `finish_submit(token, result)` (`False` bei
 veraltetem Token), `report(report, *, epoch=None)` (`False` bei veralteter Meldung),
 `invalidate_in_flight(message)` und `reset_context()`.
+
+`requested_source`, `effective_source`, `apply_info`, `field_errors` und
+`affected_keys` halten die zuletzt übernommenen Zusatzinformationen der Bindung.

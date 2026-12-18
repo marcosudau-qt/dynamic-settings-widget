@@ -1,4 +1,4 @@
-# Typenkatalog – Dynamic Settings Widget 2.0.0
+# Typenkatalog – Dynamic Settings Widget
 
 Stand 27.11.2026. Abgeglichen mit `core/datatypes.py`, `core/registry.py`, `ui/builders.py` und `standalone/`.
 
@@ -9,7 +9,7 @@ Stand 27.11.2026. Abgeglichen mit `core/datatypes.py`, `core/registry.py`, `ui/b
 | Datentyp | Wert | Standardeditor | Alternative |
 |---|---|---|---|
 | bool | true/false | checkbox | switch |
-| int | Ganzzahl ±2^53 | int_spin | slider_spin |
+| int | exakte Ganzzahl | int_spin | slider_spin, exact_int |
 | float | endliche Zahl | float_spin | slider_spin |
 | string | Text | text | editable_label, sound_selection |
 | secret | verdeckter Text | password | – |
@@ -46,6 +46,19 @@ Stand 27.11.2026. Abgeglichen mit `core/datatypes.py`, `core/registry.py`, `ui/b
 | server_connection | ServerConnectionEditor | schemes, default_scheme, endpoints, allow_path, placeholder; actions.test/actions.apply |
 
 Gemeinsame API: `value()`, `set_value(v)`, `value_changed`, `value_edited`, `set_constraints()`, `set_choices()`, `set_read_only()`, `input_error()`, `commit()`. Siehe [WIDGETS.md](WIDGETS.md). Editoroptionen stehen unter `options`, allgemeine Constraints direkt an der Einstellung. Hotkey-Konfliktprüfung ist keine globale OS-Registrierung.
+
+### Additive Typen und Registrierungen
+
+| Datentyp | Registrierter Editor | Darstellung |
+|---|---|---|
+| `string_list`, `int_list`, `float_list` | `typed_list` | Geordnete Liste mit Hinzufügen, Bearbeiten, Entfernen und Verschieben |
+| `string_map` | `string_map` | Textschlüssel und Textwert je Zeile, eindeutige Schlüssel |
+| `object`, `object_list` | `structure_view` | Kopierbare, schreibgeschützte JSON-Ansicht |
+| `int` | `exact_int` | Dezimale Texteingabe für exakte Ganzzahlen, auch signed 64 Bit |
+
+`int_spin` bleibt die Standardwahl für `int`. Die zulässigen Fachwerte und die
+Darstellungsgrenzen der konkreten Editorwahl werden getrennt geprüft.
+Die neuen Regeln und Zahlenbereiche stehen im [Definitionsformat](DEFINITIONSFORMAT.md).
 
 ## 3. Container und andere Elemente
 

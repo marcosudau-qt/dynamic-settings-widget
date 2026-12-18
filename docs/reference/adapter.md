@@ -101,6 +101,17 @@ Die Sitzung schneidet `constraints` mit den Grenzen der Definition; meldet der A
 einen anderen Datentyp als die Definition, wird die Bindung schreibgeschützt und eine
 Diagnose erzeugt.
 
+`operations` enthält optional die angebotenen Fähigkeiten je Schlüssel.
+
+<!-- ref: dynamic_settings_widget.adapters.base.OperationMeta -->
+### OperationMeta
+
+`action` benennt das aufzurufende Adapterverfahren. `available` und `reason`
+beschreiben seine Verfügbarkeit. `required_params` enthält benötigte
+Eingaben. `requires_revision` verlangt die bestätigte Basisrevision.
+`permission` bindet die Fähigkeit an einen Scope. `mutating` markiert eine
+Mutation, die eine beschreibbare Bindung voraussetzt.
+
 <!-- ref: dynamic_settings_widget.adapters.base.AdapterDescription -->
 ### `AdapterDescription(keys={}, permissions={}, complete=False)`
 
@@ -117,6 +128,9 @@ Stufe: stabil · unveränderliche Datenklasse · Tests: `test_session.py`, `test
 
 Ergebnis einer Aktion: Erfolg `ok`, Meldung `message` (wird geschwärzt angezeigt) und
 beliebige Zusatzdaten `data` (werden geschwärzt protokolliert).
+
+`details` liefert optionale Feldfehler, betroffene Schlüssel und bestätigte
+Folgewerte. `status` enthält optional die Ergebnisart aus `WriteStatus`.
 
 <!-- ref: dynamic_settings_widget.adapters.base.AuthResult -->
 ### `AuthResult(granted, message="")`

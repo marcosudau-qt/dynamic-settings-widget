@@ -1,6 +1,6 @@
 # Öffentlicher Editorvertrag 1.0
 
-Gültig ab Dynamic Settings Widget 1.2.0, unverändert in 2.0.0. **MUST**, **SHOULD** und **MAY** bezeichnen verbindliche Anforderungen, Empfehlungen und optionale Fähigkeiten. Inkompatible Änderungen erfordern eine neue Hauptversion des Vertrags. `register_widget(name, factory, datatypes=…, options=…)` bleibt der Einstieg. Die Factory erhält einen `BuildContext` und MUST eine neue `QWidget`-Instanz mit dem folgenden Vertrag liefern. `ValueEditor` ist eine optionale Implementierungshilfe. JSON referenziert registrierte Namen.
+Gültig ab Dynamic Settings Widget 1.2.0. Version 2.1.0 ergänzt Editoren unter demselben Vertrag. **MUST**, **SHOULD** und **MAY** bezeichnen verbindliche Anforderungen, Empfehlungen und optionale Fähigkeiten. Inkompatible Änderungen erfordern eine neue Hauptversion des Vertrags. `register_widget(name, factory, datatypes=…, options=…)` bleibt der Einstieg. Die Factory erhält einen `BuildContext` und MUST eine neue `QWidget`-Instanz mit dem folgenden Vertrag liefern. `ValueEditor` ist eine optionale Implementierungshilfe. JSON referenziert registrierte Namen.
 
 | Schnittstelle | Verbindliche Semantik |
 | --- | --- |
@@ -33,6 +33,15 @@ register_editors(registry)
 
 [eigener_typ.py](../examples/eigener_typ.py) registriert einen Drehregler auf Basis von `ValueEditor` und einen unabhängigen `QLineEdit`-Editor. Die Tests führen beide in allen drei Modi aus. Eine fehlerhafte Factory meldet den registrierten Typ, die Element-ID und fehlende Vertragsmitglieder.
 
-Die [Bridge](../src/dynamic_settings_widget/widgets/bridge.py) übersetzt `Constraints` in die `configure()`-Parameter der Einzelwidgets und reicht `Option`-Objekte an auswählende Widgets weiter. Beim Passwortfeld übersetzt sie die Geheimwertmarken. Die 22 [autarken Komponenten](EINZELWIDGETS.md) bleiben separat kopierbare Einzeldateien mit Standardbibliothek und PySide6. QtMultimedia ist für die Soundvorschau optional.
+Die [Bridge](../src/dynamic_settings_widget/widgets/bridge.py) übersetzt `Constraints` in die `configure()`-Parameter der Einzelwidgets und reicht `Option`-Objekte an auswählende Widgets weiter. Beim Passwortfeld übersetzt sie die Geheimwertmarken. Die 26 [autarken Komponenten](EINZELWIDGETS.md) bleiben separat kopierbare Einzeldateien mit Standardbibliothek und PySide6. QtMultimedia ist für die Soundvorschau optional.
+
+Die zusätzlichen Text- und Tabelleneditoren schließen Eingaben beim Fokuswechsel,
+mit Eingabe oder mit `commit()` ab. Ein ungültiger Entwurf bleibt im Editor und
+meldet einen Eingabefehler. Die zuletzt gültige typisierte Eingabe bleibt über
+`value()` abrufbar. Die Session blockiert eine Übernahme bei unfertigen,
+ungültigen Eingaben. Optional signalisieren `has_uncommitted_input()` und
+`input_pending_changed(bool)` einen noch offenen Abschluss. `set_unknown()` und
+`is_unknown()` erlauben den neuen Editoren eine eigene Darstellung für `UNSET`.
+Sie empfangen `None` weiterhin über `set_value(None)`.
 
 Ein **Editor** repräsentiert einen typisierten, gebundenen Wert. Eine **Action** löst einen registrierten Vorgang bewusst aus. Ein **Custom-Element** kann eigene Inhalte wie eine Pegelanzeige oder Seite rendern. Es erhält seinen eigenen Builder und implementiert bei Bedarf die entsprechende Access-Behandlung.

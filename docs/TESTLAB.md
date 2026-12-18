@@ -17,6 +17,7 @@ HTTP-Testserver. Es spricht keine Hardware und keine externen Server an.
 | `--no-server` | Testserver nicht automatisch starten |
 | `--theme system\|light\|dark` | Farbschema |
 | `--style Fusion` | Qt-Stil (Standard: Stil des Systems) |
+| `--profile structured` | generisches Offline-Profil für strukturierte Werte und Bindungsaktionen |
 | `--profile voice-v2` | direkt mit dem Beispielprofil Voice STT V2 starten (siehe unten) |
 
 Das TestLab startet den Testserver standardmäßig als eigenen Prozess und beendet ihn beim
@@ -129,3 +130,34 @@ Im Quellstand ohne aktivierte Umgebung: `.\.venv\Scripts\python.exe -m dynamic_s
 - **Administration** · Mit `dummy-local` freigeben. Final- und Realtime-Engine filtern jeweils ihre eigenen Modelle. Ein gemeinsames Modell sperrt die separate Realtime-Auswahl. Die Kroko-Aktion wechselt den simulierten Lizenzstatus. **Berechtigungen entziehen** sperrt alle Untertabs.
 
 Katalog und Layout enthalten die Standardwerte der nachgebildeten Anwendung. Im Profil sind Verbindung, Hardware, Aktionen und Verfügbarkeiten simuliert. Einstellungen und Aktionen wirken im Arbeitsspeicher. [Katalog und Layout](KATALOG_LAYOUT.md)
+
+
+## Beispielprofil Strukturierte Einstellungen
+
+```powershell
+python -m dynamic_settings_widget.testlab --profile structured
+```
+
+Das Profil lässt sich auch über **Basis → Strukturierte Einstellungen (Offline)**
+öffnen. Seine paketierten JSON-Dateien enthalten einen fachlichen Katalog und
+ein getrenntes Layout. Ein eigener Speicheradapter stellt alle Daten bereit.
+
+1. Suchpfade umsortieren und doppelte Einträge stehen lassen. Die Stichproben
+   und der Zähler zeigen Ganzzahlen über 2⁵³. Am Zähler kann 9223372036854775807
+   eingegeben und übernommen werden.
+2. In Aliaszuordnungen einen doppelten Schlüssel versuchen. Der Entwurf bleibt
+   sichtbar und Übernehmen meldet den Fehler. Nach der Korrektur schreibt
+   Übernehmen per SET. Leeren und Nicht setzen erzeugen unterschiedliche Werte.
+3. **Aliase auf Gruppenvorgabe zurücksetzen** startet RESET. Die Gruppenvorgabe
+   hat eine eigene Herkunft in den Details. Die Statusübersicht zeigt die
+   bestätigte Folgeänderung. Mit der externen Rolle **operator** wird UNDO
+   bedienbar. Nach Entzug ist es gesperrt. Einzelentfernung ist als unverfügbare
+   Fähigkeit sichtbar.
+4. Zeitabstände ändern, übernehmen und **Ausstehendes wirksam machen** klicken.
+   Angeforderte und wirksame Werte sind vorher getrennt sichtbar. Die Szenarien
+   Konflikt und unklarer Ausgang lassen sich über **Schreiben** auslösen.
+5. Die vier neuen Einzeldateien im Reiter **Einzelne Widgets** verwenden. Dort
+   laufen sie ohne Bridge, Katalog und Adapter.
+
+Die automatische Prüfung läuft offscreen. Sie deckt Funktionsverhalten und
+Moduswechsel ab.

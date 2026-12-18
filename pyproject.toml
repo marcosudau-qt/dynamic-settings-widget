@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "dynamic-settings-widget"
 # Keep in sync with dynamic_settings_widget.__version__
 # (src/dynamic_settings_widget/__init__.py).
-version = "2.0.0"
+version = "2.1.0"
 description = "Declarative PySide6 settings dialogs generated from JSON definitions"
 readme = "README.md"
 requires-python = ">=3.11"

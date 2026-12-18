@@ -23,6 +23,7 @@ class SettingsView(QWidget):
     """Rendert den Elementbaum. Der Renderer kennt keine konkreten Typen, nur das Register."""
 
     element_built = Signal(str)
+    pending_input_changed = Signal()
 
     def __init__(self, session: SettingsSession, registry: TypeRegistry, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -50,6 +51,7 @@ class SettingsView(QWidget):
         self._badge_timer.timeout.connect(self._update_badges)
 
         session.state_changed.connect(self._on_state)
+        session.draft_discarded.connect(self._on_draft_discarded)
         session.access_changed.connect(self._on_access)
         session.choices_changed.connect(self._on_choices)
         session.constraints_changed.connect(self._on_constraints)
@@ -75,6 +77,10 @@ class SettingsView(QWidget):
         element_type = self.registry.elements[element.type]
         widget = element_type.builder(BuildContext(self, element))
         self.widgets[element.id] = widget
+        if isinstance(widget, SettingRow):
+            pending = getattr(widget.editor, "input_pending_changed", None)
+            if pending is not None:
+                pending.connect(lambda _: self.pending_input_changed.emit())
         widget.setObjectName(element.id)
         if element.is_container:
             if not isinstance(widget, ContainerWidget):
@@ -229,6 +235,15 @@ class SettingsView(QWidget):
         if isinstance(widget, ElementWidget) and not element.is_container:
             widget.focus_editor()
         return True
+
+    def _on_draft_discarded(self, element_id: str) -> None:
+        row = self.widgets.get(element_id)
+        if isinstance(row, SettingRow) and row.has_pending_input():
+            row.reset_input()
+
+    def has_pending_input(self) -> bool:
+        return any(isinstance(row, SettingRow) and row.element.apply != "explicit" and row.has_pending_input()
+                   for row in self.widgets.values())
 
     def commit_editors(self) -> list[str]:
         """Schließt angefangene Texteingaben ab (vor Übernehmen)."""

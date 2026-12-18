@@ -36,7 +36,8 @@ FURTHER = {
 
 
 def test_every_widget_has_its_own_file():
-    assert EDITORS_15 | FURTHER == set(MODULES)
+    new = {"exact_int_editor", "typed_list_editor", "string_map_editor", "structure_viewer"}
+    assert EDITORS_15 | FURTHER | new == set(MODULES)
     from dynamic_settings_widget.standalone import FILES as listed
 
     assert set(listed) == {p.name for p in FILES}
@@ -128,7 +129,10 @@ def _block(source: str, start: str) -> str | None:
     return match.group(0) if match else None
 
 
-@pytest.mark.parametrize("block", ["Wertbasis", "Statustext", "Mausrad-Schutz", "Symbole", "Auswahloptionen", "Zahlenkern"])
+@pytest.mark.parametrize("block", [
+    "Wertbasis", "Statustext", "Mausrad-Schutz", "Symbole", "Auswahloptionen", "Zahlenkern",
+    "Strukturwertbasis", "Tabellenentwurf",
+])
 def test_copied_blocks_are_identical(block):
     """Bewusst kopierte Hilfen dürfen nicht auseinanderlaufen."""
     found = {p.name: b for p in FILES if (b := _block(p.read_text(encoding="utf-8"), block))}
@@ -143,7 +147,8 @@ def test_framework_uses_the_standalone_classes():
     for name in ("TextEditor", "PasswordEditor", "IntSpinBox", "FloatSpinBox", "SliderSpinBox", "HotkeyEditor",
                  "CheckBoxEditor", "SwitchEditor", "DropdownEditor", "ChoiceButtonsEditor", "MultiChoiceEditor",
                  "ColorEditor", "FontEditor", "PathEditor", "ServerConnectionEditor", "EditableLabel",
-                 "SoundSelectionWidget"):  # fmt: skip
+                 "SoundSelectionWidget", "ExactIntEditor", "TypedListEditor", "StringMapEditor",
+                 "StructureViewer"):  # fmt: skip
         assert issubclass(getattr(widgets, name), getattr(standalone, name)), name
         bridge_source = Path(sys.modules[getattr(widgets, name).__module__].__file__).read_text(encoding="utf-8")
         assert "def _apply_value" not in bridge_source  # Wertlogik nur in der Einzeldatei

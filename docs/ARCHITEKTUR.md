@@ -67,6 +67,11 @@ davon an beliebiger Stelle, wird die **ganze Meldung** durch einen generischen T
 ersetzt; in eigenen Protokolltexten der Sitzung gilt das bei einem Vorkommen als
 eigenes Wort. Vom Adapter gelieferte Aktionsdaten werden ebenso streng behandelt.
 
+Optionale Adapterdetails bleiben an bestehende Request-Tokens, Kontexte, Revisionen
+und Sequenzen gebunden. Bestätigte Folgewerte laufen über denselben Zustandspfad
+wie `ValuesChanged`. Gebundene Aktionen verwenden die aktuelle Metadatenfreigabe
+und die bestätigte Basisrevision. Die Ausführung und Rechteprüfung liegen beim Adapter.
+
 ## Öffentliche Schnittstellen
 
 - Laden: `load_definitions`, `LoadResult`, `DefinitionError`, `Diagnostic`, `OVERRIDE_ENV`
@@ -82,7 +87,11 @@ eigenes Wort. Vom Adapter gelieferte Aktionsdaten werden ebenso streng behandelt
 ## Bekannte Grenzen
 
 - Oberflächentexte sind deutsch; es gibt keine Übersetzungsschicht.
-- Ganzzahlen außerhalb ±2⁵³ werden abgelehnt.
+- `int_spin` und der Integer-Modus von `slider_spin` sind auf ±2⁵³ beschränkt.
+  Der Datentyp `int` und `exact_int` arbeiten mit exakten Python-Ganzzahlen.
+  Die Session sperrt Qt-Zahleneditoren bei unpassenden Werten oder Grenzen.
+- `object` und `object_list` haben eine eingebaute Leseansicht. Die Validierung
+  unterstützt die unter [Definitionsformat](DEFINITIONSFORMAT.md) genannten Strukturgrenzen.
 - Hotkeys: eine einzelne Kombination; die Windows-Taste fängt das Betriebssystem meist ab.
 - Konflikte werden gegen bekannte Belegungen geprüft, nicht systemweit.
 - Farben folgen der Qt-Palette; ein anwendungsweites Stylesheet mit eigenen

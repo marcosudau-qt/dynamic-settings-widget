@@ -52,6 +52,10 @@ nur diese Datei.
 | PathEditor (+ `check_path`) | `path_editor.py` | `from path_editor import PathEditor` | `optional`, `mode`, `filter`, `placeholder`, `start_dir`, `check` | stdlib (os, threading, ctypes unter Windows), PySide6 (inkl. QtSvg) | `path` |
 | SoundSelectionWidget | `sound_selection_widget.py` | `from sound_selection_widget import SoundSelectionWidget` | Ressourcenbasis, Quellen, Auswahl und Vorschau | stdlib, PySide6-Essentials, QtMultimedia für Vorschau | `sound_selection` |
 | ServerConnectionEditor (+ `compose_url`) | `server_connection_editor.py` | `from server_connection_editor import ServerConnectionEditor, compose_url` | `optional`; Konstruktor `schemes`, `default_scheme`, `endpoints`, `allow_path`, `placeholder` | stdlib (ipaddress, urllib), PySide6 | `server_connection` |
+| ExactIntEditor | `exact_int_editor.py` | `from exact_int_editor import ExactIntEditor` | `minimum`, `maximum`, `optional`, `unit` | stdlib, PySide6 | `exact_int` |
+| TypedListEditor | `typed_list_editor.py` | `from typed_list_editor import TypedListEditor` | Konstruktor `item_type` mit `string`, `int`, `float`, Eintragsgrenzen, Anzahl, Eindeutigkeit | stdlib, PySide6 | `typed_list` |
+| StringMapEditor | `string_map_editor.py` | `from string_map_editor import StringMapEditor` | `min_items`, `max_items`, `optional` | stdlib, PySide6 | `string_map` |
+| StructureViewer | `structure_viewer.py` | `from structure_viewer import StructureViewer` | Konstruktor `object_list`, immer lesend | stdlib, PySide6 | `structure_view` |
 | ActionButton | `action_button.py` | `from action_button import ActionButton` | Konstruktor `show_result`, `primary` | stdlib, PySide6 | Element `action` |
 | InfoLabel | `info_label.py` | `from info_label import InfoLabel` | Konstruktor `style`, `word_wrap` | stdlib, PySide6 | Element `info` |
 | StatusLabel | `status_label.py` | `from status_label import StatusLabel` | – | stdlib, PySide6 | Statuszeilen |
@@ -246,6 +250,38 @@ box.set_locked(False)   # erst nach eigener, bestätigter Prüfung
 
 Eine `ProtectedGroupBox` ist nur Darstellung. Schreibrechte müssen zusätzlich dort geprüft
 werden, wo Daten tatsächlich geändert werden (im Framework: Sitzung und Adapter).
+
+```python
+from exact_int_editor import ExactIntEditor
+counter = ExactIntEditor()
+counter.configure(minimum=-(2**63), maximum=2**63 - 1, unit="ms")
+counter.set_value(2**63 - 1)
+```
+
+```python
+from typed_list_editor import TypedListEditor
+intervals = TypedListEditor(item_type="float")
+intervals.configure(minimum=0, maximum=60, max_items=8)
+intervals.set_value([0.125, 1.5, 0.125])
+```
+
+```python
+from string_map_editor import StringMapEditor
+aliases = StringMapEditor()
+aliases.configure(optional=True)
+aliases.set_value({"kurz": "Beispiel"})
+```
+
+```python
+from structure_viewer import StructureViewer
+status = StructureViewer(object_list=True)
+status.set_value([{"name": "Eingaben", "fertig": True}])
+```
+
+Änderungen in den neuen Eingabefeldern werden lokal abgeschlossen. Ungültige
+Zahlentexte, doppelte Map-Schlüssel und unvollständige Tabellenzeilen bleiben
+korrigierbar. `set_unknown()` zeigt einen unbekannten Wert, `set_value(None)`
+einen Nullwert. Das Leeren der Tabelle erzeugt `[]` oder `{}`.
 
 ## Abgrenzung: Widget oder Orchestrierung
 

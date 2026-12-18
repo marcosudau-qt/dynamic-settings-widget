@@ -7,15 +7,14 @@ und dem, was Adapter, Host oder eine spätere Version festlegen müssen.
 ## Freigabe und Versionierung
 
 - Lizenz: **MIT** (Entscheidung des Auftraggebers vom 04.12.2026, siehe
-  [`LICENSE`](../../LICENSE)). Version **2.0.0** ist der lokal qualifizierte
-  Releasekandidat. Eine Veröffentlichung auf PyPI oder GitHub ist noch nicht erfolgt.
+  [`LICENSE`](../../LICENSE)). Version **2.0.0** wurde auf PyPI und GitHub veröffentlicht.
+  Version **2.1.0** ist Gegenstand der nächsten Freigabe.
 - Der öffentliche Importname ist ab 2.0.0 `dynamic_settings_widget`; der
   Distributionsname bleibt `dynamic-settings-widget`. Die Umstellung von 1.2.0
   einschließlich der Auswirkungen auf den VoiceSTT-Client beschreibt
   [`MIGRATION_2.0.md`](../MIGRATION_2.0.md).
 - Die Stabilitätsstufen in der [Referenz](index.md#stabilitätsstufen) beschreiben die
-  Absicht, nicht eine bereits veröffentlichte Semver-Politik. Bis zur ersten
-  Veröffentlichung kann sich die Einordnung einzelner interner Namen ändern.
+  Absicht, nicht eine bereits veröffentlichte Semver-Politik. Interne Namen sind weiterhin nicht Teil des stabilen Vertrags.
 - Diagnosecodes (`unknown-field`, `override-rejected`, …) sind stabil lesbare
   Kennungen, aber **kein** versionierter Vertrag. Anwendungen sollten auf
   `Severity`/`Diagnostic` reagieren, nicht auf einzelne Codes matchen.

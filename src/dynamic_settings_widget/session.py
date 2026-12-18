@@ -10,8 +10,9 @@ from __future__ import annotations
 import itertools
 import logging
 import zlib
+from copy import deepcopy
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime
 from enum import Enum
 from typing import Any
@@ -29,6 +30,7 @@ from .adapters.base import (
     ContextChanged,
     KeyMeta,
     MetadataChanged,
+    OperationMeta,
     OutcomeUnknown,
     PermissionChanged,
     PermissionDenied,
@@ -42,17 +44,20 @@ from .core.conditions import evaluate
 from .core.datatypes import (
     DATATYPES,
     DEFAULT_WIDGETS,
+    STRUCTURED_TYPES,
     Constraints,
     Option,
     check_constraints,
     datatype_compatible,
+    editor_representation_error,
+    is_json_value,
     intersect,
     parse_options,
     validate_selection_change,
 )
 from .core.diagnostics import Diagnostic, Diagnostics
 from .core.model import ActionRef, Binding, ChoicesSource, Element, ScopeRef, SettingsTree
-from .core.state import Status, ValueReport, ValueState, WriteRequest, WriteResult, WriteStatus
+from .core.state import ApplyInfo, ChangeDetails, Status, ValueReport, ValueSource, ValueState, WriteRequest, WriteResult, WriteStatus
 
 _log = logging.getLogger("dynamic_settings_widget")
 
@@ -182,6 +187,7 @@ class _Submission:
 class SettingsSession(QObject):
     """Zentrale, oberflächenunabhängige Steuerung."""
 
+    draft_discarded = Signal(str)  # Element-ID, auch für unfertige lokale Eingaben
     state_changed = Signal(str)  # Element-ID
     access_changed = Signal(str)  # Element-ID
     choices_changed = Signal(str)  # Element-ID
@@ -229,6 +235,9 @@ class SettingsSession(QObject):
         self._context: dict[str, int] = {}
         self._access: dict[str, Access] = {}
         self._actions: dict[str, ActionState] = {}
+        self._bound_actions: set[Binding] = set()
+        self._metadata_generation: dict[str, int] = {}
+        self._metadata_pending: set[str] = set()
         self._app_actions: dict[str, Callable[[Mapping[str, Any]], ActionResult | None]] = {}
         self._runners: dict[str, AdapterRunner] = {}
         self._unsubscribe: list[Callable[[], None]] = []
@@ -307,7 +316,7 @@ class SettingsSession(QObject):
     @property
     def busy(self) -> bool:
         """Läuft eine Übermittlung oder Prüfung?"""
-        return any(op.kind in ("write", "authenticate", "action") for op in self._ops.values())
+        return any(op.kind in ("write", "authenticate", "action", "bound_action") for op in self._ops.values())
 
     # ------------------------------------------------------------------ Diagnose/Protokoll
     @property
@@ -434,18 +443,31 @@ class SettingsSession(QObject):
     # ------------------------------------------------------------------ Abruf
     def _refresh(self, adapter: str) -> None:
         self.log("read", adapter, "Metadaten werden abgerufen")
+        generation = self._metadata_generation.get(adapter, 0) + 1
+        self._metadata_generation[adapter] = generation
+        self._metadata_pending.add(adapter)
+        self._recompute_access()
         generations = {s: a.generation for s, a in self._auth.items() if s.adapter == adapter}
 
         def described(result: Any, exc: BaseException | None) -> None:
+            if generation != self._metadata_generation.get(adapter):
+                return
+            self._metadata_pending.discard(adapter)
             if exc is not None:
                 self.log("error", adapter, f"Metadaten nicht verfügbar: {self._scrub_exception(exc)}")
                 self._mark_unreachable(adapter, self._scrub_exception(exc))
-                if isinstance(exc, (AdapterUnavailable, OutcomeUnknown)):
-                    return
             elif isinstance(result, AdapterDescription):
                 self._take_description(adapter, result, generations)
             else:
                 self.log("error", adapter, "Der Adapter liefert keine gültige Beschreibung")
+            if exc is not None or not isinstance(result, AdapterDescription):
+                # Die neuen Fähigkeiten gelten erst nach einer bestätigten Beschreibung.
+                for binding, meta in list(self._meta.items()):
+                    if binding.adapter == adapter and meta.operations:
+                        self._meta[binding] = replace(meta, operations={})
+                self._recompute_access()
+            if isinstance(exc, (AdapterUnavailable, OutcomeUnknown)):
+                return
             self._read(adapter)
             self._load_choices(adapter)
 
@@ -490,15 +512,15 @@ class SettingsSession(QObject):
 
         self._call(adapter, "read", lambda a: a.read(keys), done)
 
-    def _take_report(self, binding: Binding, report: ValueReport, epoch: int | None) -> None:
+    def _take_report(self, binding: Binding, report: ValueReport, epoch: int | None) -> bool:
         state = self._states.get(binding)
         if state is None:
-            return
+            return False
         report = self._sanitize(state, report)
         before = (state.effective, state.requested, state.available)
         if not state.report(report, epoch=epoch):
             self.log("late", str(binding), "Veraltete Meldung verworfen")
-            return
+            return False
         if before != (state.effective, state.requested, state.available):
             self.log(
                 "value",
@@ -511,6 +533,7 @@ class SettingsSession(QObject):
             # Auch gemeldete Werte werden geprüft – angezeigt statt still angepasst.
             state.local_error = self.validate(element, state.display) or ""
         self._notify_state(binding)
+        return True
 
     def _register_report_secrets(self, adapter: str, reports: Iterable[ValueReport]) -> None:
         """Vollständiger Batch vor der Bereinigung des ersten Freitextes."""
@@ -539,8 +562,53 @@ class SettingsSession(QObject):
                 return value
 
             report = replace(report, effective=clean(report.effective), requested=clean(report.requested), default=UNSET)
+        elif state.datatype in STRUCTURED_TYPES:
+            invalid = {name: UNSET for name in ("effective", "requested", "default")
+                       if (value := getattr(report, name)) is not UNSET and not is_json_value(value)}
+            if invalid:
+                report = replace(report, available=False, message="Kein endlicher JSON-Wert gemeldet", **invalid)
+            report = replace(report, effective=deepcopy(report.effective), requested=deepcopy(report.requested),
+                             default=deepcopy(report.default))
         scrub = self.redactor.scrub_message
-        return replace(report, message=scrub(report.message), effective_from=scrub(report.effective_from))
+
+        def source(value: ValueSource | None) -> ValueSource | None:
+            return ValueSource(scrub(value.kind), scrub(value.label), scrub(value.reference)) if value else None
+
+        return replace(report, message=scrub(report.message), effective_from=scrub(report.effective_from),
+                       requested_source=source(report.requested_source), effective_source=source(report.effective_source),
+                       apply_info=self._sanitize_apply(report.apply_info))
+
+    def _sanitize_apply(self, info: ApplyInfo | None) -> ApplyInfo | None:
+        scrub = self.redactor.scrub_message
+        return ApplyInfo(scrub(info.status), scrub(info.message), scrub(info.when)) if info else None
+
+    def _sanitize_details(self, details: ChangeDetails, reports: tuple[ValueReport, ...]) -> ChangeDetails:
+        scrub = self.redactor.scrub_message
+        return ChangeDetails(
+            self._sanitize_apply(details.apply_info),
+            {scrub(key): scrub(message) for key, message in details.field_errors.items()},
+            tuple(scrub(key) for key in details.affected_keys),
+            reports,
+        )
+
+    def _result_reports(self, adapter: str, reports: Iterable[ValueReport], epochs: Mapping[str, int]) -> tuple[ValueReport, ...]:
+        """Verarbeitet bestätigte Folgewerte über denselben Pfad wie ValuesChanged."""
+        taken = []
+        for report in reports:
+            binding = Binding(adapter, report.key)
+            state = self._states.get(binding)
+            if state is None or report.key not in epochs:
+                continue
+            if self._take_report(binding, report, epochs[report.key]):
+                owner = self._primary_element(binding)
+                if owner is not None and (access := self._compute_access(owner)).visible and not access.locked:
+                    safe = self._sanitize(state, report)
+                    taken.append(replace(safe, **{
+                        name: self.redactor.redact(getattr(safe, name), strict=True)
+                        for name in ("effective", "requested", "default")
+                        if state.datatype != "secret" and getattr(safe, name) is not UNSET
+                    }))
+        return tuple(taken)
 
     def _load_choices(self, adapter: str) -> None:
         sources = {s for e in self.tree.walk() for s in self._choice_sources(e) if s.adapter == adapter}
@@ -601,11 +669,25 @@ class SettingsSession(QObject):
                 self.redactor.register(meta.default)
         scrub = self.redactor.scrub_message
         for key, meta in description.keys.items():
-            meta = replace(meta, label=scrub(meta.label), description=scrub(meta.description),
+            operations = meta.operations if isinstance(meta.operations, Mapping) else {}
+            capabilities = {
+                name: replace(operation, reason=scrub(operation.reason), required_params=tuple(operation.required_params))
+                for name, operation in operations.items()
+                if isinstance(name, str) and name and name.lower() != "set"
+                and isinstance(operation, OperationMeta) and isinstance(operation.action, str) and operation.action
+                and isinstance(operation.reason, str)
+                and (operation.permission is None or isinstance(operation.permission, str) and operation.permission)
+                and isinstance(operation.required_params, (tuple, list))
+                and all(isinstance(param, str) and param for param in operation.required_params)
+                and type(operation.available) is bool and type(operation.mutating) is bool
+                and type(operation.requires_revision) is bool
+            }
+            meta = replace(meta, operations=capabilities, label=scrub(meta.label), description=scrub(meta.description),
                            effect=scrub(meta.effect), default=UNSET if meta.datatype == "secret" else meta.default)
             self._meta[Binding(adapter, key)] = meta
-            if meta.permission:
-                self._auth.setdefault(ScopeRef(adapter, meta.permission), AuthState(external=True))
+            for permission in (meta.permission, *(op.permission for op in capabilities.values())):
+                if permission:
+                    self._auth.setdefault(ScopeRef(adapter, permission), AuthState(external=True))
         self._described[adapter] = description.complete
         for scope_name, granted in description.permissions.items():
             ref = ScopeRef(adapter, scope_name)
@@ -793,7 +875,8 @@ class SettingsSession(QObject):
 
     def value(self, element_id: str) -> Any:
         """Im Editor gezeigter Wert (Entwurf vor Wunsch vor wirksam)."""
-        return self.state(element_id).display
+        state = self.state(element_id)
+        return deepcopy(state.display) if state.datatype in STRUCTURED_TYPES else state.display
 
     def values(self) -> dict[str, Any]:
         """Geschwärzte Übersicht aller Werte (für Roh-JSON-Ansichten)."""
@@ -812,7 +895,18 @@ class SettingsSession(QObject):
                 "serverstandard": state.server_default,
                 "revision": state.revision,
             }
-            entry = {k: v for k, v in entry.items() if v is not UNSET and v is not None}
+            entry = {
+                k: v for k, v in entry.items()
+                if v is not UNSET and (v is not None or state.datatype in STRUCTURED_TYPES and k != "revision")
+            }
+            entry.update({key: asdict(value) for key, value in (
+                ("requested_source", state.requested_source), ("effective_source", state.effective_source),
+                ("apply_info", state.apply_info),
+            ) if value is not None})
+            if state.field_errors:
+                entry["field_errors"] = dict(state.field_errors)
+            if state.affected_keys:
+                entry["affected_keys"] = state.affected_keys
             if state.datatype == "secret":
                 entry = {k: ("•••" if k in ("entwurf", "übermittelt") else v) for k, v in entry.items()}
             out[str(binding)] = {
@@ -824,6 +918,7 @@ class SettingsSession(QObject):
     def validate(self, element: Element, value: Any) -> str | None:
         constraints = self.constraints(element)
         error = validate_selection_change(element.datatype, constraints, value, self.state(element).baseline)
+        error = error or editor_representation_error(element.widget, element.datatype, constraints, value) or None
         if error is None and element.datatype == "hotkey" and value:
             if element.options.get("conflict_policy", "error") == "error":
                 if owner := self.hotkey_conflict(element, value):
@@ -863,6 +958,9 @@ class SettingsSession(QObject):
             self.log("error", element_id, "Änderung eines nicht bedienbaren Elements verweigert")
             return False
         state = self._states[element.bind]
+        if element.datatype in STRUCTURED_TYPES and not is_json_value(value):
+            self.log("error", element_id, "Ein endlicher JSON-Wert ist erforderlich")
+            return False
         if element.datatype == "secret":
             if isinstance(value, str):
                 value = SecretValue(value)
@@ -873,7 +971,7 @@ class SettingsSession(QObject):
                     state.discard()
                     self._after_edit(element, "Entwurf verworfen")
                     return True
-        state.edit(value)
+        state.edit(deepcopy(value) if element.datatype in STRUCTURED_TYPES else value)
         state.input_error = input_error if state.has_draft else ""
         state.local_error = state.input_error or ((self.validate(element, value) or "") if state.has_draft else "")
         self._after_edit(element, "Bearbeitet", {"wert": value} if element.datatype != "secret" else {"wert": "•••"})
@@ -887,6 +985,8 @@ class SettingsSession(QObject):
         state.discard()
         self._queued.pop(element.bind, None)
         self._after_edit(element, "Entwurf verworfen")
+        for owner in self.tree.by_binding.get(element.bind, ()):
+            self.draft_discarded.emit(owner.id)
 
     def _draft_checkpoint(self, element: Element) -> tuple:
         state = self.state(element)
@@ -919,11 +1019,13 @@ class SettingsSession(QObject):
     def discard_all(self) -> None:
         """Verwirft alle nicht eingereichten Entwürfe (Abbrechen)."""
         for binding, state in self._states.items():
+            elements = self.tree.by_binding.get(binding, [])
             if state.has_draft or state.local_error:
-                elements = self.tree.by_binding.get(binding, [])
                 state.discard()
                 if elements:
                     self._after_edit(elements[0], "Entwurf verworfen")
+            for owner in elements:
+                self.draft_discarded.emit(owner.id)
         self._queued.clear()
         for timer in self._immediate.values():
             timer.stop()
@@ -1027,6 +1129,9 @@ class SettingsSession(QObject):
             self._finish_submission(submission)
         return submission.report
 
+    def _epochs(self, adapter: str) -> dict[str, int]:
+        return {binding.key: state.epoch for binding, state in self._states.items() if binding.adapter == adapter}
+
     def _write(self, groups: dict[str, list[Binding]], submission: _Submission | None) -> None:
         for adapter, bindings in groups.items():
             requests: list[WriteRequest] = []
@@ -1044,14 +1149,16 @@ class SettingsSession(QObject):
             )
             for binding in bindings:
                 self._notify_state(binding)
+            epochs = self._epochs(adapter)
             self._call(
                 adapter,
                 "write",
                 lambda a, r=tuple(requests): a.write(r),
-                lambda result, exc, n=adapter, t=tokens: self._written(n, t, result, exc),
+                lambda result, exc, n=adapter, t=tokens, e=epochs: self._written(n, t, result, exc, e),
             )
 
-    def _written(self, adapter: str, tokens: dict[str, int], result: Any, exc: BaseException | None) -> None:
+    def _written(self, adapter: str, tokens: dict[str, int], result: Any, exc: BaseException | None,
+                 epochs: Mapping[str, int]) -> None:
         results: dict[str, WriteResult] = {}
         if exc is None:
             for item in _items(result):
@@ -1059,6 +1166,8 @@ class SettingsSession(QObject):
                     if item.report is not None:
                         if any(self._secret_binding(Binding(adapter, key)) for key in (item.key, item.report.key)):
                             self._register_secret_fields(self.redactor, item.report)
+                    if item.details is not None:
+                        self._register_report_secrets(adapter, item.details.reports)
                     results[item.key] = item
         reread: list[str] = []
         denied = False
@@ -1068,15 +1177,21 @@ class SettingsSession(QObject):
                 outcome = self._write_failure(key, exc)
             binding = Binding(adapter, key)
             state = self._states.get(binding)
-            if state is None:
+            if state is None or token != state.token:
+                self.log("late", str(binding), "Verspätetes Schreibergebnis verworfen")
                 continue
-            if outcome.report is not None:
-                report = outcome.report
-                outcome = replace(outcome, report=self._sanitize(state, report) if report.key == key else None)
+            if outcome.report is not None and outcome.report.key == key:
+                outcome = replace(outcome, report=self._sanitize(state, outcome.report))
+            if outcome.details is not None:
+                side_reports = self._result_reports(
+                    adapter, (r for r in outcome.details.reports if r.key not in tokens), epochs)
+                outcome = replace(outcome, details=self._sanitize_details(outcome.details, side_reports))
             outcome = replace(outcome, message=self.redactor.scrub_message(outcome.message))
-            if not state.finish_submit(token, outcome):
+            settled = state._finish_submit(token, outcome)
+            if settled is None:
                 self.log("late", str(binding), "Verspätetes Ergebnis verworfen", {"ergebnis": outcome.status})
                 continue
+            outcome = settled
             if state.has_draft:
                 element = self._primary_element(binding)
                 if element is not None:
@@ -1111,7 +1226,8 @@ class SettingsSession(QObject):
         """Trägt ein Ergebnis in offene Übernahmen ein und startet vorgemerkte Folgeänderungen."""
         state = self._states[binding]
         queued = self._queued.pop(binding, UNSET)
-        follow_up = queued is not UNSET and state.has_draft and state.equal(state.draft, queued) and not state.local_error
+        follow_up = (outcome.status is not WriteStatus.UNKNOWN and queued is not UNSET
+                     and state.has_draft and state.equal(state.draft, queued) and not state.local_error)
         if follow_up and self._editable_element(binding) is not None:
             self._write({binding.adapter: [binding]}, None)
             return
@@ -1166,13 +1282,22 @@ class SettingsSession(QObject):
         self._notify_state(element.bind)
 
         def finished(result: ActionResult) -> None:
-            if result.ok:
-                outcome = WriteResult(element.bind.key, WriteStatus.APPLIED, result.message)
-            elif isinstance(result, _UnknownResult):
-                outcome = WriteResult(element.bind.key, WriteStatus.UNKNOWN, result.message)
-            else:
-                outcome = WriteResult(element.bind.key, WriteStatus.REJECTED, result.message)
-            if state.finish_submit(token, outcome):
+            status = result.status or (WriteStatus.APPLIED if result.ok else
+                                       WriteStatus.UNKNOWN if isinstance(result, _UnknownResult) else WriteStatus.REJECTED)
+            report = None
+            if result.details is not None:
+                confirmation = next((r for r in reversed(result.details.reports) if r.key == element.bind.key), None)
+                if ref.adapter == element.bind.adapter and confirmation is not None:
+                    report = ValueReport(
+                        element.bind.key, effective=state.effective if confirmation.effective is not UNSET else UNSET,
+                        requested=state.requested if confirmation.requested is not UNSET else UNSET,
+                        default=state.server_default,
+                        revision=state.revision, available=state.available, message=state.message,
+                        effective_from=state.effective_from, sequence=state.sequence, requested_source=state.requested_source,
+                        effective_source=state.effective_source, apply_info=state.apply_info, authoritative=True,
+                    )
+            outcome = state._finish_submit(token, WriteResult(element.bind.key, status, result.message, report, result.details))
+            if outcome is not None:
                 self.log("result", str(element.bind), outcome.message or outcome.status.value, {"ergebnis": outcome.status})
                 self._notify_state(element.bind)
                 self._settle(element.bind, outcome)
@@ -1190,13 +1315,61 @@ class SettingsSession(QObject):
     def action_state(self, element_id: str) -> ActionState:
         return self._actions.setdefault(element_id, ActionState())
 
+    def operations(self, element: Element | str) -> Mapping[str, OperationMeta]:
+        """Liefert die für eine sichtbare Bindung angebotenen Operationsmetadaten."""
+        if isinstance(element, str):
+            element = self.tree.by_id[element]
+        if element.bind is None or element.bind.adapter in self._metadata_pending:
+            return {}
+        access = self._compute_access(element)
+        meta = self._meta.get(element.bind)
+        if meta is None or not access.visible or access.locked or self._scope_concealed(element):
+            return {}
+        return dict(meta.operations)
+
+    def _bound_operation(self, ref: ActionRef) -> tuple[Element | None, OperationMeta | None, str]:
+        target = self.tree.by_id.get(ref.setting)
+        if target is None or not target.is_setting or target.bind is None:
+            return target, None, "Die Operation benötigt eine gebundene Einstellung"
+        binding = target.bind
+        capability = self.operations(target).get(ref.operation)
+        if capability is None:
+            return target, None, "Operation für diese Bindung nicht angeboten"
+        if not capability.available:
+            return target, capability, capability.reason or "Operation derzeit nicht verfügbar"
+        access = self._compute_access(target)
+        missing_permission = any(g.kind == "scope" and not self.permission_granted(g.payload.adapter, g.payload.scope)
+                                 for g in target.guards)
+        if (missing_permission or capability.permission
+                and not self.permission_granted(binding.adapter, capability.permission)):
+            return target, capability, "Berechtigung für diese Operation fehlt"
+        if not access.enabled or capability.mutating and not access.editable:
+            return target, capability, "Gebundene Einstellung erlaubt diese Operation derzeit nicht"
+        state = self._states[binding]
+        if binding in self._bound_actions or state.in_flight:
+            return target, capability, "Für diese Bindung läuft bereits eine Übermittlung"
+        if capability.requires_revision and state.revision is None:
+            return target, capability, "Keine bestätigte Basisrevision vorhanden"
+        for source_id in ref.params_from.values():
+            source = self.tree.by_id[source_id]
+            source_access = self._compute_access(source)
+            if (not source_access.visible or source_access.locked or self._scope_concealed(source)
+                    or self.state(source).local_error):
+                return target, capability, "Eingabe ist ungültig oder nicht verfügbar"
+        for name in capability.required_params:
+            if name in ref.params_from:
+                if self.condition_value(ref.params_from[name], "draft") is UNSET:
+                    return target, capability, "Benötigte Eingabe ist nicht verfügbar"
+            elif name not in ref.params:
+                return target, capability, "Benötigte Eingabe fehlt"
+        return target, capability, ""
+
     def trigger(self, element_id: str) -> bool:
         """Löst die Aktion eines Aktionselements aus."""
         element = self.tree.by_id[element_id]
-        if element.action is None or not self.access(element).editable or self.action_state(element_id).busy:
+        if element.action is None or not self._compute_access(element).editable or self.action_state(element_id).busy:
             return False
-        self._invoke(element, element.action, {}, None)
-        return True
+        return self._invoke(element, element.action, {}, None)
 
     def run_element_action(
         self, element_id: str, name: str, params: Mapping[str, Any], done: Callable[[ActionResult], None]
@@ -1206,8 +1379,7 @@ class SettingsSession(QObject):
         ref = element.actions.get(name)
         if ref is None or not self.access(element).editable:
             return False
-        self._invoke(element, ref, dict(params), done, track=False)
-        return True
+        return self._invoke(element, ref, dict(params), done, track=False)
 
     def _invoke(
         self,
@@ -1216,27 +1388,101 @@ class SettingsSession(QObject):
         extra: Mapping[str, Any],
         done: Callable[[ActionResult], None] | None,
         track: bool = True,
-    ) -> None:
+    ) -> bool:
+        adapter, name = ref.adapter, ref.name
         params: dict[str, Any] = dict(ref.params)
-        for name, setting_id in ref.params_from.items():
+        target_binding = None
+        permissions: set[ScopeRef] = set()
+        context_adapters = {adapter}
+        if ref.operation is not None:
+            target, capability, problem = self._bound_operation(ref)
+            if problem:
+                return False
+            target_binding = target.bind
+            adapter, name = target_binding.adapter, capability.action
+            params.update(key=target_binding.key, operation=ref.operation)
+            if capability.requires_revision:
+                params["base_revision"] = self._states[target_binding].revision
+            if capability.permission:
+                permissions.add(ScopeRef(adapter, capability.permission))
+            for owner in (element, target, *(self.tree.by_id[id_] for id_ in ref.params_from.values())):
+                access = self._compute_access(owner)
+                if not access.visible or access.locked or self._scope_concealed(owner):
+                    return False
+                guards = {guard.payload for guard in owner.guards if guard.kind == "scope"}
+                if any(not self.permission_granted(scope.adapter, scope.scope) for scope in guards):
+                    return False
+                permissions.update(guards)
+                if owner.bind is not None:
+                    context_adapters.add(owner.bind.adapter)
+                meta = self._meta.get(owner.bind)
+                if meta is not None and meta.permission:
+                    permissions.add(ScopeRef(owner.bind.adapter, meta.permission))
+        for param, setting_id in ref.params_from.items():
             value = self.condition_value(setting_id, "draft")
-            params[name] = None if value is UNSET else value
-        params.update(extra)
+            if value is not UNSET:
+                params[param] = value
+            elif target_binding is None:
+                params[param] = None
+        if target_binding is None:
+            params.update(extra)
+        elif extra:
+            return False
+        if target_binding is not None:
+            params = deepcopy(params)
+            self._bound_actions.add(target_binding)
+        context_adapters.update(scope.adapter for scope in permissions)
+        contexts = {name: self._context.get(name, 0) for name in context_adapters}
+        metadata_generation = self._metadata_generation.get(adapter, 0)
+        permission_generations = {scope: self._auth[scope].generation for scope in permissions}
+        epochs = self._epochs(adapter) if adapter is not None else {}
+
+        def same_context() -> bool:
+            return all(self._context.get(name, 0) == value for name, value in contexts.items())
+
+        def permission_current() -> bool:
+            return all(self.permission_granted(scope.adapter, scope.scope)
+                       and self._auth[scope].generation == generation
+                       for scope, generation in permission_generations.items())
+
         state = self.action_state(element.id) if track else ActionState()
         state.busy = True
         state.result = None
-        self.log("action", element.path, f"Aktion „{ref.name}“ ausgelöst", params)
+        self.log("action", element.path, f"Aktion „{name}“ ausgelöst", params)
         self.action_changed.emit(element.id)
+        if target_binding is not None:
+            self._recompute_access()
 
         def finished(result: Any, exc: BaseException | None) -> None:
+            context_current = same_context()
+            authorized = permission_current()
+            if target_binding is not None:
+                self._bound_actions.discard(target_binding)
+                if not context_current or not authorized:
+                    result = ActionResult(False, "Kontext oder Berechtigung gewechselt – Ausgang unklar",
+                                          status=WriteStatus.UNKNOWN)
+                    exc = None
             if exc is not None:
                 text = self._scrub_exception(exc)
                 kind = _UnknownResult if not isinstance(exc, AdapterError) or isinstance(exc, OutcomeUnknown) else ActionResult
-                result = kind(False, text)
+                result = kind(False, text, status=WriteStatus.UNKNOWN if kind is _UnknownResult else None)
             elif not isinstance(result, ActionResult):
-                result = ActionResult(True, "" if result is None else str(result))
+                if target_binding is not None:
+                    result = ActionResult(False, "Keine gültige Antwort – Ausgang unklar", status=WriteStatus.UNKNOWN)
+                else:
+                    result = ActionResult(True, "" if result is None else str(result))
             fallback = f"{'Erfolgreich' if result.ok else 'Fehlgeschlagen'} – {WITHHELD}"
-            result = replace(result, message=self.redactor.scrub_message(result.message, fallback))
+            if result.status is not None and result.status not in (WriteStatus.APPLIED, WriteStatus.PENDING):
+                result = replace(result, ok=False)
+            if result.details is not None:
+                if context_current and authorized and adapter is not None:
+                    self._register_report_secrets(adapter, result.details.reports)
+                    reports = self._result_reports(adapter, result.details.reports, epochs)
+                    result = replace(result, details=self._sanitize_details(result.details, reports))
+                else:
+                    result = replace(result, details=None)
+            default_message = "Ausgang unklar" if result.status is WriteStatus.UNKNOWN else ""
+            result = replace(result, message=self.redactor.scrub_message(result.message or default_message, fallback))
             state.busy = False
             state.result = result
             state.finished_at = datetime.now()
@@ -1245,18 +1491,38 @@ class SettingsSession(QObject):
             self.action_changed.emit(element.id)
             if done is not None:
                 done(result)
+            if target_binding is not None:
+                if context_current and authorized and result.status is WriteStatus.UNKNOWN:
+                    self._read(adapter, [target_binding.key])
+                self._recheck_hotkeys()
+                self._recompute_access()
+            elif result.details is not None:
+                self._recheck_hotkeys()
+                self._recompute_access()
 
-        if ref.adapter is None:
-            handler = self._app_actions.get(ref.name)
+        if adapter is None:
+            handler = self._app_actions.get(name)
             if handler is None:
-                finished(None, AdapterError(f"Aktion „{ref.name}“ ist nicht registriert"))
-                return
+                finished(None, AdapterError(f"Aktion „{name}“ ist nicht registriert"))
+                return True
             try:
                 finished(handler(params), None)
             except Exception as exc:  # noqa: BLE001 – Fehler wird als Ergebnis angezeigt
                 finished(None, exc)
-            return
-        self._call(ref.adapter, "action", lambda a: a.invoke(ref.name, params), finished)
+            return True
+
+        def invoke(target: SettingsAdapter) -> ActionResult:
+            if target_binding is not None:
+                if not same_context():
+                    raise _ContextSwitched("Bindungskontext hat vor Ausführung gewechselt")
+                if not permission_current():
+                    raise PermissionDenied("Berechtigung vor Ausführung entzogen")
+                if self._metadata_generation.get(adapter, 0) != metadata_generation:
+                    raise AdapterUnavailable("Operationsmetadaten wurden vor Ausführung geändert")
+            return target.invoke(name, params)
+
+        self._call(adapter, "action" if target_binding is None else "bound_action", invoke, finished)
+        return True
 
     # ------------------------------------------------------------------ Berechtigungen
     def auth(self, scope: ScopeRef) -> AuthState:
@@ -1434,13 +1700,20 @@ class SettingsSession(QObject):
             binding = element.bind
             state = self._states[binding]
             meta = self._meta.get(binding)
+            if binding in self._bound_actions:
+                read_only = True
+                because("Für diese Bindung läuft eine Operation")
             if not state.available:
                 enabled = False
                 because(f"Nicht verfügbar: {state.message}" if state.message else "Nicht verfügbar")
             elif not state.known:
                 enabled = False
                 because("Wert wird geladen")
-            if problem := self._meta_problems.get(binding) or self._constraint_problems.get(element.id):
+            representation = editor_representation_error(
+                element.widget, element.datatype, self.constraints(element), state.baseline)
+            if element.widget == "structure_view":
+                representation = "Für diesen Strukturtyp steht eine Leseansicht zur Verfügung"
+            if problem := self._meta_problems.get(binding) or self._constraint_problems.get(element.id) or representation:
                 read_only = True
                 because(f"Nicht editierbar: {problem}")
             if meta is not None:
@@ -1457,6 +1730,11 @@ class SettingsSession(QObject):
                 read_only = True
                 because("Keine Metadaten verfügbar")
         for ref in element.action_refs():
+            if ref.operation is not None:
+                _, _, problem = self._bound_operation(ref)
+                if problem:
+                    enabled = False
+                    because(problem)
             if ref.adapter is not None and ref.adapter not in self.adapters:
                 enabled = False
                 because(f"Adapter „{ref.adapter}“ ist nicht angebunden")
@@ -1513,7 +1791,9 @@ class SettingsSession(QObject):
         for scope in [s for s in self._auth if s.adapter == adapter]:
             self._revoke(scope, "Verbindungskontext gewechselt – erneute Freigabe erforderlich")
         for op_id, op in list(self._ops.items()):
-            if op.adapter == adapter and op.kind in ("read", "describe", "choices", "authenticate"):
+            if op.adapter == adapter and op.kind == "bound_action":
+                self._finish(op_id, None, _ContextSwitched("Verbindungskontext hat gewechselt"))
+            elif op.adapter == adapter and op.kind in ("read", "describe", "choices", "authenticate"):
                 if op.late is not None:
                     self._late[op_id] = op.late
                 if op.timer:

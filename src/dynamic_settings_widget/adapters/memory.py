@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from ..core.common import SECRET_SET, UNSET, SecretValue
-from ..core.datatypes import Option, check_constraints, same, validate_selection_change
+from ..core.datatypes import STRUCTURED_TYPES, Option, check_constraints, same, structured_equal, validate_selection_change
 from ..core.state import ValueReport, WriteRequest, WriteResult, WriteStatus
 from .base import (
     ActionResult,
@@ -193,7 +193,8 @@ class MemoryAdapter(SettingsAdapter):
         value = copy.deepcopy(change.value)
         parameter.revision += 1
         self._sequence += 1
-        if parameter.deferred and not same(value, parameter.value):
+        equal = structured_equal if parameter.meta.datatype in STRUCTURED_TYPES else same
+        if parameter.deferred and not equal(value, parameter.value):
             parameter.requested = value
             message = parameter.effective_from or "Wird später wirksam"
             return WriteResult(key, WriteStatus.PENDING, message, self.report(key))

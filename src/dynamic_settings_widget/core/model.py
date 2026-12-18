@@ -44,6 +44,8 @@ class ActionRef:
     name: str
     params: dict[str, Any] = field(default_factory=dict)
     params_from: dict[str, str] = field(default_factory=dict)
+    operation: str | None = None
+    setting: str | None = None
 
 
 @dataclass(frozen=True)

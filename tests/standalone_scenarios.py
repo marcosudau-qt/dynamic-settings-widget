@@ -503,6 +503,115 @@ def s_protected_group_box(m):
     ok(raises(lambda: box.set_locked_display("bunt")), "ungültige Darstellung abgelehnt")
 
 
+def _replace_text(field, text):
+    field.setFocus()
+    field.selectAll()
+    QTest.keyClicks(field, text)
+
+
+def s_exact_int_editor(m):
+    editor = m.ExactIntEditor()
+    spy = contract(editor, 2**63 - 1, -(2**63), True)
+    editor.configure(optional=True, minimum=-(2**63), maximum=2**63 - 1)
+    editor.show()
+    pump()
+    ok(editor.focusProxy() is editor.line_edit, "Fokusproxy")
+    _replace_text(editor.line_edit, str(2**53 + 1))
+    ok(spy.edited == [], "Texteingabe vor Commit")
+    QTest.keyClick(editor.line_edit, Qt.Key.Key_Return)
+    editor.commit()
+    ok(editor.value() == 2**53 + 1 and spy.edited == [2**53 + 1], "exakt, idempotenter Commit")
+    _replace_text(editor.line_edit, str(2**63))
+    editor.commit()
+    ok(bool(editor.input_error()) and editor.line_edit.text() == str(2**63), "kein Clamping")
+    editor.set_read_only(True)
+    QTest.keyClicks(editor.line_edit, "4")
+    ok(editor.line_edit.text() == str(2**63), "Read-only verhindert Benutzereingabe")
+    editor.set_choices([1, 2])
+    editor.set_unknown()
+    ok(editor.is_unknown() and not editor.input_error(), "unbekannt bleibt unterscheidbar")
+    editor.set_value(None)
+    ok(not editor.is_unknown() and editor.value() is None, "expliziter Nullwert")
+
+
+def s_typed_list_editor(m):
+    editor = m.TypedListEditor(item_type="int")
+    spy = contract(editor, [2**63 - 1, 2**53 + 1, 2**63 - 1], [], [True])
+    editor.configure(optional=True, minimum=0, maximum=2**63 - 1)
+    editor.set_value([2**63 - 1, 2**53 + 1])
+    editor.show()
+    pump()
+    editor.value().clear()
+    ok(editor.value() == [2**63 - 1, 2**53 + 1], "defensive Kopie")
+    editor.table.setCurrentCell(1, 0)
+    editor.up_button.click()
+    ok(spy.edited == [[2**53 + 1, 2**63 - 1]], "Reihenfolge geändert")
+    editor.add_button.click()
+    field = editor.table.cellWidget(2, 0)
+    ok(field.hasFocus(), "neue Zeile fokussiert")
+    _replace_text(field, str(2**53 + 1))
+    editor.commit()
+    editor.commit()
+    ok(spy.edited[-1] == [2**53 + 1, 2**63 - 1, 2**53 + 1] and len(spy.edited) == 2, "Duplikate und exakte Zahlen")
+    editor.configure(unique_items=True)
+    ok(bool(editor.input_error()) and len(spy.edited) == 2, "Grenzänderung ohne Edit-Signal")
+    editor.set_choices(["keine Auswahlliste"])
+    editor.set_read_only(True)
+    editor.remove_button.click()
+    ok(len(editor.value()) == 3 and field.isReadOnly(), "Read-only sperrt Tabelle und Entfernen")
+    floats = m.TypedListEditor(item_type="float")
+    floats.set_value([0.125])
+    floats.show()
+    pump()
+    floats.add_button.click()
+    field = floats.table.cellWidget(1, 0)
+    for text in ("1e9999", "1e-9999", "0.100000000000000000001"):
+        _replace_text(field, text)
+        floats.commit()
+        ok(bool(floats.input_error()) and floats.value() == [0.125], "keine stille Dezimalrundung")
+    _replace_text(field, "0.5")
+    floats.commit()
+    ok(floats.value() == [0.125, 0.5], "darstellbare Dezimalzahl bestätigt")
+
+
+def s_string_map_editor(m):
+    editor = m.StringMapEditor()
+    spy = contract(editor, {"a": "x"}, {}, {"a": 1})
+    editor.configure(optional=True)
+    editor.set_value({"a": "x"})
+    editor.show()
+    pump()
+    editor.add_button.click()
+    key, value = (editor.table.cellWidget(1, col) for col in range(2))
+    _replace_text(key, "a")
+    _replace_text(value, "zweiter")
+    editor.commit()
+    ok(bool(editor.input_error()) and editor.value() == {"a": "x"} and spy.edited == [],
+       "doppelte Schlüssel bleiben als ungültiger Entwurf")
+    _replace_text(key, "b")
+    editor.commit()
+    ok(spy.edited == [{"a": "x", "b": "zweiter"}], "gültiger Entwurf genau einmal übernommen")
+    editor.empty_button.click()
+    editor.null_button.click()
+    ok(spy.edited[-2:] == [{}, None], "leer und null getrennt")
+
+
+def s_structure_viewer(m):
+    viewer = m.StructureViewer(object_list=True)
+    spy = Spy(viewer)
+    viewer.set_value([{"name": "Status", "values": [2**63 - 1, None]}])
+    viewer.value()[0]["values"].clear()
+    viewer.set_read_only(False)
+    viewer.set_constraints(optional=True)
+    viewer.set_choices([])
+    viewer.commit()
+    ok(viewer.is_read_only() and viewer.value()[0]["values"] == [2**63 - 1, None], "Leseansicht mit nativen Typen")
+    ok(str(2**63 - 1) in viewer.text_view.toPlainText() and spy.edited == [], "formatierter Wert ohne Edit-Signal")
+    ok(raises(lambda: viewer.set_value([{"invalid": float("inf")}])), "nicht-endliche Zahl abgelehnt")
+    viewer.set_unknown()
+    ok(viewer.text_view.toPlainText() == "Unbekannt", "unbekannt getrennt")
+
+
 SCENARIOS = {name[2:]: func for name, func in globals().items() if name.startswith("s_")}
 
 # ---------------------------------------------------------------------------- Ablauf

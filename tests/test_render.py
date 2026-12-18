@@ -215,7 +215,12 @@ def test_gallery_contains_every_builtin_type(gallery, registry):
     used = {e.type for e in session.tree.walk()}
     assert set(registry.elements) - {"level_meter"} <= used
     widgets = {e.widget for e in session.tree.walk() if e.is_setting}
-    assert set(registry.widgets) <= widgets
+    from dynamic_settings_widget.testlab.structured import open_structured_profile
+
+    structured, _ = open_structured_profile(registry)
+    structured_widgets = {e.widget for e in structured.tree.settings()}
+    assert {"typed_list", "string_map", "structure_view", "exact_int"} <= structured_widgets
+    assert set(registry.widgets) <= widgets | structured_widgets
     assert set(panel.view.widgets) == {e.id for e in session.tree.walk()}
 
 

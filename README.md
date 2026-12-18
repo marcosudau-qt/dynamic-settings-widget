@@ -10,21 +10,20 @@ Einzeldatei ohne dieses Paket verwendbar.
 JSON definitions, with pluggable data adapters, permissions, visible change states
 and a set of standalone, copy-and-use Qt widgets. Documentation is in German.*
 
-> **Stand:** Version 2.0.0 ist ein lokaler Releasekandidat und noch **nicht** auf
-> PyPI veröffentlicht. Installation derzeit aus dem Quellstand oder einer lokalen
-> Wheel-Datei (siehe unten). Der öffentliche Importname lautet ab 2.0.0
-> `dynamic_settings_widget`; der Distributionsname bleibt `dynamic-settings-widget`.
-> Die Umstellung von 1.2.0 ist im [Migrationshinweis](docs/MIGRATION_2.0.md)
-> beschrieben.
+> **Version 2.1.0** erweitert die ab 2.0.0 verfügbare öffentliche API um strukturierte Werte,
+> exakte Ganzzahlen und bestätigte Folgezustände. Der Importname lautet
+> `dynamic_settings_widget`, der Distributionsname bleibt `dynamic-settings-widget`.
+> Der Wechsel von 1.2.0 ist im [Migrationshinweis](docs/MIGRATION_2.0.md) beschrieben.
 
 ## Funktionsumfang
 
 - **Deklarative Oberflächen:** Register, Seiten, Gruppen, aufklappbare und geschützte
   Bereiche, Aktionen und Hinweise aus einer JSON-Definition – oder getrennt als
   fachlicher Katalog und Layout.
-- **17 Editoren für 12 Datentypen:** Text, Passwort, Ganz-/Dezimalzahl, Slider,
+- **21 Editoren und Ansichten für 18 Datentypen:** Text, Passwort, Ganz-/Dezimalzahl, Slider,
   Schalter, Auswahl, Mehrfachauswahl, Farbe, Schrift, Pfad, Tastenkombination,
-  Serververbindung, Soundauswahl u. a.
+  Serververbindung und Soundauswahl. Dazu kommen geordnete typisierte Listen,
+  Textzuordnungen, lesbare JSON-Strukturen und exakte Ganzzahlen.
 - **Strenge Prüfung:** Definitionen, Grenzen und Werte werden streng geprüft, nie still
   angepasst; alle Fehler einer Datei werden gemeinsam gemeldet.
 - **Overrides:** Definitionen anpassen, ergänzen, verschieben oder ausblenden, ohne sie zu
@@ -35,7 +34,7 @@ and a set of standalone, copy-and-use Qt widgets. Documentation is in German.*
   nicht verfügbar – erst die Antwort des Adapters gilt als Übernahme.
 - **Rechte:** schreibgeschützte Werte, Berechtigungen und geschützte Bereiche mit
   Anmeldung oder externer Freigabe; Geheimwerte werden geschwärzt.
-- **Autarke Einzelwidgets:** 22 Einzeldateien, die nur Python und PySide6 benötigen.
+- **Autarke Einzelwidgets:** 26 Einzeldateien, die nur Python und PySide6 benötigen.
 - **TestLab:** interaktive Vorführung aller Typen, Zustände und Fehlerfälle mit lokalem
   HTTP-Testserver.
 
@@ -62,9 +61,8 @@ py -3.12 -m venv .venv
 ```
 
 Mit Audiovorschau: `.venv\Scripts\python -m pip install ".[audio]"`. Aus einer lokalen
-Wheel-Datei: `pip install dynamic_settings_widget-<version>-py3-none-any.whl`. Eine
-Installation aus PyPI (`pip install dynamic-settings-widget`) ist erst nach einem
-freigegebenen Release möglich. Details: [Installation](docs/user-guide/installation.md).
+Wheel-Datei: `pip install dynamic_settings_widget-<version>-py3-none-any.whl`. Die veröffentlichte Version lässt sich mit
+`pip install dynamic-settings-widget` oder `pip install "dynamic-settings-widget[audio]"` installieren. Details: [Installation](docs/user-guide/installation.md).
 
 ## Schnellstart
 
@@ -132,7 +130,9 @@ Lauffähige Beispiele in [`examples/`](examples), Aufruf z. B. mit
 | [`einzelwidget_ohne_paket.py`](examples/einzelwidget_ohne_paket.py) | Einzeldateien ganz ohne Paket |
 
 Das TestLab startet mit `python -m dynamic_settings_widget.testlab` bzw. `dynamic-settings-testlab`
-(Optionen und Szenarien: [TestLab](docs/TESTLAB.md)).
+(siehe [TestLab](docs/TESTLAB.md)). Das Offline-Profil `--profile structured` zeigt
+Katalog und Layout für strukturierte Werte, exakte Zahlen, RESET und UNDO mit
+eigenem In-Memory-Adapter.
 
 ## Grenzen
 
@@ -199,7 +199,7 @@ Die Tests laufen offscreen und benötigen weder Netz noch Anzeige.
 Dieses Projekt steht unter der MIT-Lizenz. Der vollständige Text steht in
 [`LICENSE`](LICENSE); Copyright (c) 2026 marcosudau-vps.
 
-Die 22 autarken Einzeldateien unter `src/dynamic_settings_widget/standalone/`
+Die 26 autarken Einzeldateien unter `src/dynamic_settings_widget/standalone/`
 enthalten denselben MIT-Hinweis im Dateikopf. Wird eine dieser Dateien kopiert,
 muss der Kopf einschließlich Copyright-, Erlaubnis- und Haftungstext mitgeführt
 werden. PySide6/Qt ist eine separate Abhängigkeit und steht nicht unter dieser

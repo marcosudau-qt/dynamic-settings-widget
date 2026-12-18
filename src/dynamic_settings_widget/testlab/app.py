@@ -54,6 +54,7 @@ from .extensions import register_testlab_types
 from .gallery import GalleryWidget
 from .http_adapter import ConnectionAdapter, HttpTestAdapter
 from .http_server import DEFAULT_PORT, DUMMY_CREDENTIALS, FAIL_MODES
+from .structured import PROFILE as STRUCTURED_PROFILE, StructuredDemoAdapter, open_structured_profile
 from .voice_v2 import PROFILE as VOICE_PROFILE, VoiceDemoAdapter, open_profile
 
 RESOURCE_ROOT = Path(__file__).parent
@@ -63,6 +64,7 @@ BASES = {
     "Galerie (generiert)": "gallery.json",
     "Fehlerhafte Basisdefinition": "broken_base.json",
     "Voice STT V2 (Offline)": VOICE_PROFILE,
+    "Strukturierte Einstellungen (Offline)": STRUCTURED_PROFILE,
 }
 OVERRIDES = {
     "Kein Override": "",
@@ -167,8 +169,8 @@ class TestLabWindow(QMainWindow):
 
         self.monitor = MonitorWidget(self)
         self._build_center()
-        if profile == VOICE_PROFILE:
-            self.base_combo.setCurrentIndex(self.base_combo.findData(VOICE_PROFILE))
+        if profile in (VOICE_PROFILE, STRUCTURED_PROFILE):
+            self.base_combo.setCurrentIndex(self.base_combo.findData(profile))
         self._build_docks(port)
         self._build_menu()
 
@@ -176,7 +178,7 @@ class TestLabWindow(QMainWindow):
         self._json_timer.setSingleShot(True)
         self._json_timer.setInterval(150)
         self._json_timer.timeout.connect(self._update_json)
-        if start_server and profile != VOICE_PROFILE:
+        if start_server and profile not in (VOICE_PROFILE, STRUCTURED_PROFILE):
             self.start_server()
         self.generate()
 
@@ -196,7 +198,7 @@ class TestLabWindow(QMainWindow):
         base_bar, override_bar = QHBoxLayout(), QHBoxLayout()
         self.base_combo = QComboBox(center)
         for text, name in BASES.items():
-            self.base_combo.addItem(text, name if name == VOICE_PROFILE else str(DEFINITIONS / name))
+            self.base_combo.addItem(text, name if name in (VOICE_PROFILE, STRUCTURED_PROFILE) else str(DEFINITIONS / name))
         self.override_combo = QComboBox(center)
         for text, name in OVERRIDES.items():
             self.override_combo.addItem(text, name if name in ("", "<env>") else str(DEFINITIONS / name))
@@ -419,13 +421,17 @@ class TestLabWindow(QMainWindow):
         base = self.base_combo.currentData()
         override = self.override_combo.currentData()
         voice = base == VOICE_PROFILE
-        if voice and self.server is not None:
+        structured = base == STRUCTURED_PROFILE
+        offline_profile = voice or structured
+        if offline_profile and self.server is not None:
             self.stop_server()
         source = override if override not in ("", "<env>") else None
         memory = None
         try:
             if voice:
                 loaded, memory = open_profile(self.registry, source, use_env=override == "<env>")
+            elif structured:
+                loaded, memory = open_structured_profile(self.registry, source, use_env=override == "<env>")
             else:
                 loaded = load_definitions(base, source, registry=self.registry, use_env=override == "<env>")
         except DefinitionError as exc:
@@ -460,7 +466,7 @@ class TestLabWindow(QMainWindow):
         self.session.diagnostics_changed.connect(self._update_diagnostics)
         self.session.register_action("open_logs", self._open_logs)
         self.panel = SettingsPanel(self.session, self.registry, diagnostics=loaded.diagnostics)
-        self.server_toggle.setEnabled(not voice)
+        self.server_toggle.setEnabled(not offline_profile)
         self.panel.accepted.connect(lambda: self.panel and self.panel.status.show_message("OK: alles übernommen", "success"))
         self.generated_host.layout().addWidget(self.panel)
         self.session.start()
@@ -478,6 +484,8 @@ class TestLabWindow(QMainWindow):
             self.load_status.set_text(
                 "Voice STT V2 · Quellstandards und Dummy-Werte im RAM · Admin-Dummy-Key dummy-local", "info"
             )
+        elif structured:
+            self.load_status.set_text("Strukturierte Einstellungen · Beispielspeicher", "info")
         else:
             self.load_status.set_text(f"Basisdefinition: {Path(loaded.base_source).name}", "info")
         self.dialog_button.setEnabled(True)
@@ -545,6 +553,9 @@ class TestLabWindow(QMainWindow):
         if isinstance(self.memory, VoiceDemoAdapter):
             key = "session.activation.initialSpeechTimeoutMs"
             self.memory.set_value(key, 17000)
+            return
+        if isinstance(self.memory, StructuredDemoAdapter):
+            self.memory.set_value("paths", ["extern"])
             return
         for key, value in (("audio.gain", 7.5), ("gallery.int", 9), ("clipboard.delay", 1000)):
             if key in self.memory.parameters:
@@ -681,7 +692,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Dynamic Settings TestLab")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="Port des lokalen Testservers")
     parser.add_argument("--no-server", action="store_true", help="Testserver nicht automatisch starten")
-    parser.add_argument("--profile", choices=(VOICE_PROFILE,), help="Direkt mit Voice STT V2 (Offline) starten")
+    parser.add_argument("--profile", choices=(VOICE_PROFILE, STRUCTURED_PROFILE), help="Offline-Beispielprofil öffnen")
     parser.add_argument("--theme", choices=("system", "light", "dark"), default="system")
     parser.add_argument("--style", default="", help="Qt-Stil, z. B. Fusion (Standard: Stil des Systems)")
     args, qt_args = parser.parse_known_args(sys.argv[1:] if argv is None else argv)

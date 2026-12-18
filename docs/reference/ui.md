@@ -133,6 +133,9 @@ Sitzungssignale und hält die Widgetzuordnung. Sie kennt keine fachlichen Typen.
 ändert nur die Darstellung, nie Werte. `navigate_to()` liefert `False`, wenn die Referenz
 unbekannt oder nicht erreichbar ist.
 
+`has_pending_input()` erfasst offene Editoreingaben. `pending_input_changed`
+meldet einen Wechsel, damit die Übernahmeleiste darauf reagieren kann.
+
 <!-- ref: dynamic_settings_widget.ui.dialog.SettingsPanel -->
 ### `SettingsPanel(session, registry, parent=None, *, diagnostics=None)`
 
@@ -200,6 +203,9 @@ mitgenutzt.
 | `apply_access(access)` | Bedienbarkeit und Sperrhinweis übernehmen |
 | `concealed(access)` | Inhalt bei Sperre verbergen? |
 | `action_changed()` | Ergebnis der eigenen Übernahmeaktion |
+
+`has_pending_input()` prüft lokal offene Eingaben. `reset_input()` stellt den
+bereits bestätigten oder in der Session vorbereiteten Wert wieder dar.
 
 <!-- ref: dynamic_settings_widget.ui.builders.ActionElement -->
 ### `ActionElement(context)`

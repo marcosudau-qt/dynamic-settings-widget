@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     check({"dynamic-settings-testlab", "dynamic-settings-testserver"} <= set(scripts), f"Einstiegspunkte: {sorted(scripts)}")
     for ep in scripts.values():
         check(callable(ep.load()), f"Einstiegspunkt {ep.name} -> {ep.value} ladbar")
-    executable = shutil.which("dynamic-settings-testserver", path=str(Path(sys.executable).parent))
+    executable = shutil.which("dynamic-settings-testserver", path=str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", ""))
     if executable:
         result = subprocess.run(
             [executable, "--help"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
@@ -136,7 +136,8 @@ def main(argv: list[str] | None = None) -> int:
     from dynamic_settings_widget import standalone
 
     single_files = sorted(p for p in Path(str(resources.files("dynamic_settings_widget.standalone"))).glob("*.py") if p.name != "__init__.py")
-    check(len(single_files) == 22, f"22 autarke Einzeldateien installiert ({len(single_files)})")
+    check(set(standalone.FILES) == {path.name for path in single_files},
+          f"Alle {len(standalone.FILES)} registrierten Einzeldateien installiert ({len(single_files)})")
     for path in single_files:
         result = isolated_import(path, path.stem, standalone.FILES.get(path.name, ()))
         check(result.returncode == 0 and result.stdout.strip().endswith("ok"), f"Einzeldatei {path.name} allein importierbar"
@@ -169,6 +170,18 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(0.01)
     check(session.value("volume") == 40, "Sitzung mit Speicheradapter liest Wert")
     session.close()
+
+    from dynamic_settings_widget.testlab.app import TestLabWindow
+    from dynamic_settings_widget.testlab.structured import PROFILE
+
+    lab = TestLabWindow(start_server=False, profile=PROFILE)
+    lab.show()
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline and lab.session.value("demo_counter") != 2**53 + 1:
+        app.processEvents()
+        time.sleep(0.01)
+    check(lab.session.value("demo_counter") == 2**53 + 1 and lab.http is None, "Struktur-TestLab aus Paketdaten geladen")
+    lab.close()
     editor = standalone.IntSpinBox() if hasattr(standalone, "IntSpinBox") else None
     if editor is not None:
         editor.set_value(5)

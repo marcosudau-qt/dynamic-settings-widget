@@ -86,6 +86,8 @@ Stufe: intern · Datentyp `int`. `CONSTRAINT_OPTIONS` bildet `min`, `max`, `step
 und `inline_edit` auf `configure()` ab. `commit()`, `input_error()` und `set_value()`
 sichern die exakte Ganzzahlbehandlung bis ±2⁵³.
 
+`set_constraints(constraints)` übernimmt die fachlichen Grenzen und schützt Qt vor nicht darstellbaren Bereichen.
+
 <!-- ref: dynamic_settings_widget.widgets.bridge.FloatSpinBox -->
 ### `FloatSpinBox(*args, **kwargs)` (Bridge)
 
@@ -93,12 +95,16 @@ Stufe: intern · Datentyp `float`. Wie `IntSpinBox`, zusätzlich `precision`.
 `CONSTRAINT_OPTIONS` enthält die übersetzten Grenzfelder; `commit()`, `input_error()` und
 `set_value()` behandeln Dezimaltrennzeichen und ungültige Eingaben.
 
+`set_constraints(constraints)` übernimmt die fachlichen Grenzen und schützt Qt vor nicht darstellbaren Bereichen.
+
 <!-- ref: dynamic_settings_widget.widgets.bridge.SliderSpinBox -->
 ### `SliderSpinBox(*args, **kwargs)` (Bridge)
 
 Stufe: intern · Datentypen `int`, `float`. `CONSTRAINT_OPTIONS` ergänzt
 `value_position`. `commit()`, `input_error()` und `set_value()` halten Slider und
 Spinbox synchron, ohne einen gesetzten Wert zu verändern.
+
+`set_constraints(constraints)` übernimmt die fachlichen Grenzen und schützt Qt vor nicht darstellbaren Bereichen.
 
 <!-- ref: dynamic_settings_widget.widgets.bridge.HotkeyEditor -->
 ### `HotkeyEditor` (Bridge)
@@ -177,3 +183,27 @@ Keine zugesicherte API, aber in den Exportlisten der Implementierungsmodule enth
 Statuszeile) und `guard_wheel` (verhindert unbeabsichtigtes Ändern per Mausrad).
 `dynamic_settings_widget.widgets.bridge`: die oben genannten Bridge-Klassen; ihre Namen sind mit
 den Einzeldateien identisch.
+
+<!-- ref: dynamic_settings_widget.widgets.bridge.ExactIntEditor -->
+### `ExactIntEditor` (Bridge)
+
+Verwendet die gleichnamige autarke Einzeldatei.
+`CONSTRAINT_OPTIONS` übersetzt die anwendbaren Framework-Grenzen.
+
+<!-- ref: dynamic_settings_widget.widgets.bridge.TypedListEditor -->
+### `TypedListEditor` (Bridge)
+
+Verwendet die gleichnamige autarke Einzeldatei.
+`CONSTRAINT_OPTIONS` übersetzt die anwendbaren Framework-Grenzen.
+
+<!-- ref: dynamic_settings_widget.widgets.bridge.StringMapEditor -->
+### `StringMapEditor` (Bridge)
+
+Verwendet die gleichnamige autarke Einzeldatei.
+`CONSTRAINT_OPTIONS` übersetzt die anwendbaren Framework-Grenzen.
+
+<!-- ref: dynamic_settings_widget.widgets.bridge.StructureViewer -->
+### `StructureViewer` (Bridge)
+
+Verwendet die gleichnamige autarke Einzeldatei.
+Die Bridge reicht die Einstellung für optionale Werte an die Leseansicht weiter.

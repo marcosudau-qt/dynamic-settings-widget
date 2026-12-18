@@ -7,13 +7,14 @@ Antworten können dadurch weder Entwürfe noch neuere Ergebnisse überschreiben.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections.abc import Mapping
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from enum import Enum
 from typing import Any
 
 from .common import SECRET_SET, UNSET, SecretValue
-from .datatypes import values_equal
+from .datatypes import Constraints, validate_value, values_equal
 
 
 class Status(str, Enum):
@@ -40,6 +41,24 @@ class WriteStatus(str, Enum):
 
 
 @dataclass(frozen=True)
+class ValueSource:
+    """Vom Adapter gemeldete Herkunft, z. B. „inherited“ mit Schichtbezeichnung."""
+
+    kind: str
+    label: str = ""
+    reference: str = ""
+
+
+@dataclass(frozen=True)
+class ApplyInfo:
+    """Vom Adapter gemeldeter Anwendungszustand, unabhängig vom Write-Ergebnis."""
+
+    status: str
+    message: str = ""
+    when: str = ""
+
+
+@dataclass(frozen=True)
 class ValueReport:
     """Vom Adapter gemeldeter Stand eines Werts.
 
@@ -57,6 +76,20 @@ class ValueReport:
     message: str = ""
     effective_from: str = ""
     sequence: int | None = None
+    requested_source: ValueSource | None = None
+    effective_source: ValueSource | None = None
+    apply_info: ApplyInfo | None = None
+    authoritative: bool = False  # UNSET löscht in diesem Report früher bekannte Werte.
+
+
+@dataclass(frozen=True)
+class ChangeDetails:
+    """Optionale Adapterdetails zu einer Übermittlung oder Aktion."""
+
+    apply_info: ApplyInfo | None = None
+    field_errors: Mapping[str, str] = field(default_factory=dict)
+    affected_keys: tuple[str, ...] = ()
+    reports: tuple[ValueReport, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -72,6 +105,7 @@ class WriteResult:
     status: WriteStatus
     message: str = ""
     report: ValueReport | None = None
+    details: ChangeDetails | None = None
 
 
 @dataclass
@@ -100,6 +134,12 @@ class ValueState:
     _base_revision: int | None = field(default=None, repr=False)
     _draft_generation: int = field(default=0, init=False, repr=False, compare=False)
 
+    requested_source: ValueSource | None = None
+    effective_source: ValueSource | None = None
+    apply_info: ApplyInfo | None = None
+    field_errors: Mapping[str, str] = field(default_factory=dict)
+    affected_keys: tuple[str, ...] = ()
+
     # -- abgeleitete Werte -----------------------------------------------------------
     @property
     def baseline(self) -> Any:
@@ -124,6 +164,8 @@ class ValueState:
 
     @property
     def pending(self) -> bool:
+        if self.apply_info is not None:
+            return self.apply_info.status in ("pending", "deferred")
         return self.requested is not UNSET and not self.equal(self.requested, self.effective)
 
     @property
@@ -142,7 +184,9 @@ class ValueState:
             return Status.MODIFIED
         if self.in_flight:
             return Status.SUBMITTING
-        if not self.known:
+        if self.apply_info is not None and self.apply_info.status == "unknown":
+            return Status.UNKNOWN
+        if not self.known and not self.pending:
             return Status.LOADING
         if self.local_error:
             return Status.INVALID
@@ -192,36 +236,78 @@ class ValueState:
 
     def finish_submit(self, token: int, result: WriteResult) -> bool:
         """Verarbeitet ein Ergebnis; ``False`` bei veralteter Antwort."""
+        return self._finish_submit(token, result) is not None
+
+    def _finish_submit(self, token: int, result: WriteResult) -> WriteResult | None:
+        """Verarbeitet und liefert das für die Übernahme maßgebliche Ergebnis."""
         if token != self.token:
-            return False
+            return None
+        report = result.report
+        legacy = result.details is None and (report is None or (
+            not report.authoritative and report.apply_info is None
+            and report.requested_source is None and report.effective_source is None
+        ))
+        if report is not None and report.key != result.key:
+            report = None
+            result = replace(result, report=None)
+        apply_info = (report.apply_info if report else None) or (result.details.apply_info if result.details else None)
+        unconfirmed = False
+        if not legacy and result.status in (WriteStatus.APPLIED, WriteStatus.PENDING):
+            deferred = result.status is WriteStatus.PENDING or (
+                apply_info is not None and apply_info.status in ("pending", "deferred")
+            )
+            confirmed_value = UNSET
+            if report is not None and report.available:
+                confirmed_value = report.requested if deferred else report.effective
+            unconfirmed = (apply_info is not None and apply_info.status == "unknown") or (
+                validate_value(self.datatype, Constraints(optional=True, alpha=True), confirmed_value) is not None
+            )
+            if unconfirmed:
+                result = replace(result, status=WriteStatus.UNKNOWN, message="Kein bestätigter Folgewert gemeldet")
+            elif deferred:
+                result = replace(result, status=WriteStatus.PENDING)
+                if apply_info is None:
+                    apply_info = ApplyInfo("pending")
+                elif apply_info.status not in ("pending", "deferred"):
+                    apply_info = replace(apply_info, status="pending")
         submitted, newer = self.submitted, self.draft
         self.token = None
         self.submitted = UNSET
         self.epoch += 1
         self._touch()
+        outdated = self._outdated(report)
+        if not outdated:
+            self.field_errors = dict(result.details.field_errors) if result.details else {}
+            self.affected_keys = tuple(result.details.affected_keys) if result.details else ()
         if result.status in (WriteStatus.APPLIED, WriteStatus.PENDING):
             stored = SECRET_SET if isinstance(submitted, SecretValue) else submitted
-            if self._outdated(result.report):
-                pass  # eine neuere Meldung hat das Ergebnis bereits überholt
-            elif result.status is WriteStatus.APPLIED:
-                self.effective, self.requested = stored, UNSET
-                self.effective_from = ""
-            else:
-                self.requested = stored
-                self.effective_from = result.message
-            if result.report is not None and not self._outdated(result.report):
-                self._take(result.report)
+            if not outdated:
+                if legacy:
+                    # Der Altvertrag bestätigt reportlose Writes durch ihren Status.
+                    if result.status is WriteStatus.APPLIED:
+                        self.effective, self.requested = stored, UNSET
+                        self.effective_from = ""
+                    else:
+                        self.requested = stored
+                        self.effective_from = result.message
+                if report is not None:
+                    # PENDING bestätigt auch einen Wunsch, der dem wirksamen Wert entspricht.
+                    self._take(report if legacy else replace(report, apply_info=apply_info))
             self._base_revision = self.revision
             if newer is not UNSET and self.equal(newer, self.baseline):
                 self.draft = UNSET
-            return True
-        if result.report is not None and not self._outdated(result.report):
-            self._take(result.report)
+            return result
+        if not outdated and not unconfirmed:
+            if report is not None:
+                self._take(report)
+            if result.details is not None and result.details.apply_info is not None:
+                self.apply_info = self.apply_info or result.details.apply_info
         if newer is UNSET:
-            if result.report is not None and self.equal(submitted, self.baseline):
+            if (report is not None and not outdated and not unconfirmed
+                    and self.equal(submitted, self.baseline) and result.details is None):
                 # Der Wunsch ist trotz Fehlermeldung nachweislich eingetragen.
                 self._base_revision = self.revision
-                return True
+                return result
             self.draft = submitted
         self.problem = {
             WriteStatus.CONFLICT: Status.CONFLICT,
@@ -236,7 +322,7 @@ class ValueState:
                 self.problem, self.problem_message = None, ""
         # Nach angezeigtem Konflikt ist erneutes Übernehmen eine bewusste Entscheidung.
         self._base_revision = self.revision
-        return True
+        return result
 
     # -- Meldungen des Adapters -------------------------------------------------------------
     def report(self, report: ValueReport, *, epoch: int | None = None) -> bool:
@@ -249,9 +335,6 @@ class ValueState:
             return False
         if self._outdated(report):
             return False
-        if epoch is None and report.sequence is None and report.revision is not None and self.revision is not None:
-            if report.revision < self.revision:
-                return False
         old_revision = self.revision
         old_baseline = self.baseline
         self._take(report)
@@ -280,29 +363,40 @@ class ValueState:
         self.requested = self.effective = self.server_default = UNSET
         self.revision = self.sequence = self._base_revision = None
         self.epoch += 1
-        self.message = ""
+        self.message = self.effective_from = ""
+        self.requested_source = self.effective_source = self.apply_info = None
+        self.field_errors = {}
+        self.affected_keys = ()
         self.external_change = self.has_draft
 
     def _outdated(self, report: ValueReport | None) -> bool:
         return (
             report is not None
-            and report.sequence is not None
-            and self.sequence is not None
-            and report.sequence < self.sequence
+            and (
+                report.sequence is not None and self.sequence is not None and report.sequence < self.sequence
+                or report.sequence is None and report.revision is not None and self.revision is not None
+                and report.revision < self.revision
+            )
         )
 
     def _take(self, report: ValueReport) -> None:
         if report.sequence is not None:
             self.sequence = report.sequence
         self.available = report.available
-        if report.effective is not UNSET:
+        if report.effective is not UNSET or report.authoritative:
             self.effective = report.effective
+            self.effective_source = report.effective_source
+        elif report.effective_source is not None:
+            self.effective_source = report.effective_source
+        self.requested_source = report.requested_source
+        self.apply_info = report.apply_info
         self.requested = report.requested
-        if self.requested is not UNSET and self.equal(self.requested, self.effective):
+        if (not report.authoritative and report.apply_info is None and report.requested_source is None
+                and self.requested is not UNSET and self.equal(self.requested, self.effective)):
             self.requested = UNSET
-        if report.default is not UNSET:
+        if report.default is not UNSET or report.authoritative:
             self.server_default = report.default
-        if report.revision is not None:
+        if report.revision is not None or report.authoritative:
             self.revision = report.revision
             if not self.has_draft:
                 self._base_revision = report.revision

@@ -27,7 +27,7 @@ Stufe: stabil · Konstante · Quelle:
 [standalone/__init__.py](../../src/dynamic_settings_widget/standalone/__init__.py) · Tests:
 `test_standalone.py`
 
-Mapping Dateiname → Tupel der öffentlichen Klassen. Es umfasst die 22 Einzeldateien und
+Mapping Dateiname → Tupel der öffentlichen Klassen. Es umfasst die 26 Einzeldateien und
 dient Übersicht und Isolationstest; die Dateien selbst kennen dieses Mapping nicht.
 
 <!-- ref: dynamic_settings_widget.standalone.text_editor.TextEditor -->
@@ -432,3 +432,77 @@ oder `none`. Mitglieder: `add_widget(widget)`, `content()`, `group_title()`,
 
 Die Gruppe ist nur Darstellung. Schreibrechte müssen dort geprüft werden, wo Daten
 tatsächlich geändert werden.
+
+<!-- ref: dynamic_settings_widget.standalone.exact_int_editor.ExactIntEditor -->
+### `ExactIntEditor(parent=None)`
+
+Dezimale Texteingabe. `line_edit` und `unit_label` sind die Qt-Felder.
+
+`value()` und `set_value(value)` lesen oder setzen typisierte Werte.
+`value_changed` meldet Änderungen. `value_edited` kommt nur von der
+Benutzereingabe. `configure(**options)`, `options()`, `set_constraints(**options)`
+und `constraints()` konfigurieren oder lesen lokale Grenzen.
+`set_optional(optional)` und `is_optional()` steuern Nullwerte.
+`set_read_only(read_only)` und `is_read_only()` steuern den Zugriff.
+`set_choices(choices)` akzeptiert eine Auswahlliste gemäß dem Editorvertrag.
+`set_unknown()` und `is_unknown()` führen den unbekannten Zustand.
+`commit()` schließt angefangene Eingaben ab. `has_uncommitted_input()`,
+`input_pending_changed`, `input_error()` und `input_error_changed` melden
+offene Eingaben und Fehler. Die Strukturansicht bleibt immer lesend.
+
+<!-- ref: dynamic_settings_widget.standalone.typed_list_editor.TypedListEditor -->
+### `TypedListEditor(parent=None, *, item_type="string")`
+
+Geordnete typisierte Eingaben. `item_type` bestimmt den Typ. `up_button` und `down_button` ändern die Reihenfolge.
+`table` enthält die Eingabezellen, `add_button`, `remove_button`, `empty_button` und
+`null_button` ändern Zeilen oder den Leerzustand.
+
+
+`value()` und `set_value(value)` lesen oder setzen typisierte Werte.
+`value_changed` meldet Änderungen. `value_edited` kommt nur von der
+Benutzereingabe. `configure(**options)`, `options()`, `set_constraints(**options)`
+und `constraints()` konfigurieren oder lesen lokale Grenzen.
+`set_optional(optional)` und `is_optional()` steuern Nullwerte.
+`set_read_only(read_only)` und `is_read_only()` steuern den Zugriff.
+`set_choices(choices)` akzeptiert eine Auswahlliste gemäß dem Editorvertrag.
+`set_unknown()` und `is_unknown()` führen den unbekannten Zustand.
+`commit()` schließt angefangene Eingaben ab. `has_uncommitted_input()`,
+`input_pending_changed`, `input_error()` und `input_error_changed` melden
+offene Eingaben und Fehler. Die Strukturansicht bleibt immer lesend.
+
+<!-- ref: dynamic_settings_widget.standalone.string_map_editor.StringMapEditor -->
+### `StringMapEditor(parent=None)`
+
+Textzuordnungen mit eindeutigem Schlüssel je Zeile.
+`table` enthält die Eingabezellen, `add_button`, `remove_button`, `empty_button` und
+`null_button` ändern Zeilen oder den Leerzustand.
+
+
+`value()` und `set_value(value)` lesen oder setzen typisierte Werte.
+`value_changed` meldet Änderungen. `value_edited` kommt nur von der
+Benutzereingabe. `configure(**options)`, `options()`, `set_constraints(**options)`
+und `constraints()` konfigurieren oder lesen lokale Grenzen.
+`set_optional(optional)` und `is_optional()` steuern Nullwerte.
+`set_read_only(read_only)` und `is_read_only()` steuern den Zugriff.
+`set_choices(choices)` akzeptiert eine Auswahlliste gemäß dem Editorvertrag.
+`set_unknown()` und `is_unknown()` führen den unbekannten Zustand.
+`commit()` schließt angefangene Eingaben ab. `has_uncommitted_input()`,
+`input_pending_changed`, `input_error()` und `input_error_changed` melden
+offene Eingaben und Fehler. Die Strukturansicht bleibt immer lesend.
+
+<!-- ref: dynamic_settings_widget.standalone.structure_viewer.StructureViewer -->
+### `StructureViewer(parent=None, *, object_list=False)`
+
+Durchgängig lesende JSON-Darstellung in `text_view`. `object_list` wählt eine Liste aus Objekten.
+
+`value()` und `set_value(value)` lesen oder setzen typisierte Werte.
+`value_changed` meldet Änderungen. `value_edited` kommt nur von der
+Benutzereingabe. `configure(**options)`, `options()`, `set_constraints(**options)`
+und `constraints()` konfigurieren oder lesen lokale Grenzen.
+`set_optional(optional)` und `is_optional()` steuern Nullwerte.
+`set_read_only(read_only)` und `is_read_only()` steuern den Zugriff.
+`set_choices(choices)` akzeptiert eine Auswahlliste gemäß dem Editorvertrag.
+`set_unknown()` und `is_unknown()` führen den unbekannten Zustand.
+`commit()` schließt angefangene Eingaben ab. `has_uncommitted_input()`,
+`input_pending_changed`, `input_error()` und `input_error_changed` melden
+offene Eingaben und Fehler. Die Strukturansicht bleibt immer lesend.

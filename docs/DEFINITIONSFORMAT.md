@@ -82,7 +82,7 @@ Eigene Typen siehe [ERWEITERN.md](ERWEITERN.md).
 | Datentyp | JSON-Wert | Widgets (Standard zuerst) | Grenzen |
 |---|---|---|---|
 | `bool` | true/false | `checkbox`, `switch` | – |
-| `int` | Ganzzahl bis ±2⁵³ | `int_spin`, `slider_spin` | `min`, `max`, `step`, `unit` |
+| `int` | exakte Ganzzahl | `int_spin`, `slider_spin` | `min`, `max`, `step`, `unit` |
 | `float` | endliche Zahl | `float_spin`, `slider_spin` | `min`, `max`, `step`, `precision`, `unit` |
 | `string` | Text | `text`, `editable_label`, `sound_selection` | `min_length`, `max_length`, `pattern` |
 | `secret` | Text (nie lesbar) | `password` | `min_length`, `max_length`, `pattern` |
@@ -148,6 +148,55 @@ Hinweise zu einzelnen Optionen:
 - **`editable_label`** ist eine kompakte Alternative zu `text` für kurze Namen; der Wert
   gilt erst nach Bestätigung im Feld (Eingabe oder Fokuswechsel) als Entwurf.
 
+### Strukturierte Werte und Editorgrenzen
+
+| Datentyp | JSON-Wert | Standardeditor | Strukturgrenzen |
+|---|---|---|---|
+| `string_list` | geordnete Liste aus Texten | `typed_list` | `items`, `min_items`, `max_items`, `unique_items` |
+| `int_list` | geordnete Liste aus exakten Ganzzahlen | `typed_list` | dieselben Listenfelder |
+| `float_list` | geordnete Liste aus endlichen Zahlen | `typed_list` | dieselben Listenfelder |
+| `string_map` | Objekt mit Textschlüsseln und Textwerten | `string_map` | `keys`, `values`, `min_items`, `max_items` |
+| `object` | JSON-Objekt | `structure_view` (lesend) | `properties`, `required`, `additional_properties`, `min_items`, `max_items` |
+| `object_list` | geordnete Liste aus JSON-Objekten | `structure_view` (lesend) | dieselben Listenfelder |
+
+`items`, `keys` und `values` übernehmen den Typ aus dem umgebenden Datentyp.
+Einträge in `properties` benötigen ein `datatype` für `bool`, `int`, `float`,
+`string` oder einen der strukturierten Typen. Die zugehörigen Grenzen verwenden
+dieselben Feldnamen wie oben, zum Beispiel `min`, `max`, `min_length`, `pattern`
+oder `optional` für einzelne Objekteigenschaften. `required` benennt Felder, die
+vorhanden sein müssen. `additional_properties: false` beschränkt das Objekt auf
+die deklarierten Eigenschaften. `min_items` und `max_items` zählen bei Objekten
+Felder. Namen unbekannter oder unpassender Grenzen führen zu einer Diagnose.
+Zusätzliche Adaptergrenzen gelten gemeinsam mit den lokalen Grenzen.
+Overrides können verschachtelte Regeln hinzufügen. Für bereits definierte
+`items`, `keys`, `values` und `properties` verlangt der Schutzvergleich dieselbe
+verschachtelte Regel. Die Anzahlgrenzen und übrigen Strukturfelder können
+innerhalb der erlaubten Vergleichsregeln verschärft werden.
+
+```json
+{
+  "id": "intervals", "type": "setting", "datatype": "float_list",
+  "bind": "intervals", "min_items": 1, "items": {"min": 0.0, "max": 60.0},
+  "default": [0.125, 1.5, 0.125]
+}
+```
+
+Duplikate in geordneten Listen sind erlaubt, solange `unique_items` fehlt oder
+`false` ist. `multi_choice` bleibt eine Auswahlmenge. In `float_list` behält ein
+ganzzahliger JSON-Eintrag seinen Typ. `1.0` bleibt Float und `1` bleibt Int.
+`null` erfordert `optional: true`, leere Container sind eigene Werte.
+`UNSET` bezeichnet einen unbekannten Zustand zur Laufzeit. Numerische JSON-Tokens
+mit Nachkommastelle oder Exponent müssen in der kürzesten Python-Float-Darstellung
+denselben Dezimalwert ergeben. Nichtendliche, unterlaufende und übergenaue Eingaben
+werden diagnostiziert.
+
+Wähle für exakte große Zahlen `exact_int`. Kombiniere `"datatype": "int"` mit `"widget": "exact_int"`.
+Der Standard `int_spin` und der Integer-Slider behalten ±2⁵³. Die bestehenden
+Qt-Dezimaleditoren arbeiten bis ±10¹⁵ mit ihrer konfigurierten Anzeigepräzision
+oder der von `step` abgeleiteten Stellenzahl. Bei unpassenden Werten oder Grenzen
+sperrt die Session die Bearbeitung und zeigt eine Diagnose. Der bestätigte
+Adapterwert bleibt erhalten.
+
 ## Bedingungen
 
 Reine Daten, keine Ausdrücke:
@@ -172,6 +221,22 @@ keine Bedingung bricht. Vergleiche mit nicht verfügbaren Werten sind falsch
 (`not` kehrt auch das um). Geheimwerte lassen nur `truthy` und `is_set` zu.
 
 ## Aktionen und Informationen
+
+Ein Aktionselement kann eine benannte Adapterfähigkeit an eine Einstellung binden.
+
+```json
+{
+  "id": "reset_aliases", "type": "action", "label": "Aliase zurücksetzen",
+  "action": {"operation": "reset", "setting": "aliases"}
+}
+```
+
+`setting` verweist auf eine Einstellungs-ID und `operation` auf einen Eintrag in
+`KeyMeta.operations`. Adapter und Invoke-Name kommen aus dieser Bindung und ihren
+Metadaten. `params` und `params_from` liefern zusätzliche Eingaben. `key`,
+`operation` und bei Revisionspflicht `base_revision` werden von der Session gesetzt.
+SET bleibt bei `write`. Eine Aktion kann per `enabled`, `read_only`, `permission`
+und den bestehenden Gruppenregeln weiter eingeschränkt werden.
 
 ```json
 {

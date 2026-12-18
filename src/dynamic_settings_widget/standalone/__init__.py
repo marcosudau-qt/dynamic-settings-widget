@@ -32,8 +32,17 @@ from .status_label import StatusLabel
 from .switch_editor import SwitchEditor
 from .text_editor import TextEditor
 
+from .exact_int_editor import ExactIntEditor
+from .typed_list_editor import TypedListEditor
+from .string_map_editor import StringMapEditor
+from .structure_viewer import StructureViewer
+
 #: Datei → öffentliche Klasse(n); Grundlage für Übersicht und Isolationstests.
 FILES: dict[str, tuple[str, ...]] = {
+    "exact_int_editor.py": ("ExactIntEditor",),
+    "typed_list_editor.py": ("TypedListEditor",),
+    "string_map_editor.py": ("StringMapEditor",),
+    "structure_viewer.py": ("StructureViewer",),
     "text_editor.py": ("TextEditor",),
     "password_editor.py": ("PasswordEditor",),
     "int_spin_box.py": ("IntSpinBox",),
@@ -59,6 +68,7 @@ FILES: dict[str, tuple[str, ...]] = {
 }
 
 __all__ = [
+    "ExactIntEditor", "TypedListEditor", "StringMapEditor", "StructureViewer",
     "ActionButton", "AuthWidget", "CheckBoxEditor", "ChoiceButtonsEditor", "ColorEditor", "ConnectionInputError",
     "DropdownEditor", "EditableLabel", "FILES", "FloatSpinBox", "FlowLayout", "FontEditor", "HotkeyEditor", "InfoLabel",
     "IntSpinBox", "MultiChoiceEditor", "PasswordEditor", "PathEditor", "ProtectedGroupBox", "STORED_SECRET",

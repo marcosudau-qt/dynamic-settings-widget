@@ -81,19 +81,19 @@ Die folgenden Listen sind aus den `__all__`-Deklarationen erzeugt. Ein Name kann
 mehreren Namespaces erscheinen; die Beschreibung steht beim Definitionsmodul.
 
 <!-- exports: dynamic_settings_widget -->
-**`dynamic_settings_widget`** (stable): Klassen: `Access`, `ActionResult`, `AdapterDescription`, `AdapterError`, `AdapterUnavailable`, `AuthResult`, `AuthStatus`, `Binding`, `BoxContainer`, `BuildContext`, `ChoicesChanged`, `Constraints`, `ContainerWidget`, `ContextChanged`, `DefinitionError`, `Diagnostic`, `Element`, `ElementWidget`, `KeyMeta`, `LoadResult`, `LogEvent`, `MemoryAdapter`, `MemoryParameter`, `MetadataChanged`, `Option`, `OptionSpec`, `OutcomeUnknown`, `PermissionChanged`, `PermissionDenied`, `Presentation`, `Redactor`, `ScopeRef`, `SecretValue`, `SettingsAdapter`, `SettingsDialog`, `SettingsPanel`, `SettingsSession`, `SettingsTree`, `SettingsView`, `Severity`, `Status`, `StatusChanged`, `SubmissionReport`, `TypeRegistry`, `ValueEditor`, `ValueReport`, `ValueState`, `ValuesChanged`, `WriteRequest`, `WriteResult`, `WriteStatus`; Funktionen: `catalog_from_description`, `default_registry`, `load_catalog_layout`, `load_definitions`, `opt`; Konstanten: `OVERRIDE_ENV`, `SECRET_SET`, `UNSET`; Module: `adapters`, `core`, `session`, `standalone`, `ui`, `widgets`.
+**`dynamic_settings_widget`** (stable): Klassen: `ApplyInfo`, `ChangeDetails`, `OperationMeta`, `ValueSource`, `Access`, `ActionResult`, `AdapterDescription`, `AdapterError`, `AdapterUnavailable`, `AuthResult`, `AuthStatus`, `Binding`, `BoxContainer`, `BuildContext`, `ChoicesChanged`, `Constraints`, `ContainerWidget`, `ContextChanged`, `DefinitionError`, `Diagnostic`, `Element`, `ElementWidget`, `KeyMeta`, `LoadResult`, `LogEvent`, `MemoryAdapter`, `MemoryParameter`, `MetadataChanged`, `Option`, `OptionSpec`, `OutcomeUnknown`, `PermissionChanged`, `PermissionDenied`, `Presentation`, `Redactor`, `ScopeRef`, `SecretValue`, `SettingsAdapter`, `SettingsDialog`, `SettingsPanel`, `SettingsSession`, `SettingsTree`, `SettingsView`, `Severity`, `Status`, `StatusChanged`, `SubmissionReport`, `TypeRegistry`, `ValueEditor`, `ValueReport`, `ValueState`, `ValuesChanged`, `WriteRequest`, `WriteResult`, `WriteStatus`; Funktionen: `catalog_from_description`, `default_registry`, `load_catalog_layout`, `load_definitions`, `opt`; Konstanten: `OVERRIDE_ENV`, `SECRET_SET`, `UNSET`; Module: `adapters`, `core`, `session`, `standalone`, `ui`, `widgets`.
 
 <!-- exports: dynamic_settings_widget.adapters -->
-**`dynamic_settings_widget.adapters`** (subpackage): Klassen: `ActionResult`, `AdapterDescription`, `AdapterError`, `AdapterEvent`, `AdapterUnavailable`, `AuthResult`, `ChoicesChanged`, `ContextChanged`, `KeyMeta`, `MemoryAdapter`, `MemoryParameter`, `MetadataChanged`, `OutcomeUnknown`, `PermissionChanged`, `PermissionDenied`, `SettingsAdapter`, `StatusChanged`, `ValuesChanged`.
+**`dynamic_settings_widget.adapters`** (subpackage): Klassen: `OperationMeta`, `ActionResult`, `AdapterDescription`, `AdapterError`, `AdapterEvent`, `AdapterUnavailable`, `AuthResult`, `ChoicesChanged`, `ContextChanged`, `KeyMeta`, `MemoryAdapter`, `MemoryParameter`, `MetadataChanged`, `OutcomeUnknown`, `PermissionChanged`, `PermissionDenied`, `SettingsAdapter`, `StatusChanged`, `ValuesChanged`.
 
 <!-- exports: dynamic_settings_widget.standalone -->
-**`dynamic_settings_widget.standalone`** (subpackage): Klassen: `ActionButton`, `AuthWidget`, `CheckBoxEditor`, `ChoiceButtonsEditor`, `ColorEditor`, `ConnectionInputError`, `DropdownEditor`, `EditableLabel`, `FloatSpinBox`, `FlowLayout`, `FontEditor`, `HotkeyEditor`, `InfoLabel`, `IntSpinBox`, `MultiChoiceEditor`, `PasswordEditor`, `PathEditor`, `ProtectedGroupBox`, `ServerConnectionEditor`, `SliderSpinBox`, `SoundSelectionWidget`, `StatusLabel`, `SwitchEditor`, `TextEditor`; Funktionen: `check_path`, `compose_url`; Konstanten: `FILES`, `STORED_SECRET`.
+**`dynamic_settings_widget.standalone`** (subpackage): Klassen: `ExactIntEditor`, `TypedListEditor`, `StringMapEditor`, `StructureViewer`, `ActionButton`, `AuthWidget`, `CheckBoxEditor`, `ChoiceButtonsEditor`, `ColorEditor`, `ConnectionInputError`, `DropdownEditor`, `EditableLabel`, `FloatSpinBox`, `FlowLayout`, `FontEditor`, `HotkeyEditor`, `InfoLabel`, `IntSpinBox`, `MultiChoiceEditor`, `PasswordEditor`, `PathEditor`, `ProtectedGroupBox`, `ServerConnectionEditor`, `SliderSpinBox`, `SoundSelectionWidget`, `StatusLabel`, `SwitchEditor`, `TextEditor`; Funktionen: `check_path`, `compose_url`; Konstanten: `FILES`, `STORED_SECRET`.
 
 <!-- exports: dynamic_settings_widget.ui -->
 **`dynamic_settings_widget.ui`** (subpackage): Klassen: `ActionElement`, `BoxContainer`, `BuildContext`, `ContainerWidget`, `ElementWidget`, `InfoElement`, `SettingRow`, `SettingsDialog`, `SettingsPanel`, `SettingsView`, `SideTabBar`; Funktionen: `default_registry`.
 
 <!-- exports: dynamic_settings_widget.widgets -->
-**`dynamic_settings_widget.widgets`** (subpackage): Klassen: `ActionButton`, `AuthWidget`, `CheckBoxEditor`, `ChoiceButtonsEditor`, `ColorEditor`, `ConnectionInputError`, `DropdownEditor`, `EditableLabel`, `FloatSpinBox`, `FlowLayout`, `FontEditor`, `FrameworkEditor`, `HotkeyEditor`, `InfoLabel`, `IntSpinBox`, `MultiChoiceEditor`, `PasswordEditor`, `PathEditor`, `ProtectedGroupBox`, `ServerConnectionEditor`, `SliderSpinBox`, `SoundSelectionWidget`, `StatusLabel`, `SwitchEditor`, `TextEditor`, `ValueEditor`; Funktionen: `check_path`, `compose_url`, `has_modifier`, `normalize`.
+**`dynamic_settings_widget.widgets`** (subpackage): Klassen: `ExactIntEditor`, `TypedListEditor`, `StringMapEditor`, `StructureViewer`, `ActionButton`, `AuthWidget`, `CheckBoxEditor`, `ChoiceButtonsEditor`, `ColorEditor`, `ConnectionInputError`, `DropdownEditor`, `EditableLabel`, `FloatSpinBox`, `FlowLayout`, `FontEditor`, `FrameworkEditor`, `HotkeyEditor`, `InfoLabel`, `IntSpinBox`, `MultiChoiceEditor`, `PasswordEditor`, `PathEditor`, `ProtectedGroupBox`, `ServerConnectionEditor`, `SliderSpinBox`, `SoundSelectionWidget`, `StatusLabel`, `SwitchEditor`, `TextEditor`, `ValueEditor`; Funktionen: `check_path`, `compose_url`, `has_modifier`, `normalize`.
 
 <!-- exports: dynamic_settings_widget.standalone.action_button -->
 **`dynamic_settings_widget.standalone.action_button`** (standalone-file): Klassen: `ActionButton`.
@@ -172,3 +172,15 @@ mehreren Namespaces erscheinen; die Beschreibung steht beim Definitionsmodul.
 
 <!-- exports: dynamic_settings_widget.widgets.bridge -->
 **`dynamic_settings_widget.widgets.bridge`** (internal): Klassen: `CheckBoxEditor`, `ChoiceButtonsEditor`, `ColorEditor`, `DropdownEditor`, `EditableLabel`, `FloatSpinBox`, `FontEditor`, `FrameworkEditor`, `HotkeyEditor`, `IntSpinBox`, `MultiChoiceEditor`, `PasswordEditor`, `PathEditor`, `ServerConnectionEditor`, `SliderSpinBox`, `SoundSelectionWidget`, `SwitchEditor`, `TextEditor`.
+
+<!-- exports: dynamic_settings_widget.standalone.exact_int_editor -->
+**`dynamic_settings_widget.standalone.exact_int_editor`** (standalone-file): `ExactIntEditor`.
+
+<!-- exports: dynamic_settings_widget.standalone.typed_list_editor -->
+**`dynamic_settings_widget.standalone.typed_list_editor`** (standalone-file): `TypedListEditor`.
+
+<!-- exports: dynamic_settings_widget.standalone.string_map_editor -->
+**`dynamic_settings_widget.standalone.string_map_editor`** (standalone-file): `StringMapEditor`.
+
+<!-- exports: dynamic_settings_widget.standalone.structure_viewer -->
+**`dynamic_settings_widget.standalone.structure_viewer`** (standalone-file): `StructureViewer`.

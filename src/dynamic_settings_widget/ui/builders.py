@@ -18,6 +18,10 @@ from ..widgets import (
     ColorEditor,
     DropdownEditor,
     EditableLabel,
+    ExactIntEditor,
+    TypedListEditor,
+    StringMapEditor,
+    StructureViewer,
     FloatSpinBox,
     FontEditor,
     HotkeyEditor,
@@ -44,7 +48,7 @@ from .containers import (
     VBoxContainer,
     description_label,
 )
-from .row import SettingRow, format_value
+from .row import SettingRow, details_text, format_value
 
 
 class ActionElement(ElementWidget):
@@ -69,6 +73,15 @@ class ActionElement(ElementWidget):
     def _trigger(self) -> None:
         if self.element.confirm and not self.context.view.confirm(self.element.confirm):
             return
+        ref = self.element.action
+        if ref is not None and ref.operation is not None:
+            for source_id in ref.params_from.values():
+                row = self.context.view.widgets.get(source_id)
+                if isinstance(row, SettingRow):
+                    row.commit()
+                    if row.has_pending_input() and row.editor.input_error():
+                        row.focus_editor()
+                        return
         self.session.trigger(self.element.id)
 
     def action_changed(self) -> None:
@@ -78,7 +91,10 @@ class ActionElement(ElementWidget):
         state = self.session.action_state(self.element.id)
         self.widget.set_busy(state.busy)
         if not state.busy and state.result is not None:
-            self.widget.show_result(state.result.ok, state.result.message)
+            text = state.result.message
+            if state.result.details:
+                text = "\n".join(part for part in (text, details_text(state.result.details)) if part)
+            self.widget.show_result(state.result.ok, text)
 
     def apply_access(self, access: Access) -> None:
         self.widget.set_allowed(access.editable)
@@ -181,6 +197,10 @@ def _widget_factories(resource_root: str | PathLike[str] | None) -> dict[str, An
         "editable_label": lambda c: EditableLabel(**keep(c, "placeholder")),
         "sound_selection": lambda c: _sound_editor(c, resource_root),
         "password": lambda c: PasswordEditor(**keep(c, "revealable", "placeholder")),
+        "exact_int": lambda c: ExactIntEditor(),
+        "typed_list": lambda c: TypedListEditor(item_type=c.element.datatype.removesuffix("_list")),
+        "string_map": lambda c: StringMapEditor(),
+        "structure_view": lambda c: StructureViewer(object_list=c.element.datatype == "object_list"),
         "int_spin": lambda c: _configured(IntSpinBox(), c, *number),
         "float_spin": lambda c: _configured(FloatSpinBox(), c, *number),
         "slider_spin": lambda c: _configured(

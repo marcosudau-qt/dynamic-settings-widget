@@ -63,7 +63,13 @@
                   "hotkey",
                   "choice",
                   "multi_choice",
-                  "connection"
+                  "connection",
+                  "string_list",
+                  "int_list",
+                  "float_list",
+                  "string_map",
+                  "object",
+                  "object_list"
                 ]
               },
               "bind": {
@@ -144,6 +150,34 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "items": {
+                "$ref": "#/$defs/structureConstraints"
+              },
+              "keys": {
+                "$ref": "#/$defs/structureConstraints"
+              },
+              "values": {
+                "$ref": "#/$defs/structureConstraints"
+              },
+              "properties": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/propertyConstraint"
+                }
+              },
+              "required": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "additional_properties": {
+                "type": "boolean"
+              },
+              "unique_items": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -343,6 +377,55 @@
             }
           },
           "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "operation",
+            "setting"
+          ],
+          "properties": {
+            "operation": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]*$",
+              "not": {
+                "pattern": "^[sS][eE][tT]$"
+              }
+            },
+            "setting": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]*$"
+            },
+            "params": {
+              "type": "object",
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "key",
+                    "operation",
+                    "base_revision"
+                  ]
+                }
+              }
+            },
+            "params_from": {
+              "type": "object",
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "key",
+                    "operation",
+                    "base_revision"
+                  ]
+                }
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]*$"
+              }
+            }
+          },
+          "additionalProperties": false
         }
       ]
     },
@@ -383,6 +466,173 @@
           "additionalProperties": false
         }
       ]
+    },
+    "structureConstraints": {
+      "type": "object",
+      "properties": {
+        "optional": {
+          "type": "boolean"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "unit": {
+          "type": "string"
+        },
+        "min_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pattern": {
+          "type": "string",
+          "format": "regex"
+        },
+        "min_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "$ref": "#/$defs/structureConstraints"
+        },
+        "keys": {
+          "$ref": "#/$defs/structureConstraints"
+        },
+        "values": {
+          "$ref": "#/$defs/structureConstraints"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/propertyConstraint"
+          }
+        },
+        "required": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "additional_properties": {
+          "type": "boolean"
+        },
+        "unique_items": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "propertyConstraint": {
+      "type": "object",
+      "required": [
+        "datatype"
+      ],
+      "properties": {
+        "datatype": {
+          "enum": [
+            "bool",
+            "int",
+            "float",
+            "string",
+            "string_list",
+            "int_list",
+            "float_list",
+            "string_map",
+            "object",
+            "object_list"
+          ]
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "unit": {
+          "type": "string"
+        },
+        "min_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pattern": {
+          "type": "string",
+          "format": "regex"
+        },
+        "min_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "$ref": "#/$defs/structureConstraints"
+        },
+        "keys": {
+          "$ref": "#/$defs/structureConstraints"
+        },
+        "values": {
+          "$ref": "#/$defs/structureConstraints"
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/propertyConstraint"
+          }
+        },
+        "required": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "additional_properties": {
+          "type": "boolean"
+        },
+        "unique_items": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

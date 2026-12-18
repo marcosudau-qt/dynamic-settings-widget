@@ -3,7 +3,26 @@
 Alle nennenswerten Änderungen an `dynamic-settings-widget` werden hier festgehalten.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [2.0.0] – 2026-12-04 (lokaler Releasekandidat, nicht veröffentlicht)
+## [2.1.0] - unveröffentlicht
+
+- Die Bibliothek prüft erweiterte Schreibbestätigungen anhand des gemeldeten wirksamen oder
+  angeforderten Werts. Fehlt die Bestätigung, bleibt der Entwurf erhalten und
+  die Session liest den Stand zurück. Bestätigte verzögerte Änderungen werden
+  als ausstehend gemeldet.
+
+### Neu
+
+- Geordnete Text-, Ganzzahl- und Zahlenlisten, Textzuordnungen, JSON-Objekte und
+  Objektlisten mit strukturierten Grenzen. Vier kopierbare Einzeldateien
+  für Listen, Maps, lesbare JSON-Strukturen und exakte Ganzzahlen.
+- Optionale Operationsmetadaten und deklarative Bindungsaktionen über den bestehenden
+  Adapteraufruf. Optionale Quellen, Anwendungszustände, Feldfehler und bestätigte
+  Folgewerte in Meldungen und Ergebnissen.
+- Exakte Python-Ganzzahlen mit `exact_int`, einschließlich signed 64 Bit. Die
+  bestehenden Qt-Zahleneditoren behalten ihre Darstellungsgrenzen.
+- Offline-TestLab `--profile structured` mit Katalog, Layout und RAM-Adapter.
+
+## [2.0.0] – 2026-12-04
 
 - Release: GitHub-Ziel `marcosudau-qt/dynamic-settings-widget`. Der manuelle Workflow qualifiziert den festgelegten Default-Branch-Commit samt Wheel und sdist vor der Tag-Erzeugung. Dry Run ohne Tag/Upload; Freigabe an Version und Commit gebunden.
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import json
 from typing import Any
 
 from PySide6.QtCore import QSize, Qt
@@ -26,7 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 from ..core.common import SECRET_SET, UNSET, SecretValue
-from ..core.datatypes import format_number, same
+from ..core.datatypes import STRUCTURED_TYPES, format_number, is_json_value, same
 from ..core.model import Element
 from ..core.presentation import Presentation
 from ..core.state import Status, ValueState
@@ -34,7 +35,7 @@ from ..session import Access, SettingsSession
 from ..widgets import theme
 from ..standalone.hotkey_editor import HotkeyEditor
 from ..standalone.server_connection_editor import ServerConnectionEditor
-from ..widgets import SoundSelectionWidget, StatusLabel
+from ..widgets import SoundSelectionWidget, StatusLabel, StructureViewer
 from .base import BuildContext, ElementWidget
 from .containers import MutedLabel
 
@@ -75,6 +76,10 @@ def format_value(session: SettingsSession, element: Element, value: Any) -> str:
             return f"⚠ {fallback}"
         return fallback
 
+    if element.datatype in STRUCTURED_TYPES:
+        if not is_json_value(value):
+            return "Ungültiger strukturierter Wert"
+        return json.dumps(session.redactor.redact(value, strict=True), ensure_ascii=False, allow_nan=False)
     if isinstance(value, list):
         return ", ".join(choice_label(v, str(v)) for v in value) or "keine"
     if isinstance(value, dict):
@@ -135,6 +140,22 @@ def _create_editor(context: BuildContext) -> QWidget:
     return editor
 
 
+def details_text(details) -> str:
+    """Kompakte Rückmeldung für Zeilen- und Aktionsergebnisse."""
+    lines = []
+    if details.apply_info:
+        lines.append(" · ".join(part for part in (
+            details.apply_info.status, details.apply_info.when, details.apply_info.message) if part))
+    lines.extend(f"{key}: {message}" for key, message in details.field_errors.items())
+    if details.affected_keys:
+        lines.append("Betroffen: " + ", ".join(details.affected_keys))
+    return "\n".join(lines)
+
+
+def _source_text(source) -> str:
+    return " · ".join(part for part in (source.kind, source.label, source.reference) if part) if source else ""
+
+
 class DetailPopup(QFrame):
     """Detailbereich mit allen bekannten Werten und Rücksetzaktionen."""
 
@@ -158,12 +179,16 @@ class DetailPopup(QFrame):
         form.setVerticalSpacing(3)
         symbol, text, _ = STATUS_STYLE[state.status]
         rows = [
-            ("Status", f"{symbol} {text}".strip() or "Unverändert und wirksam"),
+            ("Status", f"{symbol} {text}".strip() or (
+                "Unverändert" if state.apply_info is not None else "Unverändert und wirksam")),
             ("Beschreibung", element.description),
             ("Entwurf", format_value(session, element, state.draft) if state.has_draft else ""),
             ("In Übermittlung", format_value(session, element, state.submitted) if state.in_flight else ""),
             ("Angefordert", format_value(session, element, state.requested) if state.requested is not UNSET else ""),
             ("Wirksam", format_value(session, element, state.effective)),
+            ("Herkunft des Wunschs", _source_text(state.requested_source)),
+            ("Herkunft des wirksamen Werts", _source_text(state.effective_source)),
+            ("Anwendung", details_text(state)),
             ("Serverstandard", format_value(session, element, state.server_default) if state.server_default is not UNSET else ""),
             ("Definitionsstandard", format_value(session, element, element.default) if element.default is not UNSET else ""),
             ("Wirksamkeit", state.effective_from or row.effect_text()),
@@ -522,7 +547,7 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
             return
         state = self.session.state(self.element)
         value = self.editor.value()
-        if self._open and error:
+        if error and self._editor_active():
             self._message.show_message(self.session.redactor.scrub_message(error), "error")
             self._message.show()
         if not state.has_draft or value is SECRET_SET or not same(value, state.draft):
@@ -532,15 +557,25 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
                 self._edit_generation = state._draft_generation + 1
             self.session.edit(self.element.id, value, input_error=error)
 
+    def _editor_active(self) -> bool:
+        return self._open or self.presentation.editor_mode == "always_visible"
+
     def commit(self) -> None:
-        if self.session.access(self.element).editable and (
-            self._open or self.presentation.editor_mode == "always_visible"
-        ):
+        if self.session.access(self.element).editable and self._editor_active():
             self.editor.commit()
 
+    def has_pending_input(self) -> bool:
+        pending = getattr(self.editor, "has_uncommitted_input", None)
+        return bool(self._editor_active() and self.session.access(self.element).editable and callable(pending) and pending())
+
+    def reset_input(self) -> None:
+        self._show_value(self.session.state(self.element), force=True)
+        self._show_status(self.session.state(self.element), self.session.access(self.element))
+
     def blocks_submit(self) -> bool:
-        return (self._open and self.element.apply != "explicit" and
-                self.session.access(self.element).editable and bool(self.editor.input_error()))
+        return ((self._open or self.has_pending_input())
+                and self.element.apply != "explicit" and self.session.access(self.element).editable
+                and bool(self.editor.input_error()))
 
     def _on_test(self, payload: dict) -> None:
         editor = self.editor
@@ -577,7 +612,12 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
 
     # -- Aktualisierung ----------------------------------------------------------------------
     def update_constraints(self) -> None:
-        self.editor.set_constraints(self.session.constraints(self.element))
+        previous = self._switching
+        self._switching = True
+        try:
+            self.editor.set_constraints(self.session.constraints(self.element))
+        finally:
+            self._switching = previous
 
     def update_choices(self) -> None:
         source = self.session.choices_source(self.element)
@@ -605,23 +645,40 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
         return access.locked or not access.visible
 
     def _show_value(self, state: ValueState, *, force: bool = False) -> None:
+        previous = self._switching
+        self._switching = True
+        try:
+            self._render_value(state, force=force)
+        finally:
+            self._switching = previous
+
+    def _render_value(self, state: ValueState, *, force: bool) -> None:
         access = self.session.access(self.element)
         value = UNSET if self.concealed(access) else state.display
+        if not self.concealed(access) and not state.available and isinstance(self.editor, StructureViewer):
+            value = UNSET
         formatted = self.session.redactor.scrub_message(format_value(self.session, self.element, value))
         self._value.set_value_text("Gesperrt" if self.concealed(access) else formatted, self.element.title)
         if value is UNSET:
             # Unbekannter Wert (noch nicht geladen, nicht verfügbar): leer zeigen, nichts erfinden.
             if isinstance(self.editor, SoundSelectionWidget):
                 self.editor.set_value(UNSET)
+            elif callable(getattr(self.editor, "set_unknown", None)):
+                if force or not self.editor.is_unknown():
+                    self.editor.set_unknown()
             elif force or self.editor.value() is not None:
                 try:
                     self.editor.set_value(None)
                 except (TypeError, ValueError):
                     pass
             return
+        if isinstance(self.editor, StructureViewer) and is_json_value(value):
+            value = self.session.redactor.redact(value, strict=True)
         current = self.editor.value()
         shown = SecretValue(current) if isinstance(value, SecretValue) and isinstance(current, str) else current
-        if not force and same(shown, value):
+        unknown = getattr(self.editor, "is_unknown", None)
+        equal = state.equal if state.datatype in STRUCTURED_TYPES else same
+        if not force and equal(shown, value) and not (callable(unknown) and unknown()):
             self._editor_problem = ""
             return
         try:
@@ -629,7 +686,7 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
             self._editor_problem = ""
         except (TypeError, ValueError):
             # Nie still umwandeln: Rohwert benennen, Editor leeren.
-            self._editor_problem = "Der gemeldete Wert ist mit diesem Editor nicht darstellbar."
+            self._editor_problem = f"Der gemeldete Wert ist mit diesem Editor nicht darstellbar: {formatted}"
             try:
                 self.editor.set_value(None)
             except (TypeError, ValueError):
@@ -649,7 +706,10 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
     def _show_status(self, state: ValueState, access: Access) -> None:
         concealed = self.concealed(access)
         status = Status.CLEAN if concealed else state.status
-        if not concealed and (self._editor_problem or (self._open and self.editor.input_error())) and status in (
+        pending = getattr(self.editor, "has_uncommitted_input", None)
+        editor_invalid = self._editor_active() and bool(self.editor.input_error()) and (
+            self._open or callable(pending) and pending())
+        if not concealed and (self._editor_problem or editor_invalid) and status in (
             Status.CLEAN, Status.PENDING, Status.MODIFIED
         ):
             status = Status.INVALID
@@ -686,7 +746,8 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
     def _message_for(self, state: ValueState, status: Status, access: Access) -> tuple[str, str]:
         if self._editor_problem:
             return self._editor_problem, "error"
-        if self._open and (error := self.editor.input_error()):
+        pending = getattr(self.editor, "has_uncommitted_input", None)
+        if (self._open or self._editor_active() and callable(pending) and pending()) and (error := self.editor.input_error()):
             return self.session.redactor.scrub_message(error), "error"
         if not self.editor.isHidden() and status is Status.INVALID and isinstance(self.editor, HotkeyEditor) and self.editor.conflict():
             return "", "error"  # der Editor benennt den Konflikt bereits
@@ -696,12 +757,14 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
             prefix = "" if state.has_draft else "Gemeldeter Wert ist ungültig: "
             return prefix + state.local_error, "error"
         if status in (Status.REJECTED, Status.CONFLICT, Status.UNKNOWN):
-            text = state.problem_message
+            text = state.problem_message or (state.apply_info.message if state.apply_info else "") or "Ausgang unklar"
+            if state.field_errors:
+                text += "\n" + "\n".join(f"{key}: {error}" for key, error in state.field_errors.items())
             if status is Status.CONFLICT and state.baseline is not UNSET:
                 text += f" – dort gilt jetzt: {format_value(self.session, self.element, state.baseline)}. Erneutes Übernehmen überschreibt."
             return text, "error" if status is Status.REJECTED else "warning"
         if status is Status.PENDING:
-            when = state.effective_from or self.effect_text() or "später"
+            when = (state.apply_info.when if state.apply_info else "") or state.effective_from or self.effect_text() or "später"
             return f"Wirksam: {when} · derzeit noch: {format_value(self.session, self.element, state.effective)}", "pending"
         if status is Status.UNAVAILABLE:
             return state.message or "Nicht verfügbar", "locked"
@@ -714,6 +777,8 @@ class SettingRow(theme.ThemedMixin, ElementWidget):
         metadata = [r for r in access.reasons if r.startswith("Nicht editierbar")]
         if metadata:
             return metadata[0], "warning"
+        if state.apply_info and state.apply_info.status not in ("applied", "effective"):
+            return state.apply_info.message or state.apply_info.status, "plain"
         return "", "plain"
 
     def effect_text(self) -> str:

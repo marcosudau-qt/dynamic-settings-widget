@@ -89,7 +89,9 @@ class SettingsPanel(QWidget):
         shortcut.activated.connect(self.search.setFocus)
 
         session.submission_finished.connect(self._on_finished)
+        self.view.pending_input_changed.connect(self._update_buttons)
         session.state_changed.connect(lambda _: self._update_buttons())
+        session.access_changed.connect(lambda _: self._update_buttons())
         session.busy_changed.connect(lambda _: self._update_buttons())
         session.diagnostics_changed.connect(self._update_banner)
         session.structure_changed.connect(lambda _: self._update_search())
@@ -127,7 +129,7 @@ class SettingsPanel(QWidget):
 
     def _update_buttons(self) -> None:
         pending = [e for e in self.session.drafts() if e.apply != "explicit"]
-        self.apply_button.setEnabled(bool(pending) and self._awaiting is None)
+        self.apply_button.setEnabled((bool(pending) or self.view.has_pending_input()) and self._awaiting is None)
         self.ok_button.setEnabled(self._awaiting is None)
         if self.session.busy:
             self.status.show_message("Vorgang läuft …", "busy")

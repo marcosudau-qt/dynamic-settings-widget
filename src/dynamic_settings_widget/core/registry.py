@@ -160,7 +160,8 @@ _SETTING_FIELDS = frozenset(
     {
         "datatype", "widget", "bind", "default", "choices_from", "apply", "effect", "actions",
         "optional", "min", "max", "step", "precision", "unit", "min_length", "max_length", "pattern",
-        "min_items", "max_items", "alpha", "choices",
+        "min_items", "max_items", "alpha", "choices", "items", "keys", "values", "properties", "required",
+        "additional_properties", "unique_items",
     }
 )  # fmt: skip
 
@@ -217,6 +218,10 @@ def builtin_types() -> TypeRegistry:
         ("sound_selection", {"string"}, _SOUND_OPTIONS),
         ("password", {"secret"}, {"placeholder": TEXT, "revealable": BOOL}),
         ("int_spin", {"int"}, {"inline_edit": BOOL}),
+        ("exact_int", {"int"}, {}),
+        ("typed_list", {"string_list", "int_list", "float_list"}, {}),
+        ("string_map", {"string_map"}, {}),
+        ("structure_view", {"object", "object_list"}, {}),
         ("float_spin", {"float"}, {"inline_edit": BOOL}),
         ("slider_spin", num, {"inline_edit": BOOL, "value_position": opt(str, values=("right", "left"))}),
         (

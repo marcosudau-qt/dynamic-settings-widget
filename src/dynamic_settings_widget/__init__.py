@@ -22,6 +22,7 @@ from .adapters import (
     MemoryAdapter,
     MemoryParameter,
     MetadataChanged,
+    OperationMeta,
     OutcomeUnknown,
     PermissionChanged,
     PermissionDenied,
@@ -37,7 +38,9 @@ from .core.loader import OVERRIDE_ENV, LoadResult, load_definitions
 from .core.model import Binding, Element, ScopeRef, SettingsTree
 from .core.presentation import Presentation
 from .core.registry import OptionSpec, TypeRegistry, opt
-from .core.state import Status, ValueReport, ValueState, WriteRequest, WriteResult, WriteStatus
+from .core.state import (
+    ApplyInfo, ChangeDetails, Status, ValueReport, ValueSource, ValueState, WriteRequest, WriteResult, WriteStatus,
+)
 from .session import Access, AuthStatus, LogEvent, SettingsSession, SubmissionReport
 from .ui import (
     BoxContainer,
@@ -51,6 +54,6 @@ from .ui import (
 )
 from .widgets import ValueEditor
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 __all__ = [name for name in dir() if not name.startswith("_")]

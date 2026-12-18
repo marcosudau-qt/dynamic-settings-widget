@@ -1,7 +1,7 @@
 {
  "inventory_version": 1,
  "package": "dynamic_settings_widget",
- "version": "2.0.0",
+ "version": "2.1.0",
  "generator": "docs/reference/tools/check_reference.py",
  "namespaces": {
   "dynamic_settings_widget": {
@@ -14,11 +14,13 @@
     "AdapterDescription": "dynamic_settings_widget.adapters.base.AdapterDescription",
     "AdapterError": "dynamic_settings_widget.adapters.base.AdapterError",
     "AdapterUnavailable": "dynamic_settings_widget.adapters.base.AdapterUnavailable",
+    "ApplyInfo": "dynamic_settings_widget.core.state.ApplyInfo",
     "AuthResult": "dynamic_settings_widget.adapters.base.AuthResult",
     "AuthStatus": "dynamic_settings_widget.session.AuthStatus",
     "Binding": "dynamic_settings_widget.core.model.Binding",
     "BoxContainer": "dynamic_settings_widget.ui.containers.BoxContainer",
     "BuildContext": "dynamic_settings_widget.ui.base.BuildContext",
+    "ChangeDetails": "dynamic_settings_widget.core.state.ChangeDetails",
     "ChoicesChanged": "dynamic_settings_widget.adapters.base.ChoicesChanged",
     "Constraints": "dynamic_settings_widget.core.datatypes.Constraints",
     "ContainerWidget": "dynamic_settings_widget.ui.base.ContainerWidget",
@@ -34,6 +36,7 @@
     "MemoryParameter": "dynamic_settings_widget.adapters.memory.MemoryParameter",
     "MetadataChanged": "dynamic_settings_widget.adapters.base.MetadataChanged",
     "OVERRIDE_ENV": "dynamic_settings_widget.core.loader.OVERRIDE_ENV",
+    "OperationMeta": "dynamic_settings_widget.adapters.base.OperationMeta",
     "Option": "dynamic_settings_widget.core.datatypes.Option",
     "OptionSpec": "dynamic_settings_widget.core.registry.OptionSpec",
     "OutcomeUnknown": "dynamic_settings_widget.adapters.base.OutcomeUnknown",
@@ -58,6 +61,7 @@
     "UNSET": "dynamic_settings_widget.core.common.UNSET",
     "ValueEditor": "dynamic_settings_widget.widgets.base.ValueEditor",
     "ValueReport": "dynamic_settings_widget.core.state.ValueReport",
+    "ValueSource": "dynamic_settings_widget.core.state.ValueSource",
     "ValueState": "dynamic_settings_widget.core.state.ValueState",
     "ValuesChanged": "dynamic_settings_widget.adapters.base.ValuesChanged",
     "WriteRequest": "dynamic_settings_widget.core.state.WriteRequest",
@@ -93,6 +97,7 @@
     "MemoryAdapter": "dynamic_settings_widget.adapters.memory.MemoryAdapter",
     "MemoryParameter": "dynamic_settings_widget.adapters.memory.MemoryParameter",
     "MetadataChanged": "dynamic_settings_widget.adapters.base.MetadataChanged",
+    "OperationMeta": "dynamic_settings_widget.adapters.base.OperationMeta",
     "OutcomeUnknown": "dynamic_settings_widget.adapters.base.OutcomeUnknown",
     "PermissionChanged": "dynamic_settings_widget.adapters.base.PermissionChanged",
     "PermissionDenied": "dynamic_settings_widget.adapters.base.PermissionDenied",
@@ -114,6 +119,7 @@
     "ConnectionInputError": "dynamic_settings_widget.standalone.server_connection_editor.ConnectionInputError",
     "DropdownEditor": "dynamic_settings_widget.standalone.dropdown_editor.DropdownEditor",
     "EditableLabel": "dynamic_settings_widget.standalone.editable_label.EditableLabel",
+    "ExactIntEditor": "dynamic_settings_widget.standalone.exact_int_editor.ExactIntEditor",
     "FILES": "dynamic_settings_widget.standalone.FILES",
     "FloatSpinBox": "dynamic_settings_widget.standalone.float_spin_box.FloatSpinBox",
     "FlowLayout": "dynamic_settings_widget.standalone.choice_buttons_editor.FlowLayout",
@@ -130,8 +136,11 @@
     "SliderSpinBox": "dynamic_settings_widget.standalone.slider_spin_box.SliderSpinBox",
     "SoundSelectionWidget": "dynamic_settings_widget.standalone.sound_selection_widget.SoundSelectionWidget",
     "StatusLabel": "dynamic_settings_widget.standalone.status_label.StatusLabel",
+    "StringMapEditor": "dynamic_settings_widget.standalone.string_map_editor.StringMapEditor",
+    "StructureViewer": "dynamic_settings_widget.standalone.structure_viewer.StructureViewer",
     "SwitchEditor": "dynamic_settings_widget.standalone.switch_editor.SwitchEditor",
     "TextEditor": "dynamic_settings_widget.standalone.text_editor.TextEditor",
+    "TypedListEditor": "dynamic_settings_widget.standalone.typed_list_editor.TypedListEditor",
     "check_path": "dynamic_settings_widget.standalone.path_editor.check_path",
     "compose_url": "dynamic_settings_widget.standalone.server_connection_editor.compose_url"
    }
@@ -168,6 +177,7 @@
     "ConnectionInputError": "dynamic_settings_widget.standalone.server_connection_editor.ConnectionInputError",
     "DropdownEditor": "dynamic_settings_widget.widgets.bridge.DropdownEditor",
     "EditableLabel": "dynamic_settings_widget.widgets.bridge.EditableLabel",
+    "ExactIntEditor": "dynamic_settings_widget.widgets.bridge.ExactIntEditor",
     "FloatSpinBox": "dynamic_settings_widget.widgets.bridge.FloatSpinBox",
     "FlowLayout": "dynamic_settings_widget.standalone.choice_buttons_editor.FlowLayout",
     "FontEditor": "dynamic_settings_widget.widgets.bridge.FontEditor",
@@ -183,8 +193,11 @@
     "SliderSpinBox": "dynamic_settings_widget.widgets.bridge.SliderSpinBox",
     "SoundSelectionWidget": "dynamic_settings_widget.widgets.bridge.SoundSelectionWidget",
     "StatusLabel": "dynamic_settings_widget.standalone.status_label.StatusLabel",
+    "StringMapEditor": "dynamic_settings_widget.widgets.bridge.StringMapEditor",
+    "StructureViewer": "dynamic_settings_widget.widgets.bridge.StructureViewer",
     "SwitchEditor": "dynamic_settings_widget.widgets.bridge.SwitchEditor",
     "TextEditor": "dynamic_settings_widget.widgets.bridge.TextEditor",
+    "TypedListEditor": "dynamic_settings_widget.widgets.bridge.TypedListEditor",
     "ValueEditor": "dynamic_settings_widget.widgets.base.ValueEditor",
     "check_path": "dynamic_settings_widget.standalone.path_editor.check_path",
     "compose_url": "dynamic_settings_widget.standalone.server_connection_editor.compose_url",
@@ -247,6 +260,14 @@
    "file": "src/dynamic_settings_widget/standalone/editable_label.py",
    "exports": {
     "EditableLabel": "dynamic_settings_widget.standalone.editable_label.EditableLabel"
+   }
+  },
+  "dynamic_settings_widget.standalone.exact_int_editor": {
+   "tier": "standalone-file",
+   "all": "literal",
+   "file": "src/dynamic_settings_widget/standalone/exact_int_editor.py",
+   "exports": {
+    "ExactIntEditor": "dynamic_settings_widget.standalone.exact_int_editor.ExactIntEditor"
    }
   },
   "dynamic_settings_widget.standalone.float_spin_box": {
@@ -360,6 +381,22 @@
     "StatusLabel": "dynamic_settings_widget.standalone.status_label.StatusLabel"
    }
   },
+  "dynamic_settings_widget.standalone.string_map_editor": {
+   "tier": "standalone-file",
+   "all": "literal",
+   "file": "src/dynamic_settings_widget/standalone/string_map_editor.py",
+   "exports": {
+    "StringMapEditor": "dynamic_settings_widget.standalone.string_map_editor.StringMapEditor"
+   }
+  },
+  "dynamic_settings_widget.standalone.structure_viewer": {
+   "tier": "standalone-file",
+   "all": "literal",
+   "file": "src/dynamic_settings_widget/standalone/structure_viewer.py",
+   "exports": {
+    "StructureViewer": "dynamic_settings_widget.standalone.structure_viewer.StructureViewer"
+   }
+  },
   "dynamic_settings_widget.standalone.switch_editor": {
    "tier": "standalone-file",
    "all": "literal",
@@ -374,6 +411,14 @@
    "file": "src/dynamic_settings_widget/standalone/text_editor.py",
    "exports": {
     "TextEditor": "dynamic_settings_widget.standalone.text_editor.TextEditor"
+   }
+  },
+  "dynamic_settings_widget.standalone.typed_list_editor": {
+   "tier": "standalone-file",
+   "all": "literal",
+   "file": "src/dynamic_settings_widget/standalone/typed_list_editor.py",
+   "exports": {
+    "TypedListEditor": "dynamic_settings_widget.standalone.typed_list_editor.TypedListEditor"
    }
   },
   "dynamic_settings_widget.core.parser": {
@@ -443,26 +488,38 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 71,
+   "line": 85,
    "init": null,
    "members": {
     "data": {
      "kind": "field",
      "type": "Any",
      "default": "None",
-     "line": 74
+     "line": 88
+    },
+    "details": {
+     "kind": "field",
+     "type": "ChangeDetails | None",
+     "default": "None",
+     "line": 89
     },
     "message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 73
+     "line": 87
     },
     "ok": {
      "kind": "field",
      "type": "bool",
      "default": "",
-     "line": 72
+     "line": 86
+    },
+    "status": {
+     "kind": "field",
+     "type": "WriteStatus | None",
+     "default": "None",
+     "line": 90
     }
    },
    "qt_overrides": [],
@@ -474,6 +531,7 @@
     "dynamic_settings_widget.adapters.ActionResult"
    ],
    "tests": [
+    "test_generic_extensions.py",
     "test_korrekturlauf.py",
     "test_render.py",
     "test_session.py"
@@ -486,26 +544,26 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Beschreibung des Adapters.",
-   "line": 58,
+   "line": 72,
    "init": null,
    "members": {
     "complete": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 67
+     "line": 81
     },
     "keys": {
      "kind": "field",
      "type": "Mapping[str, KeyMeta]",
      "default": "field(default_factory=dict)",
-     "line": 65
+     "line": 79
     },
     "permissions": {
      "kind": "field",
      "type": "Mapping[str, bool]",
      "default": "field(default_factory=dict)",
-     "line": 66
+     "line": 80
     }
    },
    "qt_overrides": [],
@@ -549,7 +607,7 @@
    "bases": [],
    "decorators": [],
    "doc": "Basisklasse unaufgeforderter Meldungen.",
-   "line": 83,
+   "line": 99,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -593,20 +651,20 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 78,
+   "line": 94,
    "init": null,
    "members": {
     "granted": {
      "kind": "field",
      "type": "bool",
      "default": "",
-     "line": 79
+     "line": 95
     },
     "message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 80
+     "line": 96
     }
    },
    "qt_overrides": [],
@@ -630,14 +688,14 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 93,
+   "line": 109,
    "init": null,
    "members": {
     "list_name": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 94
+     "line": 110
     }
    },
    "qt_overrides": [],
@@ -661,14 +719,14 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Der maßgebliche Verbindungskontext hat gewechselt (anderer Server, neue Instanz).",
-   "line": 111,
+   "line": 127,
    "init": null,
    "members": {
     "reason": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 114
+     "line": 130
     }
    },
    "qt_overrides": [],
@@ -680,6 +738,7 @@
     "dynamic_settings_widget.adapters.ContextChanged"
    ],
    "tests": [
+    "test_generic_extensions.py",
     "test_korrekturlauf.py",
     "test_presentation.py",
     "test_session.py"
@@ -692,62 +751,68 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Verbindliche Metadaten eines Parameters.",
-   "line": 38,
+   "line": 51,
    "init": null,
    "members": {
     "choices_list": {
      "kind": "field",
      "type": "str | None",
      "default": "None",
-     "line": 52
+     "line": 65
     },
     "constraints": {
      "kind": "field",
      "type": "Mapping[str, Any]",
      "default": "field(default_factory=dict)",
-     "line": 51
+     "line": 64
     },
     "datatype": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 46
+     "line": 59
     },
     "default": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 53
+     "line": 66
     },
     "description": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 48
+     "line": 61
     },
     "effect": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 54
+     "line": 67
     },
     "label": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 47
+     "line": 60
+    },
+    "operations": {
+     "kind": "field",
+     "type": "Mapping[str, OperationMeta]",
+     "default": "field(default_factory=dict)",
+     "line": 68
     },
     "permission": {
      "kind": "field",
      "type": "str | None",
      "default": "None",
-     "line": 50
+     "line": 63
     },
     "writable": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 49
+     "line": 62
     }
    },
    "qt_overrides": [],
@@ -761,6 +826,7 @@
    "tests": [
     "conftest.py",
     "test_catalog_voice.py",
+    "test_generic_extensions.py",
     "test_report_redaction.py",
     "test_session.py"
    ]
@@ -774,7 +840,7 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Beschreibung und Werte sind neu abzurufen.",
-   "line": 118,
+   "line": 134,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -786,8 +852,74 @@
     "dynamic_settings_widget.adapters.MetadataChanged"
    ],
    "tests": [
+    "test_generic_extensions.py",
     "test_render.py",
     "test_session.py"
+   ]
+  },
+  "dynamic_settings_widget.adapters.base.OperationMeta": {
+   "kind": "dataclass",
+   "bases": [],
+   "decorators": [
+    "dataclass(frozen=True)"
+   ],
+   "doc": "Entdeckbare Fähigkeit für einen Key; der Adapter prüft jeden Aufruf erneut.",
+   "line": 38,
+   "init": null,
+   "members": {
+    "action": {
+     "kind": "field",
+     "type": "str",
+     "default": "",
+     "line": 41
+    },
+    "available": {
+     "kind": "field",
+     "type": "bool",
+     "default": "True",
+     "line": 42
+    },
+    "mutating": {
+     "kind": "field",
+     "type": "bool",
+     "default": "True",
+     "line": 47
+    },
+    "permission": {
+     "kind": "field",
+     "type": "str | None",
+     "default": "None",
+     "line": 46
+    },
+    "reason": {
+     "kind": "field",
+     "type": "str",
+     "default": "''",
+     "line": 43
+    },
+    "required_params": {
+     "kind": "field",
+     "type": "tuple[str, ...]",
+     "default": "()",
+     "line": 44
+    },
+    "requires_revision": {
+     "kind": "field",
+     "type": "bool",
+     "default": "True",
+     "line": 45
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.adapters.base",
+   "file": "src/dynamic_settings_widget/adapters/base.py",
+   "tier": "stable",
+   "exported_as": [
+    "dynamic_settings_widget.OperationMeta",
+    "dynamic_settings_widget.adapters.OperationMeta"
+   ],
+   "tests": [
+    "test_generic_extensions.py"
    ]
   },
   "dynamic_settings_widget.adapters.base.OutcomeUnknown": {
@@ -822,26 +954,26 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 98,
+   "line": 114,
    "init": null,
    "members": {
     "granted": {
      "kind": "field",
      "type": "bool",
      "default": "",
-     "line": 100
+     "line": 116
     },
     "reason": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 101
+     "line": 117
     },
     "scope": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 99
+     "line": 115
     }
    },
    "qt_overrides": [],
@@ -884,14 +1016,14 @@
    "bases": [],
    "decorators": [],
    "doc": "Basisklasse aller Anbindungen. Nur benötigte Methoden überschreiben.",
-   "line": 122,
+   "line": 138,
    "init": {
     "kind": "method",
     "signature": "(self, name: str) -> None",
     "params": [
      "name"
     ],
-    "line": 128,
+    "line": 144,
     "doc": ""
    },
    "members": {
@@ -902,7 +1034,7 @@
       "scope",
       "credentials"
      ],
-     "line": 157,
+     "line": 173,
      "doc": ""
     },
     "choices": {
@@ -911,21 +1043,21 @@
      "params": [
       "list_name"
      ],
-     "line": 151,
+     "line": 167,
      "doc": ""
     },
     "close": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 137,
+     "line": 153,
      "doc": "Wird beim Schließen der Sitzung aufgerufen."
     },
     "describe": {
      "kind": "method",
      "signature": "(self) -> AdapterDescription",
      "params": [],
-     "line": 141,
+     "line": 157,
      "doc": ""
     },
     "emit": {
@@ -934,7 +1066,7 @@
      "params": [
       "event"
      ],
-     "line": 175,
+     "line": 191,
      "doc": ""
     },
     "invoke": {
@@ -944,17 +1076,17 @@
       "action",
       "params"
      ],
-     "line": 154,
+     "line": 170,
      "doc": ""
     },
     "max_concurrency": {
      "kind": "attribute",
      "value": "4",
-     "line": 126
+     "line": 142
     },
     "name": {
      "kind": "attribute",
-     "line": 129
+     "line": 145
     },
     "read": {
      "kind": "method",
@@ -962,7 +1094,7 @@
      "params": [
       "keys"
      ],
-     "line": 144,
+     "line": 160,
      "doc": ""
     },
     "revoke": {
@@ -971,14 +1103,14 @@
      "params": [
       "scope"
      ],
-     "line": 160,
+     "line": 176,
      "doc": "Gibt eine erteilte Berechtigung zurück."
     },
     "start": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 134,
+     "line": 150,
      "doc": "Wird beim Start der Sitzung aufgerufen."
     },
     "subscribe": {
@@ -987,7 +1119,7 @@
      "params": [
       "listener"
      ],
-     "line": 164,
+     "line": 180,
      "doc": ""
     },
     "write": {
@@ -996,7 +1128,7 @@
      "params": [
       "changes"
      ],
-     "line": 147,
+     "line": 163,
      "doc": "Muss Schreibrechte selbst prüfen und jede Änderung einzeln beantworten."
     }
    },
@@ -1021,20 +1153,20 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 105,
+   "line": 121,
    "init": null,
    "members": {
     "message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 107
+     "line": 123
     },
     "status": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 106
+     "line": 122
     }
    },
    "qt_overrides": [],
@@ -1059,14 +1191,14 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 88,
+   "line": 104,
    "init": null,
    "members": {
     "reports": {
      "kind": "field",
      "type": "tuple[ValueReport, ...]",
      "default": "",
-     "line": 89
+     "line": 105
     }
    },
    "qt_overrides": [],
@@ -1078,6 +1210,7 @@
     "dynamic_settings_widget.adapters.ValuesChanged"
    ],
    "tests": [
+    "test_generic_extensions.py",
     "test_korrekturlauf.py",
     "test_report_redaction.py",
     "test_session.py"
@@ -1336,7 +1469,8 @@
     "dynamic_settings_widget.catalog_from_description"
    ],
    "tests": [
-    "test_catalog_voice.py"
+    "test_catalog_voice.py",
+    "test_generic_extensions.py"
    ]
   },
   "dynamic_settings_widget.core.catalog.load_catalog_layout": {
@@ -1349,7 +1483,7 @@
     "registry",
     "use_env"
    ],
-   "line": 172,
+   "line": 182,
    "doc": "Lädt zwei unabhängige Quellen in ein kombiniertes DSW-v1-Dokument samt Diagnosen.",
    "module": "dynamic_settings_widget.core.catalog",
    "file": "src/dynamic_settings_widget/core/catalog.py",
@@ -1358,7 +1492,8 @@
     "dynamic_settings_widget.load_catalog_layout"
    ],
    "tests": [
-    "test_catalog_voice.py"
+    "test_catalog_voice.py",
+    "test_generic_extensions.py"
    ]
   },
   "dynamic_settings_widget.core.common.Redactor": {
@@ -1502,6 +1637,7 @@
    "tests": [
     "test_catalog_voice.py",
     "test_core.py",
+    "test_generic_extensions.py",
     "test_report_redaction.py",
     "test_sound_selection.py"
    ]
@@ -1513,38 +1649,56 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Fachliche Grenzen eines Werts.",
-   "line": 99,
+   "line": 111,
    "init": null,
    "members": {
+    "additional_properties": {
+     "kind": "field",
+     "type": "bool",
+     "default": "True",
+     "line": 133
+    },
     "alpha": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 113
+     "line": 125
     },
     "choices": {
      "kind": "field",
      "type": "tuple[Option, ...] | None",
      "default": "None",
-     "line": 114
+     "line": 126
+    },
+    "items": {
+     "kind": "field",
+     "type": "dict[str, Any] | None",
+     "default": "None",
+     "line": 128
+    },
+    "keys": {
+     "kind": "field",
+     "type": "dict[str, Any] | None",
+     "default": "None",
+     "line": 129
     },
     "max": {
      "kind": "field",
      "type": "float | int | None",
      "default": "None",
-     "line": 104
+     "line": 116
     },
     "max_items": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 112
+     "line": 124
     },
     "max_length": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 109
+     "line": 121
     },
     "merged": {
      "kind": "method",
@@ -1552,56 +1706,80 @@
      "params": [
       "changes"
      ],
-     "line": 116,
+     "line": 137,
      "doc": ""
     },
     "min": {
      "kind": "field",
      "type": "float | int | None",
      "default": "None",
-     "line": 103
+     "line": 115
     },
     "min_items": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 111
+     "line": 123
     },
     "min_length": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 108
+     "line": 120
     },
     "optional": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 102
+     "line": 114
     },
     "pattern": {
      "kind": "field",
      "type": "str | None",
      "default": "None",
-     "line": 110
+     "line": 122
     },
     "precision": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 106
+     "line": 118
+    },
+    "properties": {
+     "kind": "field",
+     "type": "dict[str, dict[str, Any]] | None",
+     "default": "None",
+     "line": 131
+    },
+    "required": {
+     "kind": "field",
+     "type": "tuple[str, ...]",
+     "default": "()",
+     "line": 132
     },
     "step": {
      "kind": "field",
      "type": "float | int | None",
      "default": "None",
-     "line": 105
+     "line": 117
+    },
+    "unique_items": {
+     "kind": "field",
+     "type": "bool",
+     "default": "False",
+     "line": 134
     },
     "unit": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 107
+     "line": 119
+    },
+    "values": {
+     "kind": "field",
+     "type": "dict[str, Any] | None",
+     "default": "None",
+     "line": 130
     }
    },
    "qt_overrides": [],
@@ -1614,6 +1792,7 @@
    "tests": [
     "test_catalog_voice.py",
     "test_core.py",
+    "test_generic_extensions.py",
     "test_widgets.py"
    ]
   },
@@ -1624,26 +1803,26 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Ein auswählbarer, beschrifteter Wert.",
-   "line": 62,
+   "line": 74,
    "init": null,
    "members": {
     "available": {
      "kind": "field",
      "type": "bool",
      "default": "True",
-     "line": 68
+     "line": 80
     },
     "description": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 67
+     "line": 79
     },
     "label": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 66
+     "line": 78
     },
     "parse": {
      "kind": "classmethod",
@@ -1651,20 +1830,20 @@
      "params": [
       "raw"
      ],
-     "line": 72,
+     "line": 84,
      "doc": "Akzeptiert einen Skalar oder ``{\"value\", \"label\", \"description\"}``."
     },
     "unavailable_reason": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 69
+     "line": 81
     },
     "value": {
      "kind": "field",
      "type": "Any",
      "default": "",
-     "line": 65
+     "line": 77
     }
    },
    "qt_overrides": [],
@@ -1713,6 +1892,7 @@
    "tests": [
     "test_catalog_voice.py",
     "test_definitions.py",
+    "test_generic_extensions.py",
     "test_korrekturlauf.py",
     "test_presentation.py",
     "test_render.py",
@@ -1999,6 +2179,7 @@
     "conftest.py",
     "test_definitions.py",
     "test_examples.py",
+    "test_generic_extensions.py",
     "test_http.py",
     "test_korrekturlauf.py",
     "test_presentation.py",
@@ -2028,6 +2209,12 @@
      "default": "",
      "line": 44
     },
+    "operation": {
+     "kind": "field",
+     "type": "str | None",
+     "default": "None",
+     "line": 47
+    },
     "params": {
      "kind": "field",
      "type": "dict[str, Any]",
@@ -2039,6 +2226,12 @@
      "type": "dict[str, str]",
      "default": "field(default_factory=dict)",
      "line": 46
+    },
+    "setting": {
+     "kind": "field",
+     "type": "str | None",
+     "default": "None",
+     "line": 48
     }
    },
    "qt_overrides": [],
@@ -2056,26 +2249,26 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 50,
+   "line": 52,
    "init": null,
    "members": {
     "label": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 52
+     "line": 54
     },
     "name": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 51
+     "line": 53
     },
     "secret": {
      "kind": "field",
      "type": "bool",
      "default": "True",
-     "line": 53
+     "line": 55
     }
    },
    "qt_overrides": [],
@@ -2095,32 +2288,32 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 57,
+   "line": 59,
    "init": null,
    "members": {
     "fields": {
      "kind": "field",
      "type": "tuple[AuthField, ...]",
      "default": "(AuthField('key', 'Schlüssel'),)",
-     "line": 61
+     "line": 63
     },
     "locked_display": {
      "kind": "field",
      "type": "str",
      "default": "'disabled'",
-     "line": 60
+     "line": 62
     },
     "mode": {
      "kind": "field",
      "type": "str",
      "default": "'credentials'",
-     "line": 59
+     "line": 61
     },
     "scope": {
      "kind": "field",
      "type": "ScopeRef",
      "default": "",
-     "line": 58
+     "line": 60
     }
    },
    "qt_overrides": [],
@@ -2172,20 +2365,20 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Auffanggruppe für Adapterparameter ohne eigene lokale Darstellung.",
-   "line": 81,
+   "line": 83,
    "init": null,
    "members": {
     "adapter": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 84
+     "line": 86
     },
     "include": {
      "kind": "field",
      "type": "tuple[str, ...]",
      "default": "('*',)",
-     "line": 85
+     "line": 87
     },
     "matches": {
      "kind": "method",
@@ -2193,7 +2386,7 @@
      "params": [
       "binding"
      ],
-     "line": 87,
+     "line": 89,
      "doc": ""
     }
    },
@@ -2212,20 +2405,20 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 75,
+   "line": 77,
    "init": null,
    "members": {
     "adapter": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 76
+     "line": 78
     },
     "list_name": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 77
+     "line": 79
     }
    },
    "qt_overrides": [],
@@ -2243,281 +2436,281 @@
     "dataclass(eq=False)"
    ],
    "doc": "",
-   "line": 92,
+   "line": 94,
    "init": null,
    "members": {
     "action": {
      "kind": "field",
      "type": "ActionRef | None",
      "default": "None",
-     "line": 119
+     "line": 121
     },
     "action_refs": {
      "kind": "method",
      "signature": "(self) -> list[ActionRef]",
      "params": [],
-     "line": 181,
+     "line": 183,
      "doc": ""
     },
     "actions": {
      "kind": "field",
      "type": "dict[str, ActionRef]",
      "default": "field(default_factory=dict)",
-     "line": 117
+     "line": 119
     },
     "ancestors": {
      "kind": "method",
      "signature": "(self) -> Iterator['Element']",
      "params": [],
-     "line": 153,
+     "line": 155,
      "doc": ""
     },
     "apply": {
      "kind": "field",
      "type": "str",
      "default": "'manual'",
-     "line": 115
+     "line": 117
     },
     "auth": {
      "kind": "field",
      "type": "AuthSpec | None",
      "default": "None",
-     "line": 123
+     "line": 125
     },
     "base_guards": {
      "kind": "field",
      "type": "list[Guard]",
      "default": "field(default_factory=list)",
-     "line": 129
+     "line": 131
     },
     "bind": {
      "kind": "field",
      "type": "Binding | None",
      "default": "None",
-     "line": 111
+     "line": 113
     },
     "catch_all": {
      "kind": "field",
      "type": "CatchAll | None",
      "default": "None",
-     "line": 124
+     "line": 126
     },
     "children": {
      "kind": "field",
      "type": "list['Element']",
      "default": "field(default_factory=list)",
-     "line": 106
+     "line": 108
     },
     "choices_from": {
      "kind": "field",
      "type": "ChoicesSource | None",
      "default": "None",
-     "line": 114
+     "line": 116
     },
     "confirm": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 120
+     "line": 122
     },
     "constraints": {
      "kind": "field",
      "type": "Constraints",
      "default": "field(default_factory=Constraints)",
-     "line": 112
+     "line": 114
     },
     "content_guards": {
      "kind": "method",
      "signature": "(self) -> list[Guard]",
      "params": [],
-     "line": 175,
+     "line": 177,
      "doc": "Sperre des geschützten Inhalts (gilt nicht für den Authentifizierungsbereich selbst)."
     },
     "datatype": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 109
+     "line": 111
     },
     "default": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 113
+     "line": 115
     },
     "description": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 98
+     "line": 100
     },
     "effect": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 116
+     "line": 118
     },
     "enabled": {
      "kind": "field",
      "type": "Condition",
      "default": "True",
-     "line": 102
+     "line": 104
     },
     "family": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 96
+     "line": 98
     },
     "guards": {
      "kind": "field",
      "type": "list[Guard]",
      "default": "field(default_factory=list)",
-     "line": 128
+     "line": 130
     },
     "help": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 99
+     "line": 101
     },
     "id": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 93
+     "line": 95
     },
     "is_container": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 146,
+     "line": 148,
      "doc": ""
     },
     "is_setting": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 150,
+     "line": 152,
      "doc": ""
     },
     "label": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 97
+     "line": 99
     },
     "name": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 94
+     "line": 96
     },
     "note": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 127
+     "line": 129
     },
     "options": {
      "kind": "field",
      "type": "dict[str, Any]",
      "default": "field(default_factory=dict)",
-     "line": 105
+     "line": 107
     },
     "order": {
      "kind": "field",
      "type": "float | None",
      "default": "None",
-     "line": 100
+     "line": 102
     },
     "origin": {
      "kind": "field",
      "type": "str",
      "default": "'base'",
-     "line": 126
+     "line": 128
     },
     "own_guards": {
      "kind": "method",
      "signature": "(self) -> list[Guard]",
      "params": [],
-     "line": 164,
+     "line": 166,
      "doc": "Sperren, die dieses Element für sich und seine Nachfahren setzt."
     },
     "parent": {
      "kind": "field",
      "type": "'Element | None'",
      "default": "None",
-     "line": 107
+     "line": 109
     },
     "path": {
      "kind": "property",
      "signature": "(self) -> str",
      "params": [],
-     "line": 133,
+     "line": 135,
      "doc": ""
     },
     "permission": {
      "kind": "field",
      "type": "ScopeRef | None",
      "default": "None",
-     "line": 104
+     "line": 106
     },
     "presentation": {
      "kind": "field",
      "type": "dict[str, Any]",
      "default": "field(default_factory=dict)",
-     "line": 130
+     "line": 132
     },
     "read_only": {
      "kind": "field",
      "type": "Condition",
      "default": "False",
-     "line": 103
+     "line": 105
     },
     "source": {
      "kind": "field",
      "type": "dict[str, Any] | None",
      "default": "None",
-     "line": 122
+     "line": 124
     },
     "text": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 121
+     "line": 123
     },
     "title": {
      "kind": "property",
      "signature": "(self) -> str",
      "params": [],
-     "line": 142,
+     "line": 144,
      "doc": ""
     },
     "type": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 95
+     "line": 97
     },
     "visible": {
      "kind": "field",
      "type": "Condition",
      "default": "True",
-     "line": 101
+     "line": 103
     },
     "walk": {
      "kind": "method",
      "signature": "(self) -> Iterator['Element']",
      "params": [],
-     "line": 159,
+     "line": 161,
      "doc": ""
     },
     "widget": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 110
+     "line": 112
     }
    },
    "qt_overrides": [],
@@ -2536,32 +2729,32 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Ein einzelner Sperrgrund. Sperren werden vereinigt, nie ersetzt.",
-   "line": 65,
+   "line": 67,
    "init": null,
    "members": {
     "display": {
      "kind": "field",
      "type": "str",
      "default": "'disabled'",
-     "line": 71
+     "line": 73
     },
     "kind": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 68
+     "line": 70
     },
     "owner": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 70
+     "line": 72
     },
     "payload": {
      "kind": "field",
      "type": "Any",
      "default": "",
-     "line": 69
+     "line": 71
     }
    },
    "qt_overrides": [],
@@ -2617,7 +2810,7 @@
    "bases": [],
    "decorators": [],
    "doc": "Indizierter Elementbaum einer geladenen Definition.",
-   "line": 198,
+   "line": 200,
    "init": {
     "kind": "method",
     "signature": "(self, root: Element, *, title: str, adapters: dict[str, str], default_adapter: str | None, presentation: dict[str, Any] | None=None) -> None",
@@ -2628,36 +2821,36 @@
      "default_adapter",
      "presentation"
     ],
-    "line": 201,
+    "line": 203,
     "doc": ""
    },
    "members": {
     "adapters": {
      "kind": "attribute",
-     "line": 205
+     "line": 207
     },
     "by_binding": {
      "kind": "attribute",
-     "line": 210
+     "line": 212
     },
     "by_id": {
      "kind": "attribute",
-     "line": 208
+     "line": 210
     },
     "by_path": {
      "kind": "attribute",
-     "line": 209
+     "line": 211
     },
     "compute_guards": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 224,
+     "line": 226,
      "doc": ""
     },
     "default_adapter": {
      "kind": "attribute",
-     "line": 206
+     "line": 208
     },
     "find": {
      "kind": "method",
@@ -2665,40 +2858,40 @@
      "params": [
       "reference"
      ],
-     "line": 240,
+     "line": 242,
      "doc": "Sucht über Layoutpfad (``/a/b``) oder Identität."
     },
     "presentation": {
      "kind": "attribute",
-     "line": 207
+     "line": 209
     },
     "reindex": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 213,
+     "line": 215,
      "doc": ""
     },
     "root": {
      "kind": "attribute",
-     "line": 203
+     "line": 205
     },
     "settings": {
      "kind": "method",
      "signature": "(self) -> Iterator[Element]",
      "params": [],
-     "line": 244,
+     "line": 246,
      "doc": ""
     },
     "title": {
      "kind": "attribute",
-     "line": 204
+     "line": 206
     },
     "walk": {
      "kind": "method",
      "signature": "(self) -> Iterator[Element]",
      "params": [],
-     "line": 237,
+     "line": 239,
      "doc": ""
     }
    },
@@ -3047,6 +3240,92 @@
    ],
    "tests": []
   },
+  "dynamic_settings_widget.core.state.ApplyInfo": {
+   "kind": "dataclass",
+   "bases": [],
+   "decorators": [
+    "dataclass(frozen=True)"
+   ],
+   "doc": "Vom Adapter gemeldeter Anwendungszustand, unabhängig vom Write-Ergebnis.",
+   "line": 53,
+   "init": null,
+   "members": {
+    "message": {
+     "kind": "field",
+     "type": "str",
+     "default": "''",
+     "line": 57
+    },
+    "status": {
+     "kind": "field",
+     "type": "str",
+     "default": "",
+     "line": 56
+    },
+    "when": {
+     "kind": "field",
+     "type": "str",
+     "default": "''",
+     "line": 58
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.core.state",
+   "file": "src/dynamic_settings_widget/core/state.py",
+   "tier": "stable",
+   "exported_as": [
+    "dynamic_settings_widget.ApplyInfo"
+   ],
+   "tests": [
+    "test_generic_extensions.py"
+   ]
+  },
+  "dynamic_settings_widget.core.state.ChangeDetails": {
+   "kind": "dataclass",
+   "bases": [],
+   "decorators": [
+    "dataclass(frozen=True)"
+   ],
+   "doc": "Optionale Adapterdetails zu einer Übermittlung oder Aktion.",
+   "line": 86,
+   "init": null,
+   "members": {
+    "affected_keys": {
+     "kind": "field",
+     "type": "tuple[str, ...]",
+     "default": "()",
+     "line": 91
+    },
+    "apply_info": {
+     "kind": "field",
+     "type": "ApplyInfo | None",
+     "default": "None",
+     "line": 89
+    },
+    "field_errors": {
+     "kind": "field",
+     "type": "Mapping[str, str]",
+     "default": "field(default_factory=dict)",
+     "line": 90
+    },
+    "reports": {
+     "kind": "field",
+     "type": "tuple[ValueReport, ...]",
+     "default": "()",
+     "line": 92
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.core.state",
+   "file": "src/dynamic_settings_widget/core/state.py",
+   "tier": "stable",
+   "exported_as": [
+    "dynamic_settings_widget.ChangeDetails"
+   ],
+   "tests": [
+    "test_generic_extensions.py"
+   ]
+  },
   "dynamic_settings_widget.core.state.Status": {
    "kind": "enum",
    "bases": [
@@ -3055,58 +3334,58 @@
    ],
    "decorators": [],
    "doc": "",
-   "line": 19,
+   "line": 20,
    "init": null,
    "members": {
     "CLEAN": {
      "kind": "attribute",
      "value": "'clean'",
-     "line": 21
+     "line": 22
     },
     "CONFLICT": {
      "kind": "attribute",
      "value": "'conflict'",
-     "line": 27
+     "line": 28
     },
     "INVALID": {
      "kind": "attribute",
      "value": "'invalid'",
-     "line": 25
+     "line": 26
     },
     "LOADING": {
      "kind": "attribute",
      "value": "'loading'",
-     "line": 20
+     "line": 21
     },
     "MODIFIED": {
      "kind": "attribute",
      "value": "'modified'",
-     "line": 22
+     "line": 23
     },
     "PENDING": {
      "kind": "attribute",
      "value": "'pending'",
-     "line": 24
+     "line": 25
     },
     "REJECTED": {
      "kind": "attribute",
      "value": "'rejected'",
-     "line": 26
+     "line": 27
     },
     "SUBMITTING": {
      "kind": "attribute",
      "value": "'submitting'",
-     "line": 23
+     "line": 24
     },
     "UNAVAILABLE": {
      "kind": "attribute",
      "value": "'unavailable'",
-     "line": 29
+     "line": 30
     },
     "UNKNOWN": {
      "kind": "attribute",
      "value": "'unknown'",
-     "line": 28
+     "line": 29
     }
    },
    "qt_overrides": [],
@@ -3119,8 +3398,10 @@
    "tests": [
     "gui_smoke.py",
     "gui_smoke_korrekturlauf.py",
+    "standalone_scenarios.py",
     "test_catalog_voice.py",
     "test_core.py",
+    "test_generic_extensions.py",
     "test_http.py",
     "test_korrekturlauf.py",
     "test_presentation.py",
@@ -3136,62 +3417,86 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Vom Adapter gemeldeter Stand eines Werts.",
-   "line": 43,
+   "line": 62,
    "init": null,
    "members": {
+    "apply_info": {
+     "kind": "field",
+     "type": "ApplyInfo | None",
+     "default": "None",
+     "line": 81
+    },
+    "authoritative": {
+     "kind": "field",
+     "type": "bool",
+     "default": "False",
+     "line": 82
+    },
     "available": {
      "kind": "field",
      "type": "bool",
      "default": "True",
-     "line": 56
+     "line": 75
     },
     "default": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 54
+     "line": 73
     },
     "effective": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 52
+     "line": 71
     },
     "effective_from": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 58
+     "line": 77
+    },
+    "effective_source": {
+     "kind": "field",
+     "type": "ValueSource | None",
+     "default": "None",
+     "line": 80
     },
     "key": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 51
+     "line": 70
     },
     "message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 57
+     "line": 76
     },
     "requested": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 53
+     "line": 72
+    },
+    "requested_source": {
+     "kind": "field",
+     "type": "ValueSource | None",
+     "default": "None",
+     "line": 79
     },
     "revision": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 55
+     "line": 74
     },
     "sequence": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 59
+     "line": 78
     }
    },
    "qt_overrides": [],
@@ -3203,9 +3508,50 @@
    ],
    "tests": [
     "test_core.py",
+    "test_generic_extensions.py",
     "test_korrekturlauf.py",
     "test_report_redaction.py",
     "test_session.py"
+   ]
+  },
+  "dynamic_settings_widget.core.state.ValueSource": {
+   "kind": "dataclass",
+   "bases": [],
+   "decorators": [
+    "dataclass(frozen=True)"
+   ],
+   "doc": "Vom Adapter gemeldete Herkunft, z. B. „inherited“ mit Schichtbezeichnung.",
+   "line": 44,
+   "init": null,
+   "members": {
+    "kind": {
+     "kind": "field",
+     "type": "str",
+     "default": "",
+     "line": 47
+    },
+    "label": {
+     "kind": "field",
+     "type": "str",
+     "default": "''",
+     "line": 48
+    },
+    "reference": {
+     "kind": "field",
+     "type": "str",
+     "default": "''",
+     "line": 49
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.core.state",
+   "file": "src/dynamic_settings_widget/core/state.py",
+   "tier": "stable",
+   "exported_as": [
+    "dynamic_settings_widget.ValueSource"
+   ],
+   "tests": [
+    "test_generic_extensions.py"
    ]
   },
   "dynamic_settings_widget.core.state.ValueState": {
@@ -3215,20 +3561,32 @@
     "dataclass"
    ],
    "doc": "Zustand einer Bindung.",
-   "line": 78,
+   "line": 112,
    "init": null,
    "members": {
+    "affected_keys": {
+     "kind": "field",
+     "type": "tuple[str, ...]",
+     "default": "()",
+     "line": 141
+    },
+    "apply_info": {
+     "kind": "field",
+     "type": "ApplyInfo | None",
+     "default": "None",
+     "line": 139
+    },
     "available": {
      "kind": "field",
      "type": "bool",
      "default": "True",
-     "line": 89
+     "line": 123
     },
     "baseline": {
      "kind": "property",
      "signature": "(self) -> Any",
      "params": [],
-     "line": 105,
+     "line": 145,
      "doc": "Zuletzt bestätigter Wunsch, sonst der wirksame Wert."
     },
     "begin_submit": {
@@ -3237,34 +3595,34 @@
      "params": [
       "token"
      ],
-     "line": 181,
+     "line": 225,
      "doc": ""
     },
     "datatype": {
      "kind": "field",
      "type": "str",
      "default": "'string'",
-     "line": 81
+     "line": 115
     },
     "discard": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 170,
+     "line": 214,
      "doc": "Verwirft den Entwurf; laufende und bestätigte Übermittlungen bleiben bestehen."
     },
     "display": {
      "kind": "property",
      "signature": "(self) -> Any",
      "params": [],
-     "line": 110,
+     "line": 150,
      "doc": "Im Editor gezeigter Wert: Entwurf, laufende Übermittlung, Wunsch, wirksam."
     },
     "draft": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 82
+     "line": 116
     },
     "edit": {
      "kind": "method",
@@ -3272,26 +3630,32 @@
      "params": [
       "value"
      ],
-     "line": 157,
+     "line": 201,
      "doc": ""
     },
     "effective": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 85
+     "line": 119
     },
     "effective_from": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 91
+     "line": 125
+    },
+    "effective_source": {
+     "kind": "field",
+     "type": "ValueSource | None",
+     "default": "None",
+     "line": 138
     },
     "epoch": {
      "kind": "field",
      "type": "int",
      "default": "0",
-     "line": 98
+     "line": 132
     },
     "equal": {
      "kind": "method",
@@ -3300,14 +3664,20 @@
       "a",
       "b"
      ],
-     "line": 153,
+     "line": 197,
      "doc": ""
     },
     "external_change": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 96
+     "line": 130
+    },
+    "field_errors": {
+     "kind": "field",
+     "type": "Mapping[str, str]",
+     "default": "field(default_factory=dict)",
+     "line": 140
     },
     "finish_submit": {
      "kind": "method",
@@ -3316,28 +3686,28 @@
       "token",
       "result"
      ],
-     "line": 193,
+     "line": 237,
      "doc": "Verarbeitet ein Ergebnis; ``False`` bei veralteter Antwort."
     },
     "has_draft": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 118,
+     "line": 158,
      "doc": ""
     },
     "in_flight": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 122,
+     "line": 162,
      "doc": ""
     },
     "input_error": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 95
+     "line": 129
     },
     "invalidate_in_flight": {
      "kind": "method",
@@ -3345,46 +3715,46 @@
      "params": [
       "message"
      ],
-     "line": 273,
+     "line": 356,
      "doc": "Bricht eine laufende Übermittlung ab, deren Ausgang nicht mehr feststellbar ist."
     },
     "known": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 130,
+     "line": 172,
      "doc": ""
     },
     "local_error": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 94
+     "line": 128
     },
     "message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 90
+     "line": 124
     },
     "pending": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 126,
+     "line": 166,
      "doc": ""
     },
     "problem": {
      "kind": "field",
      "type": "Status | None",
      "default": "None",
-     "line": 92
+     "line": 126
     },
     "problem_message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 93
+     "line": 127
     },
     "report": {
      "kind": "method",
@@ -3393,64 +3763,70 @@
       "report",
       "epoch"
      ],
-     "line": 242,
+     "line": 328,
      "doc": "Übernimmt einen gemeldeten Stand; ``False``, wenn er veraltet ist."
     },
     "requested": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 84
+     "line": 118
+    },
+    "requested_source": {
+     "kind": "field",
+     "type": "ValueSource | None",
+     "default": "None",
+     "line": 137
     },
     "reset_context": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 278,
+     "line": 361,
      "doc": "Neuer Verbindungskontext: bekannte Werte gelten nicht mehr, Entwürfe bleiben."
     },
     "revision": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 87
+     "line": 121
     },
     "sequence": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 88
+     "line": 122
     },
     "server_default": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 86
+     "line": 120
     },
     "status": {
      "kind": "property",
      "signature": "(self) -> Status",
      "params": [],
-     "line": 134,
+     "line": 176,
      "doc": ""
     },
     "submitted": {
      "kind": "field",
      "type": "Any",
      "default": "UNSET",
-     "line": 83
+     "line": 117
     },
     "token": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 97
+     "line": 131
     },
     "updated_at": {
      "kind": "field",
      "type": "datetime | None",
      "default": "None",
-     "line": 99
+     "line": 133
     }
    },
    "qt_overrides": [],
@@ -3462,6 +3838,7 @@
    ],
    "tests": [
     "test_core.py",
+    "test_generic_extensions.py",
     "test_report_redaction.py"
    ]
   },
@@ -3472,26 +3849,26 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 63,
+   "line": 96,
    "init": null,
    "members": {
     "base_revision": {
      "kind": "field",
      "type": "int | None",
      "default": "None",
-     "line": 66
+     "line": 99
     },
     "key": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 64
+     "line": 97
     },
     "value": {
      "kind": "field",
      "type": "Any",
      "default": "",
-     "line": 65
+     "line": 98
     }
    },
    "qt_overrides": [],
@@ -3513,32 +3890,38 @@
     "dataclass(frozen=True)"
    ],
    "doc": "",
-   "line": 70,
+   "line": 103,
    "init": null,
    "members": {
+    "details": {
+     "kind": "field",
+     "type": "ChangeDetails | None",
+     "default": "None",
+     "line": 108
+    },
     "key": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 71
+     "line": 104
     },
     "message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 73
+     "line": 106
     },
     "report": {
      "kind": "field",
      "type": "ValueReport | None",
      "default": "None",
-     "line": 74
+     "line": 107
     },
     "status": {
      "kind": "field",
      "type": "WriteStatus",
      "default": "",
-     "line": 72
+     "line": 105
     }
    },
    "qt_overrides": [],
@@ -3550,6 +3933,7 @@
    ],
    "tests": [
     "test_core.py",
+    "test_generic_extensions.py",
     "test_korrekturlauf.py",
     "test_render.py",
     "test_report_redaction.py",
@@ -3564,43 +3948,43 @@
    ],
    "decorators": [],
    "doc": "",
-   "line": 32,
+   "line": 33,
    "init": null,
    "members": {
     "APPLIED": {
      "kind": "attribute",
      "value": "'applied'",
-     "line": 33
+     "line": 34
     },
     "CONFLICT": {
      "kind": "attribute",
      "value": "'conflict'",
-     "line": 37
+     "line": 38
     },
     "DENIED": {
      "kind": "attribute",
      "value": "'denied'",
-     "line": 36
+     "line": 37
     },
     "FAILED": {
      "kind": "attribute",
      "value": "'failed'",
-     "line": 38
+     "line": 39
     },
     "PENDING": {
      "kind": "attribute",
      "value": "'pending'",
-     "line": 34
+     "line": 35
     },
     "REJECTED": {
      "kind": "attribute",
      "value": "'rejected'",
-     "line": 35
+     "line": 36
     },
     "UNKNOWN": {
      "kind": "attribute",
      "value": "'unknown'",
-     "line": 39
+     "line": 40
     }
    },
    "qt_overrides": [],
@@ -3613,6 +3997,7 @@
    "tests": [
     "test_catalog_voice.py",
     "test_core.py",
+    "test_generic_extensions.py",
     "test_http.py",
     "test_korrekturlauf.py",
     "test_render.py",
@@ -3627,45 +4012,45 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Berechnete Bedienbarkeit eines Elements samt Gründen.",
-   "line": 76,
+   "line": 81,
    "init": null,
    "members": {
     "editable": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 86,
+     "line": 91,
      "doc": ""
     },
     "enabled": {
      "kind": "field",
      "type": "bool",
      "default": "True",
-     "line": 80
+     "line": 85
     },
     "locked": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 82
+     "line": 87
     },
     "read_only": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 81
+     "line": 86
     },
     "reasons": {
      "kind": "field",
      "type": "tuple[str, ...]",
      "default": "()",
-     "line": 83
+     "line": 88
     },
     "visible": {
      "kind": "field",
      "type": "bool",
      "default": "True",
-     "line": 79
+     "line": 84
     }
    },
    "qt_overrides": [],
@@ -3684,26 +4069,26 @@
     "dataclass"
    ],
    "doc": "",
-   "line": 91,
+   "line": 96,
    "init": null,
    "members": {
     "busy": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 92
+     "line": 97
     },
     "finished_at": {
      "kind": "field",
      "type": "datetime | None",
      "default": "None",
-     "line": 94
+     "line": 99
     },
     "result": {
      "kind": "field",
      "type": "ActionResult | None",
      "default": "None",
-     "line": 93
+     "line": 98
     }
    },
    "qt_overrides": [],
@@ -3721,32 +4106,32 @@
     "dataclass"
    ],
    "doc": "",
-   "line": 68,
+   "line": 73,
    "init": null,
    "members": {
     "external": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 72
+     "line": 77
     },
     "generation": {
      "kind": "field",
      "type": "int",
      "default": "0",
-     "line": 71
+     "line": 76
     },
     "message": {
      "kind": "field",
      "type": "str",
      "default": "''",
-     "line": 70
+     "line": 75
     },
     "status": {
      "kind": "field",
      "type": "AuthStatus",
      "default": "AuthStatus.LOCKED",
-     "line": 69
+     "line": 74
     }
    },
    "qt_overrides": [],
@@ -3765,28 +4150,28 @@
    ],
    "decorators": [],
    "doc": "",
-   "line": 60,
+   "line": 65,
    "init": null,
    "members": {
     "CHECKING": {
      "kind": "attribute",
      "value": "'checking'",
-     "line": 62
+     "line": 67
     },
     "FAILED": {
      "kind": "attribute",
      "value": "'failed'",
-     "line": 64
+     "line": 69
     },
     "GRANTED": {
      "kind": "attribute",
      "value": "'granted'",
-     "line": 63
+     "line": 68
     },
     "LOCKED": {
      "kind": "attribute",
      "value": "'locked'",
-     "line": 61
+     "line": 66
     }
    },
    "qt_overrides": [],
@@ -3810,38 +4195,38 @@
     "dataclass(frozen=True)"
    ],
    "doc": "Bereits geschwärzter Eintrag für Monitor und Protokoll.",
-   "line": 98,
+   "line": 103,
    "init": null,
    "members": {
     "data": {
      "kind": "field",
      "type": "Any",
      "default": "None",
-     "line": 105
+     "line": 110
     },
     "kind": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 102
+     "line": 107
     },
     "message": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 104
+     "line": 109
     },
     "target": {
      "kind": "field",
      "type": "str",
      "default": "",
-     "line": 103
+     "line": 108
     },
     "time": {
      "kind": "field",
      "type": "datetime",
      "default": "",
-     "line": 101
+     "line": 106
     }
    },
    "qt_overrides": [],
@@ -3860,7 +4245,7 @@
    ],
    "decorators": [],
    "doc": "Zentrale, oberflächenunabhängige Steuerung.",
-   "line": 182,
+   "line": 187,
    "init": {
     "kind": "method",
     "signature": "(self, tree: SettingsTree, adapters: Mapping[str, SettingsAdapter] | Iterable[SettingsAdapter], *, operation_timeout: float=30.0, immediate_delay: float=0.3, parent: QObject | None=None) -> None",
@@ -3871,7 +4256,7 @@
      "immediate_delay",
      "parent"
     ],
-    "line": 201,
+    "line": 207,
     "doc": ""
    },
    "members": {
@@ -3881,7 +4266,7 @@
      "params": [
       "element"
      ],
-     "line": 1386,
+     "line": 1652,
      "doc": ""
     },
     "access_changed": {
@@ -3889,14 +4274,14 @@
      "args": [
       "str"
      ],
-     "line": 186
+     "line": 192
     },
     "action_changed": {
      "kind": "signal",
      "args": [
       "str"
      ],
-     "line": 192
+     "line": 198
     },
     "action_state": {
      "kind": "method",
@@ -3904,7 +4289,7 @@
      "params": [
       "element_id"
      ],
-     "line": 1190,
+     "line": 1315,
      "doc": ""
     },
     "adapter_status": {
@@ -3913,7 +4298,7 @@
      "params": [
       "adapter"
      ],
-     "line": 1383,
+     "line": 1649,
      "doc": ""
     },
     "adapter_status_changed": {
@@ -3921,7 +4306,7 @@
      "args": [
       "str"
      ],
-     "line": 191
+     "line": 197
     },
     "adapter_status_name": {
      "kind": "method",
@@ -3929,12 +4314,12 @@
      "params": [
       "adapter"
      ],
-     "line": 1380,
+     "line": 1646,
      "doc": ""
     },
     "adapters": {
      "kind": "attribute",
-     "line": 213
+     "line": 219
     },
     "auth": {
      "kind": "method",
@@ -3942,7 +4327,7 @@
      "params": [
       "scope"
      ],
-     "line": 1262,
+     "line": 1528,
      "doc": ""
     },
     "auth_area_access": {
@@ -3951,7 +4336,7 @@
      "params": [
       "element"
      ],
-     "line": 1393,
+     "line": 1659,
      "doc": "Bedienbarkeit des Authentifizierungsbereichs (ohne die eigene Sperre)."
     },
     "auth_changed": {
@@ -3960,7 +4345,7 @@
       "str",
       "str"
      ],
-     "line": 190
+     "line": 196
     },
     "authenticate": {
      "kind": "method",
@@ -3969,14 +4354,14 @@
       "element_id",
       "credentials"
      ],
-     "line": 1265,
+     "line": 1531,
      "doc": "Übergibt Zugangsdaten zur Prüfung; die Freigabe folgt erst nach Bestätigung."
     },
     "busy": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 308,
+     "line": 317,
      "doc": "Läuft eine Übermittlung oder Prüfung?"
     },
     "busy_changed": {
@@ -3984,14 +4369,14 @@
      "args": [
       "bool"
      ],
-     "line": 195
+     "line": 201
     },
     "choices_changed": {
      "kind": "signal",
      "args": [
       "str"
      ],
-     "line": 187
+     "line": 193
     },
     "choices_source": {
      "kind": "method",
@@ -3999,14 +4384,14 @@
      "params": [
       "element"
      ],
-     "line": 559,
+     "line": 627,
      "doc": ""
     },
     "close": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 282,
+     "line": 291,
      "doc": "Beendet die Sitzung sofort; spätere Antworten werden verworfen."
     },
     "condition_value": {
@@ -4016,7 +4401,7 @@
       "element_id",
       "of"
      ],
-     "line": 1358,
+     "line": 1624,
      "doc": ""
     },
     "constraints": {
@@ -4025,7 +4410,7 @@
      "params": [
       "element"
      ],
-     "line": 725,
+     "line": 807,
      "doc": ""
     },
     "constraints_changed": {
@@ -4033,25 +4418,25 @@
      "args": [
       "str"
      ],
-     "line": 188
+     "line": 194
     },
     "diagnostics": {
      "kind": "property",
      "signature": "(self) -> list[Diagnostic]",
      "params": [],
-     "line": 314,
+     "line": 323,
      "doc": ""
     },
     "diagnostics_changed": {
      "kind": "signal",
      "args": [],
-     "line": 194
+     "line": 200
     },
     "dirty": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 958,
+     "line": 1060,
      "doc": ""
     },
     "discard": {
@@ -4060,15 +4445,22 @@
      "params": [
       "element_id"
      ],
-     "line": 884,
+     "line": 982,
      "doc": ""
     },
     "discard_all": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 919,
+     "line": 1019,
      "doc": "Verwirft alle nicht eingereichten Entwürfe (Abbrechen)."
+    },
+    "draft_discarded": {
+     "kind": "signal",
+     "args": [
+      "str"
+     ],
+     "line": 190
     },
     "drafts": {
      "kind": "method",
@@ -4076,7 +4468,7 @@
      "params": [
       "apply"
      ],
-     "line": 961,
+     "line": 1063,
      "doc": "Elemente mit nicht übernommenem Entwurf."
     },
     "edit": {
@@ -4087,7 +4479,7 @@
       "value",
       "input_error"
      ],
-     "line": 859,
+     "line": 954,
      "doc": "Setzt einen Entwurf. ``False``, wenn das Element derzeit nicht bearbeitbar ist."
     },
     "element": {
@@ -4096,7 +4488,7 @@
      "params": [
       "element_id"
      ],
-     "line": 767,
+     "line": 849,
      "doc": ""
     },
     "event_logged": {
@@ -4104,7 +4496,7 @@
      "args": [
       "object"
      ],
-     "line": 196
+     "line": 202
     },
     "hotkey_conflict": {
      "kind": "method",
@@ -4113,12 +4505,12 @@
       "element",
       "sequence"
      ],
-     "line": 833,
+     "line": 928,
      "doc": "Bekannter Konflikt mit anderen Einstellungen, reservierten oder vom Adapter gemeldeten Kombinationen."
     },
     "immediate_delay": {
      "kind": "attribute",
-     "line": 216
+     "line": 222
     },
     "known_hotkeys": {
      "kind": "method",
@@ -4126,7 +4518,7 @@
      "params": [
       "element"
      ],
-     "line": 837,
+     "line": 932,
      "doc": ""
     },
     "lock": {
@@ -4136,7 +4528,7 @@
       "scope",
       "reason"
      ],
-     "line": 1319,
+     "line": 1585,
      "doc": "Sperrt bzw. meldet ab; laufende Prüfungen werden gegenstandslos."
     },
     "log": {
@@ -4149,12 +4541,21 @@
       "data",
       "external"
      ],
-     "line": 323,
+     "line": 332,
      "doc": "Protokolliert ein Ereignis; ``external`` kennzeichnet Daten von außen (strengere Redaktion)."
     },
     "operation_timeout": {
      "kind": "attribute",
-     "line": 215
+     "line": 221
+    },
+    "operations": {
+     "kind": "method",
+     "signature": "(self, element: Element | str) -> Mapping[str, OperationMeta]",
+     "params": [
+      "element"
+     ],
+     "line": 1318,
+     "doc": "Liefert die für eine sichtbare Bindung angebotenen Operationsmetadaten."
     },
     "options": {
      "kind": "method",
@@ -4162,7 +4563,7 @@
      "params": [
       "source"
      ],
-     "line": 567,
+     "line": 635,
      "doc": "Zuletzt geladene Auswahlliste oder ``None``."
     },
     "permission_granted": {
@@ -4172,12 +4573,12 @@
       "adapter",
       "scope"
      ],
-     "line": 1353,
+     "line": 1619,
      "doc": ""
     },
     "redactor": {
      "kind": "attribute",
-     "line": 214
+     "line": 220
     },
     "register_action": {
      "kind": "method",
@@ -4186,7 +4587,7 @@
       "name",
       "handler"
      ],
-     "line": 1186,
+     "line": 1311,
      "doc": "Registriert eine Anwendungsaktion (Aufruf im GUI-Thread, z. B. zum Öffnen eines Fensters)."
     },
     "reload": {
@@ -4195,7 +4596,7 @@
      "params": [
       "adapter"
      ],
-     "line": 301,
+     "line": 310,
      "doc": "Ruft Metadaten und Werte erneut ab; Entwürfe bleiben erhalten."
     },
     "run_element_action": {
@@ -4207,14 +4608,14 @@
       "params",
       "done"
      ],
-     "line": 1201,
+     "line": 1374,
      "doc": "Führt eine benannte Elementaktion (z. B. ``test``) aus, ohne den Wert zu verändern."
     },
     "start": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 268,
+     "line": 277,
      "doc": "Startet alle Adapter und lädt Metadaten, Auswahllisten und Werte."
     },
     "state": {
@@ -4223,7 +4624,7 @@
      "params": [
       "element"
      ],
-     "line": 770,
+     "line": 852,
      "doc": ""
     },
     "state_changed": {
@@ -4231,27 +4632,27 @@
      "args": [
       "str"
      ],
-     "line": 185
+     "line": 191
     },
     "structure_changed": {
      "kind": "signal",
      "args": [
       "str"
      ],
-     "line": 189
+     "line": 195
     },
     "submission_finished": {
      "kind": "signal",
      "args": [
       "object"
      ],
-     "line": 193
+     "line": 199
     },
     "submit": {
      "kind": "method",
      "signature": "(self) -> SubmissionReport",
      "params": [],
-     "line": 982,
+     "line": 1084,
      "doc": "Übermittelt alle Entwürfe mit ``apply`` ≠ ``explicit``."
     },
     "submit_explicit": {
@@ -4260,12 +4661,12 @@
      "params": [
       "element_id"
      ],
-     "line": 1148,
+     "line": 1264,
      "doc": "Übernimmt ein Element mit eigener Übernahmeaktion (z. B. Verbinden)."
     },
     "tree": {
      "kind": "attribute",
-     "line": 212
+     "line": 218
     },
     "trigger": {
      "kind": "method",
@@ -4273,7 +4674,7 @@
      "params": [
       "element_id"
      ],
-     "line": 1193,
+     "line": 1367,
      "doc": "Löst die Aktion eines Aktionselements aus."
     },
     "validate": {
@@ -4283,7 +4684,7 @@
       "element",
       "value"
      ],
-     "line": 824,
+     "line": 918,
      "doc": ""
     },
     "value": {
@@ -4292,14 +4693,14 @@
      "params": [
       "element_id"
      ],
-     "line": 794,
+     "line": 876,
      "doc": "Im Editor gezeigter Wert (Entwurf vor Wunsch vor wirksam)."
     },
     "values": {
      "kind": "method",
      "signature": "(self) -> dict[str, Any]",
      "params": [],
-     "line": 798,
+     "line": 881,
      "doc": "Geschwärzte Übersicht aller Werte (für Roh-JSON-Ansichten)."
     }
    },
@@ -4325,7 +4726,7 @@
     "dataclass"
    ],
    "doc": "Ergebnis eines „Übernehmen“ über alle Adapter hinweg.",
-   "line": 109,
+   "line": 114,
    "init": null,
    "members": {
     "count": {
@@ -4334,60 +4735,60 @@
      "params": [
       "statuses"
      ],
-     "line": 121,
+     "line": 126,
      "doc": ""
     },
     "failed": {
      "kind": "property",
      "signature": "(self) -> list[str]",
      "params": [],
-     "line": 125,
+     "line": 130,
      "doc": ""
     },
     "finished": {
      "kind": "field",
      "type": "bool",
      "default": "False",
-     "line": 115
+     "line": 120
     },
     "first_problem": {
      "kind": "property",
      "signature": "(self) -> str | None",
      "params": [],
-     "line": 130,
+     "line": 135,
      "doc": ""
     },
     "invalid": {
      "kind": "field",
      "type": "list[str]",
      "default": "field(default_factory=list)",
-     "line": 113
+     "line": 118
     },
     "ok": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 118,
+     "line": 123,
      "doc": ""
     },
     "results": {
      "kind": "field",
      "type": "dict[str, WriteResult]",
      "default": "field(default_factory=dict)",
-     "line": 112
+     "line": 117
     },
     "summary": {
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
-     "line": 133,
+     "line": 138,
      "doc": ""
     },
     "withheld": {
      "kind": "field",
      "type": "list[str]",
      "default": "field(default_factory=list)",
-     "line": 114
+     "line": 119
     }
    },
    "qt_overrides": [],
@@ -4401,9 +4802,9 @@
   },
   "dynamic_settings_widget.standalone.FILES": {
    "kind": "constant",
-   "value": "{'text_editor.py': ('TextEditor',), 'password_editor.py': ('PasswordEditor',)...",
+   "value": "{'exact_int_editor.py': ('ExactIntEditor',), 'typed_list_editor.py': ('TypedL...",
    "type": "dict[str, tuple[str, ...]]",
-   "line": 36,
+   "line": 41,
    "module": "dynamic_settings_widget.standalone",
    "file": "src/dynamic_settings_widget/standalone/__init__.py",
    "tier": "subpackage",
@@ -5558,6 +5959,217 @@
     "gui_smoke_korrekturlauf.py",
     "standalone_scenarios.py",
     "test_korrekturlauf.py",
+    "test_standalone.py",
+    "test_testlab.py"
+   ]
+  },
+  "dynamic_settings_widget.standalone.exact_int_editor.ExactIntEditor": {
+   "kind": "class",
+   "bases": [
+    "_ValueWidget"
+   ],
+   "decorators": [],
+   "doc": "Textbasierte Ganzzahl mit exakten Python-Bounds und optionalem Nullwert.",
+   "line": 137,
+   "init": {
+    "kind": "method",
+    "signature": "(self, parent=None)",
+    "params": [
+     "parent"
+    ],
+    "line": 140,
+    "doc": ""
+   },
+   "members": {
+    "commit": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 206,
+     "doc": ""
+    },
+    "configure": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 64,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "constraints": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 58,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "has_uncommitted_input": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 120,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "input_error": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 196,
+     "doc": ""
+    },
+    "input_error_changed": {
+     "kind": "signal",
+     "args": [
+      "str"
+     ],
+     "line": 40,
+     "via": "_ValueWidget"
+    },
+    "input_pending_changed": {
+     "kind": "signal",
+     "args": [
+      "bool"
+     ],
+     "line": 41,
+     "via": "_ValueWidget"
+    },
+    "is_optional": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 74,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_read_only": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 84,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 87,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "line_edit": {
+     "kind": "attribute",
+     "line": 145
+    },
+    "options": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 55,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_choices": {
+     "kind": "method",
+     "signature": "(self, choices)",
+     "params": [
+      "choices"
+     ],
+     "line": 77,
+     "doc": "Freie Eingabe; Auswahllisten haben hier keine Wirkung.",
+     "via": "_ValueWidget"
+    },
+    "set_constraints": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 61,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_optional": {
+     "kind": "method",
+     "signature": "(self, optional)",
+     "params": [
+      "optional"
+     ],
+     "line": 71,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_read_only": {
+     "kind": "method",
+     "signature": "(self, read_only)",
+     "params": [
+      "read_only"
+     ],
+     "line": 80,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 90,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_value": {
+     "kind": "method",
+     "signature": "(self, value)",
+     "params": [
+      "value"
+     ],
+     "line": 93,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "unit_label": {
+     "kind": "attribute",
+     "line": 151
+    },
+    "value": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 52,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "value_changed": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 38,
+     "via": "_ValueWidget"
+    },
+    "value_edited": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 39,
+     "via": "_ValueWidget"
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.standalone.exact_int_editor",
+   "file": "src/dynamic_settings_widget/standalone/exact_int_editor.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.standalone.ExactIntEditor",
+    "dynamic_settings_widget.standalone.exact_int_editor.ExactIntEditor"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
     "test_standalone.py",
     "test_testlab.py"
    ]
@@ -8199,6 +8811,443 @@
     "test_standalone.py"
    ]
   },
+  "dynamic_settings_widget.standalone.string_map_editor.StringMapEditor": {
+   "kind": "class",
+   "bases": [
+    "_TableEditor"
+   ],
+   "decorators": [],
+   "doc": "Textschlüssel und Textwerte. Unvollständige und doppelte Zeilen bleiben korrigierbar.",
+   "line": 298,
+   "init": {
+    "kind": "method",
+    "signature": "(self, parent=None)",
+    "params": [
+     "parent"
+    ],
+    "line": 303,
+    "doc": ""
+   },
+   "members": {
+    "add_button": {
+     "kind": "attribute",
+     "line": 154,
+     "via": "_TableEditor"
+    },
+    "commit": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 286,
+     "doc": "",
+     "via": "_TableEditor"
+    },
+    "configure": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 62,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "constraints": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 56,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "empty_button": {
+     "kind": "attribute",
+     "line": 156,
+     "via": "_TableEditor"
+    },
+    "has_uncommitted_input": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 118,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "input_error": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 268,
+     "doc": "",
+     "via": "_TableEditor"
+    },
+    "input_error_changed": {
+     "kind": "signal",
+     "args": [
+      "str"
+     ],
+     "line": 38,
+     "via": "_ValueWidget"
+    },
+    "input_pending_changed": {
+     "kind": "signal",
+     "args": [
+      "bool"
+     ],
+     "line": 39,
+     "via": "_ValueWidget"
+    },
+    "is_optional": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 72,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_read_only": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 82,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 85,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "null_button": {
+     "kind": "attribute",
+     "line": 157,
+     "via": "_TableEditor"
+    },
+    "options": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 53,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "remove_button": {
+     "kind": "attribute",
+     "line": 155,
+     "via": "_TableEditor"
+    },
+    "set_choices": {
+     "kind": "method",
+     "signature": "(self, choices)",
+     "params": [
+      "choices"
+     ],
+     "line": 75,
+     "doc": "Freie Eingabe; Auswahllisten haben hier keine Wirkung.",
+     "via": "_ValueWidget"
+    },
+    "set_constraints": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 59,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_optional": {
+     "kind": "method",
+     "signature": "(self, optional)",
+     "params": [
+      "optional"
+     ],
+     "line": 69,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_read_only": {
+     "kind": "method",
+     "signature": "(self, read_only)",
+     "params": [
+      "read_only"
+     ],
+     "line": 78,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 88,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_value": {
+     "kind": "method",
+     "signature": "(self, value)",
+     "params": [
+      "value"
+     ],
+     "line": 91,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "table": {
+     "kind": "attribute",
+     "line": 143,
+     "via": "_TableEditor"
+    },
+    "value": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 50,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "value_changed": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 36,
+     "via": "_ValueWidget"
+    },
+    "value_edited": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 37,
+     "via": "_ValueWidget"
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.standalone.string_map_editor",
+   "file": "src/dynamic_settings_widget/standalone/string_map_editor.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.standalone.StringMapEditor",
+    "dynamic_settings_widget.standalone.string_map_editor.StringMapEditor"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
+    "test_standalone.py",
+    "test_testlab.py"
+   ]
+  },
+  "dynamic_settings_widget.standalone.structure_viewer.StructureViewer": {
+   "kind": "class",
+   "bases": [
+    "_ValueWidget"
+   ],
+   "decorators": [],
+   "doc": "Lesbare Ansicht für JSON-Objekte und Listen von JSON-Objekten.",
+   "line": 151,
+   "init": {
+    "kind": "method",
+    "signature": "(self, parent=None, *, object_list=False)",
+    "params": [
+     "parent",
+     "object_list"
+    ],
+    "line": 154,
+    "doc": ""
+   },
+   "members": {
+    "commit": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 206,
+     "doc": ""
+    },
+    "configure": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 64,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "constraints": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 58,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "has_uncommitted_input": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 120,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "input_error": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 203,
+     "doc": ""
+    },
+    "input_error_changed": {
+     "kind": "signal",
+     "args": [
+      "str"
+     ],
+     "line": 40,
+     "via": "_ValueWidget"
+    },
+    "input_pending_changed": {
+     "kind": "signal",
+     "args": [
+      "bool"
+     ],
+     "line": 41,
+     "via": "_ValueWidget"
+    },
+    "is_optional": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 74,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_read_only": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 84,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 87,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "options": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 55,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_choices": {
+     "kind": "method",
+     "signature": "(self, choices)",
+     "params": [
+      "choices"
+     ],
+     "line": 77,
+     "doc": "Freie Eingabe; Auswahllisten haben hier keine Wirkung.",
+     "via": "_ValueWidget"
+    },
+    "set_constraints": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 61,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_optional": {
+     "kind": "method",
+     "signature": "(self, optional)",
+     "params": [
+      "optional"
+     ],
+     "line": 71,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_read_only": {
+     "kind": "method",
+     "signature": "(self, read_only)",
+     "params": [
+      "read_only"
+     ],
+     "line": 197,
+     "doc": "Die Strukturansicht bleibt immer schreibgeschützt."
+    },
+    "set_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 90,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_value": {
+     "kind": "method",
+     "signature": "(self, value)",
+     "params": [
+      "value"
+     ],
+     "line": 93,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "text_view": {
+     "kind": "attribute",
+     "line": 160
+    },
+    "value": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 52,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "value_changed": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 38,
+     "via": "_ValueWidget"
+    },
+    "value_edited": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 39,
+     "via": "_ValueWidget"
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.standalone.structure_viewer",
+   "file": "src/dynamic_settings_widget/standalone/structure_viewer.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.standalone.StructureViewer",
+    "dynamic_settings_widget.standalone.structure_viewer.StructureViewer"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
+    "test_standalone.py",
+    "test_testlab.py"
+   ]
+  },
   "dynamic_settings_widget.standalone.switch_editor.SwitchEditor": {
    "kind": "class",
    "bases": [
@@ -8526,6 +9575,249 @@
     "test_widgets.py"
    ]
   },
+  "dynamic_settings_widget.standalone.typed_list_editor.TypedListEditor": {
+   "kind": "class",
+   "bases": [
+    "_TableEditor"
+   ],
+   "decorators": [],
+   "doc": "Geordnete Liste von Texten, Ganzzahlen oder endlichen JSON-Zahlen.",
+   "line": 305,
+   "init": {
+    "kind": "method",
+    "signature": "(self, parent=None, *, item_type='string')",
+    "params": [
+     "parent",
+     "item_type"
+    ],
+    "line": 310,
+    "doc": ""
+   },
+   "members": {
+    "add_button": {
+     "kind": "attribute",
+     "line": 157,
+     "via": "_TableEditor"
+    },
+    "commit": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 289,
+     "doc": "",
+     "via": "_TableEditor"
+    },
+    "configure": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 65,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "constraints": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 59,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "down_button": {
+     "kind": "attribute",
+     "line": 317
+    },
+    "empty_button": {
+     "kind": "attribute",
+     "line": 159,
+     "via": "_TableEditor"
+    },
+    "has_uncommitted_input": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 121,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "input_error": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 271,
+     "doc": "",
+     "via": "_TableEditor"
+    },
+    "input_error_changed": {
+     "kind": "signal",
+     "args": [
+      "str"
+     ],
+     "line": 41,
+     "via": "_ValueWidget"
+    },
+    "input_pending_changed": {
+     "kind": "signal",
+     "args": [
+      "bool"
+     ],
+     "line": 42,
+     "via": "_ValueWidget"
+    },
+    "is_optional": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 75,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_read_only": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 85,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "is_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 88,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "item_type": {
+     "kind": "attribute",
+     "line": 313
+    },
+    "null_button": {
+     "kind": "attribute",
+     "line": 160,
+     "via": "_TableEditor"
+    },
+    "options": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 56,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "remove_button": {
+     "kind": "attribute",
+     "line": 158,
+     "via": "_TableEditor"
+    },
+    "set_choices": {
+     "kind": "method",
+     "signature": "(self, choices)",
+     "params": [
+      "choices"
+     ],
+     "line": 78,
+     "doc": "Freie Eingabe; Auswahllisten haben hier keine Wirkung.",
+     "via": "_ValueWidget"
+    },
+    "set_constraints": {
+     "kind": "method",
+     "signature": "(self, **options)",
+     "params": [
+      "options"
+     ],
+     "line": 62,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_optional": {
+     "kind": "method",
+     "signature": "(self, optional)",
+     "params": [
+      "optional"
+     ],
+     "line": 72,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_read_only": {
+     "kind": "method",
+     "signature": "(self, read_only)",
+     "params": [
+      "read_only"
+     ],
+     "line": 81,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_unknown": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 91,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "set_value": {
+     "kind": "method",
+     "signature": "(self, value)",
+     "params": [
+      "value"
+     ],
+     "line": 94,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "table": {
+     "kind": "attribute",
+     "line": 146,
+     "via": "_TableEditor"
+    },
+    "up_button": {
+     "kind": "attribute",
+     "line": 316
+    },
+    "value": {
+     "kind": "method",
+     "signature": "(self)",
+     "params": [],
+     "line": 53,
+     "doc": "",
+     "via": "_ValueWidget"
+    },
+    "value_changed": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 39,
+     "via": "_ValueWidget"
+    },
+    "value_edited": {
+     "kind": "signal",
+     "args": [
+      "object"
+     ],
+     "line": 40,
+     "via": "_ValueWidget"
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.standalone.typed_list_editor",
+   "file": "src/dynamic_settings_widget/standalone/typed_list_editor.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.standalone.TypedListEditor",
+    "dynamic_settings_widget.standalone.typed_list_editor.TypedListEditor"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
+    "test_standalone.py",
+    "test_testlab.py"
+   ]
+  },
   "dynamic_settings_widget.ui.base.BuildContext": {
    "kind": "class",
    "bases": [],
@@ -8717,14 +10009,14 @@
    ],
    "decorators": [],
    "doc": "Aktionselement mit Busy-Zustand, Rückmeldung und optionaler Sicherheitsabfrage.",
-   "line": 50,
+   "line": 54,
    "init": {
     "kind": "method",
     "signature": "(self, context: BuildContext) -> None",
     "params": [
      "context"
     ],
-    "line": 53,
+    "line": 57,
     "doc": ""
    },
    "members": {
@@ -8732,7 +10024,7 @@
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 74,
+     "line": 87,
      "doc": ""
     },
     "apply_access": {
@@ -8741,19 +10033,19 @@
      "params": [
       "access"
      ],
-     "line": 83,
+     "line": 99,
      "doc": ""
     },
     "focus_editor": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 90,
+     "line": 106,
      "doc": ""
     },
     "widget": {
      "kind": "attribute",
-     "line": 58
+     "line": 62
     }
    },
    "qt_overrides": [],
@@ -8772,14 +10064,14 @@
    ],
    "decorators": [],
    "doc": "Statischer Text oder dynamische Anzeige (Wert, Adapterstatus, Aktionsergebnis).",
-   "line": 94,
+   "line": 110,
    "init": {
     "kind": "method",
     "signature": "(self, context: BuildContext) -> None",
     "params": [
      "context"
     ],
-    "line": 97,
+    "line": 113,
     "doc": ""
    },
    "members": {
@@ -8789,19 +10081,19 @@
      "params": [
       "access"
      ],
-     "line": 147,
+     "line": 163,
      "doc": ""
     },
     "refresh": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 113,
+     "line": 129,
      "doc": ""
     },
     "widget": {
      "kind": "attribute",
-     "line": 101
+     "line": 117
     }
    },
    "qt_overrides": [],
@@ -8819,7 +10111,7 @@
    "params": [
     "resource_root"
    ],
-   "line": 219,
+   "line": 239,
    "doc": "Neues Register mit allen eingebauten Typen; eigene Typen können ergänzt werden.",
    "module": "dynamic_settings_widget.ui.builders",
    "file": "src/dynamic_settings_widget/ui/builders.py",
@@ -8930,7 +10222,7 @@
    ],
    "decorators": [],
    "doc": "Gemeinsamer Einstellungsdialog.",
-   "line": 195,
+   "line": 197,
    "init": {
     "kind": "method",
     "signature": "(self, session: SettingsSession, registry: TypeRegistry, parent: QWidget | None=None, *, diagnostics: list[Diagnostic] | None=None) -> None",
@@ -8940,7 +10232,7 @@
      "parent",
      "diagnostics"
     ],
-    "line": 198,
+    "line": 200,
     "doc": ""
    },
    "members": {
@@ -8948,18 +10240,18 @@
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 222,
+     "line": 224,
      "doc": ""
     },
     "panel": {
      "kind": "attribute",
-     "line": 211
+     "line": 213
     },
     "reject": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 225,
+     "line": 227,
      "doc": ""
     }
    },
@@ -9003,7 +10295,7 @@
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 145,
+     "line": 147,
      "doc": "Übernimmt und schließt, sobald alle Adapter bestätigt haben."
     },
     "accepted": {
@@ -9015,7 +10307,7 @@
      "kind": "method",
      "signature": "(self) -> SubmissionReport",
      "params": [],
-     "line": 138,
+     "line": 140,
      "doc": ""
     },
     "apply_button": {
@@ -9036,7 +10328,7 @@
      "params": [
       "text"
      ],
-     "line": 191,
+     "line": 193,
      "doc": ""
     },
     "ok_button": {
@@ -9047,7 +10339,7 @@
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 154,
+     "line": 156,
      "doc": ""
     },
     "rejected": {
@@ -9085,6 +10377,7 @@
     "dynamic_settings_widget.ui.SettingsPanel"
    ],
    "tests": [
+    "test_generic_extensions.py",
     "test_presentation.py",
     "test_render.py",
     "test_testlab.py"
@@ -9098,39 +10391,39 @@
    ],
    "decorators": [],
    "doc": "Einheitliche Zeile für alle Editortypen; im schmalen Fenster zweizeilig.",
-   "line": 215,
+   "line": 240,
    "init": {
     "kind": "method",
     "signature": "(self, context: BuildContext) -> None",
     "params": [
      "context"
     ],
-    "line": 221,
+    "line": 246,
     "doc": ""
    },
    "members": {
     "CHIP_WIDTH": {
      "kind": "attribute",
      "value": "118",
-     "line": 219
+     "line": 244
     },
     "LABEL_WIDTH": {
      "kind": "attribute",
      "value": "190",
-     "line": 218
+     "line": 243
     },
     "abort_edit": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 499,
+     "line": 524,
      "doc": ""
     },
     "action_changed": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 570,
+     "line": 605,
      "doc": "Ergebnis der eigenen Übernahmeaktion."
     },
     "apply_access": {
@@ -9139,49 +10432,49 @@
      "params": [
       "access"
      ],
-     "line": 638,
+     "line": 695,
      "doc": ""
     },
     "blocks_submit": {
      "kind": "method",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 541,
+     "line": 575,
      "doc": ""
     },
     "bounds_text": {
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
-     "line": 729,
+     "line": 794,
      "doc": ""
     },
     "can_finish_edit": {
      "kind": "method",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 463,
+     "line": 488,
      "doc": ""
     },
     "cancel_edit": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 487,
+     "line": 512,
      "doc": ""
     },
     "chip_text": {
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
-     "line": 751,
+     "line": 816,
      "doc": ""
     },
     "commit": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 535,
+     "line": 563,
      "doc": ""
     },
     "concealed": {
@@ -9190,18 +10483,18 @@
      "params": [
       "access"
      ],
-     "line": 604,
+     "line": 644,
      "doc": ""
     },
     "editor": {
      "kind": "attribute",
-     "line": 223
+     "line": 248
     },
     "effect_text": {
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
-     "line": 719,
+     "line": 784,
      "doc": ""
     },
     "end_edit": {
@@ -9210,53 +10503,67 @@
      "params": [
       "restore_focus"
      ],
-     "line": 480,
+     "line": 505,
      "doc": ""
     },
     "focus_editor": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 796,
+     "line": 861,
+     "doc": ""
+    },
+    "has_pending_input": {
+     "kind": "method",
+     "signature": "(self) -> bool",
+     "params": [],
+     "line": 567,
      "doc": ""
     },
     "is_editing": {
      "kind": "property",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 384,
+     "line": 409,
      "doc": ""
     },
     "is_stacked": {
      "kind": "method",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 363,
+     "line": 388,
      "doc": ""
     },
     "message_text": {
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
-     "line": 754,
+     "line": 819,
      "doc": ""
     },
     "open_editor": {
      "kind": "method",
      "signature": "(self) -> bool",
      "params": [],
-     "line": 446,
+     "line": 471,
      "doc": ""
     },
     "presentation": {
      "kind": "attribute",
-     "line": 224
+     "line": 249
     },
     "refresh": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 597,
+     "line": 637,
+     "doc": ""
+    },
+    "reset_input": {
+     "kind": "method",
+     "signature": "(self) -> None",
+     "params": [],
+     "line": 571,
      "doc": ""
     },
     "set_presentation": {
@@ -9265,35 +10572,35 @@
      "params": [
       "presentation"
      ],
-     "line": 387,
+     "line": 412,
      "doc": ""
     },
     "show_details": {
      "kind": "method",
      "signature": "(self) -> DetailPopup",
      "params": [],
-     "line": 757,
+     "line": 822,
      "doc": ""
     },
     "update_choices": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 582,
+     "line": 622,
      "doc": ""
     },
     "update_constraints": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 579,
+     "line": 614,
      "doc": ""
     },
     "update_description": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 429,
+     "line": 454,
      "doc": ""
     }
    },
@@ -9329,7 +10636,7 @@
      "registry",
      "parent"
     ],
-    "line": 27,
+    "line": 28,
     "doc": ""
    },
    "members": {
@@ -9339,14 +10646,14 @@
      "params": [
       "element"
      ],
-     "line": 197,
+     "line": 203,
      "doc": "Textmarke für Register: ⚠ bei Problemen, ● bei Änderungen."
     },
     "commit_editors": {
      "kind": "method",
      "signature": "(self) -> list[str]",
      "params": [],
-     "line": 233,
+     "line": 248,
      "doc": "Schließt angefangene Texteingaben ab (vor Übernehmen)."
     },
     "confirm": {
@@ -9355,12 +10662,12 @@
      "params": [
       "text"
      ],
-     "line": 243,
+     "line": 258,
      "doc": ""
     },
     "edit_coordinator": {
      "kind": "attribute",
-     "line": 33
+     "line": 34
     },
     "element_built": {
      "kind": "signal",
@@ -9369,14 +10676,26 @@
      ],
      "line": 25
     },
+    "has_pending_input": {
+     "kind": "method",
+     "signature": "(self) -> bool",
+     "params": [],
+     "line": 244,
+     "doc": ""
+    },
     "navigate_to": {
      "kind": "method",
      "signature": "(self, reference: str) -> bool",
      "params": [
       "reference"
      ],
-     "line": 213,
+     "line": 219,
      "doc": "Zeigt ein Element (ID oder Layoutpfad), öffnet dazu Register und Gruppen."
+    },
+    "pending_input_changed": {
+     "kind": "signal",
+     "args": [],
+     "line": 26
     },
     "presentation_for": {
      "kind": "method",
@@ -9384,20 +10703,20 @@
      "params": [
       "element"
      ],
-     "line": 96,
+     "line": 102,
      "doc": ""
     },
     "registry": {
      "kind": "attribute",
-     "line": 30
+     "line": 31
     },
     "root_widget": {
      "kind": "attribute",
-     "line": 44
+     "line": 45
     },
     "session": {
      "kind": "attribute",
-     "line": 29
+     "line": 30
     },
     "set_presentation_mode": {
      "kind": "method",
@@ -9405,12 +10724,12 @@
      "params": [
       "mode"
      ],
-     "line": 102,
+     "line": 108,
      "doc": "Vergleicht alle Zeilen der Ansicht in einem Modus. None nutzt die Definition."
     },
     "widgets": {
      "kind": "attribute",
-     "line": 31
+     "line": 32
     }
    },
    "qt_overrides": [],
@@ -9562,7 +10881,7 @@
    ],
    "decorators": [],
    "doc": "Wahrheitswert (``checkbox``).",
-   "line": 146,
+   "line": 163,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -9588,7 +10907,7 @@
    ],
    "decorators": [],
    "doc": "Auswahl (``choice_buttons``).",
-   "line": 158,
+   "line": 175,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -9614,13 +10933,13 @@
    ],
    "decorators": [],
    "doc": "Farbe (``color``).",
-   "line": 166,
+   "line": 183,
    "init": null,
    "members": {
     "CONSTRAINT_OPTIONS": {
      "kind": "attribute",
      "value": "{'alpha': 'alpha'}",
-     "line": 169
+     "line": 186
     }
    },
    "qt_overrides": [],
@@ -9646,7 +10965,7 @@
    ],
    "decorators": [],
    "doc": "Auswahl (``dropdown``).",
-   "line": 154,
+   "line": 171,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -9673,13 +10992,13 @@
    ],
    "decorators": [],
    "doc": "Text als direkt bearbeitbare Beschriftung (``editable_label``).",
-   "line": 190,
+   "line": 207,
    "init": null,
    "members": {
     "has_uncommitted_input": {
      "kind": "attribute",
      "value": "_editable_label.EditableLabel.is_editing",
-     "line": 193
+     "line": 210
     }
    },
    "qt_overrides": [],
@@ -9698,6 +11017,36 @@
     "test_testlab.py"
    ]
   },
+  "dynamic_settings_widget.widgets.bridge.ExactIntEditor": {
+   "kind": "class",
+   "bases": [
+    "FrameworkEditor",
+    "_ExactIntEditor"
+   ],
+   "decorators": [],
+   "doc": "Exakte Ganzzahl (exact_int).",
+   "line": 242,
+   "init": null,
+   "members": {
+    "CONSTRAINT_OPTIONS": {
+     "kind": "attribute",
+     "value": "{'min': 'minimum', 'max': 'maximum', 'unit': 'unit'}",
+     "line": 245
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.widgets.bridge",
+   "file": "src/dynamic_settings_widget/widgets/bridge.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.widgets.ExactIntEditor"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
+    "test_standalone.py",
+    "test_testlab.py"
+   ]
+  },
   "dynamic_settings_widget.widgets.bridge.FloatSpinBox": {
    "kind": "class",
    "bases": [
@@ -9706,7 +11055,7 @@
    ],
    "decorators": [],
    "doc": "Dezimalzahl (``float_spin``).",
-   "line": 131,
+   "line": 148,
    "init": {
     "kind": "method",
     "signature": "(self, *args, **kwargs)",
@@ -9714,7 +11063,7 @@
      "args",
      "kwargs"
     ],
-    "line": 95,
+    "line": 99,
     "doc": "",
     "via": "_NumberBridge"
    },
@@ -9722,14 +11071,14 @@
     "CONSTRAINT_OPTIONS": {
      "kind": "attribute",
      "value": "_NUMBER_OPTIONS",
-     "line": 93,
+     "line": 97,
      "via": "_NumberBridge"
     },
     "commit": {
      "kind": "method",
      "signature": "(self)",
      "params": [],
-     "line": 112,
+     "line": 129,
      "doc": "",
      "via": "_NumberBridge"
     },
@@ -9737,6 +11086,16 @@
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
+     "line": 126,
+     "doc": "",
+     "via": "_NumberBridge"
+    },
+    "set_constraints": {
+     "kind": "method",
+     "signature": "(self, constraints: Constraints) -> None",
+     "params": [
+      "constraints"
+     ],
      "line": 105,
      "doc": "",
      "via": "_NumberBridge"
@@ -9747,7 +11106,7 @@
      "params": [
       "value"
      ],
-     "line": 108,
+     "line": 115,
      "doc": "",
      "via": "_NumberBridge"
     }
@@ -9777,7 +11136,7 @@
    ],
    "decorators": [],
    "doc": "Schriftart (``font``).",
-   "line": 172,
+   "line": 189,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -9800,20 +11159,20 @@
    "bases": [],
    "decorators": [],
    "doc": "Mischklasse: ``set_constraints()``/``constraints()``/``set_choices()`` mit Framework-Typen.",
-   "line": 44,
+   "line": 48,
    "init": null,
    "members": {
     "CONSTRAINT_OPTIONS": {
      "kind": "field",
      "type": "dict[str, str]",
      "default": "{}",
-     "line": 51
+     "line": 55
     },
     "constraints": {
      "kind": "method",
      "signature": "(self) -> Constraints",
      "params": [],
-     "line": 62,
+     "line": 66,
      "doc": ""
     },
     "set_choices": {
@@ -9822,7 +11181,7 @@
      "params": [
       "choices"
      ],
-     "line": 66,
+     "line": 70,
      "doc": ""
     },
     "set_constraints": {
@@ -9831,7 +11190,7 @@
      "params": [
       "constraints"
      ],
-     "line": 53,
+     "line": 57,
      "doc": ""
     }
    },
@@ -9853,13 +11212,13 @@
    ],
    "decorators": [],
    "doc": "Tastenkombination (``hotkey``).",
-   "line": 140,
+   "line": 157,
    "init": null,
    "members": {
     "cancel_activity": {
      "kind": "attribute",
      "value": "_hotkey.HotkeyEditor.stop_capture",
-     "line": 143
+     "line": 160
     }
    },
    "qt_overrides": [],
@@ -9886,7 +11245,7 @@
    ],
    "decorators": [],
    "doc": "Ganzzahl (``int_spin``).",
-   "line": 126,
+   "line": 143,
    "init": {
     "kind": "method",
     "signature": "(self, *args, **kwargs)",
@@ -9894,7 +11253,7 @@
      "args",
      "kwargs"
     ],
-    "line": 95,
+    "line": 99,
     "doc": "",
     "via": "_NumberBridge"
    },
@@ -9902,14 +11261,14 @@
     "CONSTRAINT_OPTIONS": {
      "kind": "attribute",
      "value": "_NUMBER_OPTIONS",
-     "line": 93,
+     "line": 97,
      "via": "_NumberBridge"
     },
     "commit": {
      "kind": "method",
      "signature": "(self)",
      "params": [],
-     "line": 112,
+     "line": 129,
      "doc": "",
      "via": "_NumberBridge"
     },
@@ -9917,6 +11276,16 @@
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
+     "line": 126,
+     "doc": "",
+     "via": "_NumberBridge"
+    },
+    "set_constraints": {
+     "kind": "method",
+     "signature": "(self, constraints: Constraints) -> None",
+     "params": [
+      "constraints"
+     ],
      "line": 105,
      "doc": "",
      "via": "_NumberBridge"
@@ -9927,7 +11296,7 @@
      "params": [
       "value"
      ],
-     "line": 108,
+     "line": 115,
      "doc": "",
      "via": "_NumberBridge"
     }
@@ -9957,7 +11326,7 @@
    ],
    "decorators": [],
    "doc": "Mehrfachauswahl (``multi_choice``).",
-   "line": 162,
+   "line": 179,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -9984,18 +11353,18 @@
    ],
    "decorators": [],
    "doc": "Geheimwert (``password``); ``SECRET_SET`` kennzeichnet einen hinterlegten Wert.",
-   "line": 81,
+   "line": 85,
    "init": null,
    "members": {
     "STORED": {
      "kind": "attribute",
      "value": "SECRET_SET",
-     "line": 84
+     "line": 88
     },
     "cancel_activity": {
      "kind": "attribute",
      "value": "_password.PasswordEditor.hide_text",
-     "line": 89
+     "line": 93
     },
     "set_value": {
      "kind": "method",
@@ -10003,7 +11372,7 @@
      "params": [
       "value"
      ],
-     "line": 86,
+     "line": 90,
      "doc": ""
     }
    },
@@ -10030,7 +11399,7 @@
    ],
    "decorators": [],
    "doc": "Pfad (``path``).",
-   "line": 176,
+   "line": 193,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -10056,14 +11425,14 @@
    ],
    "decorators": [],
    "doc": "Verbindung (``server_connection``); Endpunkte kommen als Auswahl.",
-   "line": 180,
+   "line": 197,
    "init": null,
    "members": {
     "cancel_activity": {
      "kind": "method",
      "signature": "(self) -> None",
      "params": [],
-     "line": 183,
+     "line": 200,
      "doc": ""
     }
    },
@@ -10090,7 +11459,7 @@
    ],
    "decorators": [],
    "doc": "Zahl mit Slider (``slider_spin``).",
-   "line": 136,
+   "line": 153,
    "init": {
     "kind": "method",
     "signature": "(self, *args, **kwargs)",
@@ -10098,7 +11467,7 @@
      "args",
      "kwargs"
     ],
-    "line": 95,
+    "line": 99,
     "doc": "",
     "via": "_NumberBridge"
    },
@@ -10106,14 +11475,14 @@
     "CONSTRAINT_OPTIONS": {
      "kind": "attribute",
      "value": "_NUMBER_OPTIONS",
-     "line": 93,
+     "line": 97,
      "via": "_NumberBridge"
     },
     "commit": {
      "kind": "method",
      "signature": "(self)",
      "params": [],
-     "line": 112,
+     "line": 129,
      "doc": "",
      "via": "_NumberBridge"
     },
@@ -10121,6 +11490,16 @@
      "kind": "method",
      "signature": "(self) -> str",
      "params": [],
+     "line": 126,
+     "doc": "",
+     "via": "_NumberBridge"
+    },
+    "set_constraints": {
+     "kind": "method",
+     "signature": "(self, constraints: Constraints) -> None",
+     "params": [
+      "constraints"
+     ],
      "line": 105,
      "doc": "",
      "via": "_NumberBridge"
@@ -10131,7 +11510,7 @@
      "params": [
       "value"
      ],
-     "line": 108,
+     "line": 115,
      "doc": "",
      "via": "_NumberBridge"
     }
@@ -10162,7 +11541,7 @@
    ],
    "decorators": [],
    "doc": "Lokale Soundreferenz mit separater Darstellung für unbekannte Werte.",
-   "line": 196,
+   "line": 213,
    "init": null,
    "members": {
     "configure": {
@@ -10171,7 +11550,7 @@
      "params": [
       "options"
      ],
-     "line": 202,
+     "line": 219,
      "doc": ""
     },
     "set_value": {
@@ -10180,14 +11559,14 @@
      "params": [
       "value"
      ],
-     "line": 211,
+     "line": 228,
      "doc": ""
     },
     "value": {
      "kind": "method",
      "signature": "(self) -> Any",
      "params": [],
-     "line": 208,
+     "line": 225,
      "doc": ""
     }
    },
@@ -10206,6 +11585,60 @@
     "test_standalone.py"
    ]
   },
+  "dynamic_settings_widget.widgets.bridge.StringMapEditor": {
+   "kind": "class",
+   "bases": [
+    "FrameworkEditor",
+    "_StringMapEditor"
+   ],
+   "decorators": [],
+   "doc": "Textzuordnung (string_map).",
+   "line": 254,
+   "init": null,
+   "members": {
+    "CONSTRAINT_OPTIONS": {
+     "kind": "attribute",
+     "value": "{'min_items': 'min_items', 'max_items': 'max_items'}",
+     "line": 257
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.widgets.bridge",
+   "file": "src/dynamic_settings_widget/widgets/bridge.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.widgets.StringMapEditor"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
+    "test_standalone.py",
+    "test_testlab.py"
+   ]
+  },
+  "dynamic_settings_widget.widgets.bridge.StructureViewer": {
+   "kind": "class",
+   "bases": [
+    "FrameworkEditor",
+    "_StructureViewer"
+   ],
+   "decorators": [],
+   "doc": "Schreibgeschützte JSON-Struktur (structure_view).",
+   "line": 260,
+   "init": null,
+   "members": {},
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.widgets.bridge",
+   "file": "src/dynamic_settings_widget/widgets/bridge.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.widgets.StructureViewer"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
+    "test_standalone.py",
+    "test_testlab.py"
+   ]
+  },
   "dynamic_settings_widget.widgets.bridge.SwitchEditor": {
    "kind": "class",
    "bases": [
@@ -10214,7 +11647,7 @@
    ],
    "decorators": [],
    "doc": "Wahrheitswert (``switch``).",
-   "line": 150,
+   "line": 167,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -10241,7 +11674,7 @@
    ],
    "decorators": [],
    "doc": "Text (``text``).",
-   "line": 77,
+   "line": 81,
    "init": null,
    "members": {},
    "qt_overrides": [],
@@ -10257,6 +11690,36 @@
     "test_standalone.py",
     "test_testlab.py",
     "test_widgets.py"
+   ]
+  },
+  "dynamic_settings_widget.widgets.bridge.TypedListEditor": {
+   "kind": "class",
+   "bases": [
+    "FrameworkEditor",
+    "_TypedListEditor"
+   ],
+   "decorators": [],
+   "doc": "Geordnete typisierte Liste (typed_list).",
+   "line": 248,
+   "init": null,
+   "members": {
+    "CONSTRAINT_OPTIONS": {
+     "kind": "attribute",
+     "value": "{'min_items': 'min_items', 'max_items': 'max_items', 'unique_items': 'unique_...",
+     "line": 251
+    }
+   },
+   "qt_overrides": [],
+   "module": "dynamic_settings_widget.widgets.bridge",
+   "file": "src/dynamic_settings_widget/widgets/bridge.py",
+   "tier": "subpackage",
+   "exported_as": [
+    "dynamic_settings_widget.widgets.TypedListEditor"
+   ],
+   "tests": [
+    "standalone_scenarios.py",
+    "test_standalone.py",
+    "test_testlab.py"
    ]
   }
  },
@@ -10294,6 +11757,7 @@
   "dynamic_settings_widget.testlab.gallery",
   "dynamic_settings_widget.testlab.http_adapter",
   "dynamic_settings_widget.testlab.http_server",
+  "dynamic_settings_widget.testlab.structured",
   "dynamic_settings_widget.testlab.voice_v2"
  ],
  "formats": {
@@ -10303,13 +11767,19 @@
    "color": "color",
    "connection": "server_connection",
    "float": "float_spin",
+   "float_list": "typed_list",
    "font": "font",
    "hotkey": "hotkey",
    "int": "int_spin",
+   "int_list": "typed_list",
    "multi_choice": "multi_choice",
+   "object": "structure_view",
+   "object_list": "structure_view",
    "path": "path",
    "secret": "password",
-   "string": "text"
+   "string": "text",
+   "string_list": "typed_list",
+   "string_map": "string_map"
   },
   "constraint_fields": {
    "optional": "False",
@@ -10324,7 +11794,14 @@
    "min_items": "None",
    "max_items": "None",
    "alpha": "False",
-   "choices": "None"
+   "choices": "None",
+   "items": "None",
+   "keys": "None",
+   "values": "None",
+   "properties": "None",
+   "required": "()",
+   "additional_properties": "True",
+   "unique_items": "False"
   },
   "constraints_by_datatype": {
    "bool": [],
@@ -10342,6 +11819,12 @@
     "step",
     "unit"
    ],
+   "float_list": [
+    "items",
+    "max_items",
+    "min_items",
+    "unique_items"
+   ],
    "font": [],
    "hotkey": [],
    "int": [
@@ -10350,10 +11833,29 @@
     "step",
     "unit"
    ],
+   "int_list": [
+    "items",
+    "max_items",
+    "min_items",
+    "unique_items"
+   ],
    "multi_choice": [
     "choices",
     "max_items",
     "min_items"
+   ],
+   "object": [
+    "additional_properties",
+    "max_items",
+    "min_items",
+    "properties",
+    "required"
+   ],
+   "object_list": [
+    "items",
+    "max_items",
+    "min_items",
+    "unique_items"
    ],
    "path": [
     "max_length",
@@ -10369,6 +11871,18 @@
     "max_length",
     "min_length",
     "pattern"
+   ],
+   "string_list": [
+    "items",
+    "max_items",
+    "min_items",
+    "unique_items"
+   ],
+   "string_map": [
+    "keys",
+    "max_items",
+    "min_items",
+    "values"
    ]
   },
   "max_safe_int": "2**53",
@@ -10541,6 +12055,7 @@
     "family": "setting",
     "fields": [
      "actions",
+     "additional_properties",
      "alpha",
      "apply",
      "bind",
@@ -10549,6 +12064,8 @@
      "datatype",
      "default",
      "effect",
+     "items",
+     "keys",
      "max",
      "max_items",
      "max_length",
@@ -10558,8 +12075,12 @@
      "optional",
      "pattern",
      "precision",
+     "properties",
+     "required",
      "step",
+     "unique_items",
      "unit",
+     "values",
      "widget"
     ],
     "hosts_pages": false,
@@ -10654,6 +12175,12 @@
       ]
      }
     }
+   },
+   "exact_int": {
+    "datatypes": [
+     "int"
+    ],
+    "options": {}
    },
    "float_spin": {
     "datatypes": [
@@ -10927,6 +12454,19 @@
      }
     }
    },
+   "string_map": {
+    "datatypes": [
+     "string_map"
+    ],
+    "options": {}
+   },
+   "structure_view": {
+    "datatypes": [
+     "object",
+     "object_list"
+    ],
+    "options": {}
+   },
    "switch": {
     "datatypes": [
      "bool"
@@ -10965,6 +12505,14 @@
       ]
      }
     }
+   },
+   "typed_list": {
+    "datatypes": [
+     "float_list",
+     "int_list",
+     "string_list"
+    ],
+    "options": {}
    }
   },
   "presentation": {
@@ -11168,7 +12716,7 @@
    "settings_definition.schema.json": {
     "id": "urn:dynamic-settings:definition:1",
     "dialect": "https://json-schema.org/draft/2020-12/schema",
-    "sha256": "6baaf8c01f5e0bed882bdf0b3c4daff6fc3f860f8aea722b58ad056dcdcd9490",
+    "sha256": "df4aa477e91e1139b65ea90ccc97248c6896baabe9a72fa9696bfc9a26e639de",
     "required": [
      "format",
      "root",
@@ -11201,11 +12749,13 @@
      "option",
      "options",
      "presentation",
+     "propertyConstraint",
      "scalar",
      "scope",
      "settingPresentation",
      "soundOptions",
-     "soundPath"
+     "soundPath",
+     "structureConstraints"
     ]
    },
    "settings_override.schema.json": {
@@ -11236,7 +12786,7 @@
    "settings_catalog.schema.json": {
     "id": "urn:dynamic-settings:catalog:1",
     "dialect": "https://json-schema.org/draft/2020-12/schema",
-    "sha256": "b3aefe12b3d26190996c7336a9036ab970a8f652724ebebfab34685e976de85f",
+    "sha256": "e589b5ecb9a3763ea5df988799b3e3c782d72ca3292296af4f9bc091e563cba8",
     "required": [
      "entries",
      "format",
@@ -11257,8 +12807,10 @@
      "choicesSource",
      "id",
      "option",
+     "propertyConstraint",
      "scalar",
-     "scope"
+     "scope",
+     "structureConstraints"
     ]
    },
    "settings_layout.schema.json": {
@@ -11296,32 +12848,32 @@
   }
  },
  "sources": {
-  "src/dynamic_settings_widget/__init__.py": "ff8cb71059ff2b56198a919ff6737e6aae1cf4b7fa7ed5d989e4903acc30db03",
-  "src/dynamic_settings_widget/adapters/__init__.py": "d5a28f9958c160b445db5f64f92d546a83a6fad63edf8d9ece0f14c179ad152f",
-  "src/dynamic_settings_widget/adapters/base.py": "2317cf84eeefa6862381f6096fe1f4590f84dde907b2caac3f9f895c54fff54c",
-  "src/dynamic_settings_widget/adapters/memory.py": "0cb1c4f73227275eb197dc01b9c2d2aa216b3ee8b44f435ecce8587da31da895",
+  "src/dynamic_settings_widget/__init__.py": "72d40704590d88539a0a3e173c528bb94d7a9abba75b84214fb507757b0216f4",
+  "src/dynamic_settings_widget/adapters/__init__.py": "806ef66b38924e05c5c67205964629bad0132631a150447876ef02ab909719ee",
+  "src/dynamic_settings_widget/adapters/base.py": "738e67ddaf91aecd520aedfba146d2ae7698133b8ad94446ae0f4cb3f5544145",
+  "src/dynamic_settings_widget/adapters/memory.py": "116a73adf77a75cbf44ed1d0c337b091b0b299dadbc56a6d3f5c0ff12ac7e173",
   "src/dynamic_settings_widget/adapters/runner.py": "b671d0db78d79d36716a3de325e0d043ff60242bc25bce5534f38df407898827",
   "src/dynamic_settings_widget/core/__init__.py": "eda8a1b374760e33407a3582f67a7da133cf743b105472f74d16b41d4758d83f",
-  "src/dynamic_settings_widget/core/catalog.py": "8908ee5d6e9d1009c41bf88c3846a93594cce06d08bae890a809f8ef50951934",
+  "src/dynamic_settings_widget/core/catalog.py": "9afae0288ffcf3be05d291889fbf294f653af24a627693457e07138d12ce99f5",
   "src/dynamic_settings_widget/core/common.py": "ccce9d515bb02dcb3c1f3c68c44ed779dd54a6a2847d9f0fc2b5fec5a440f206",
   "src/dynamic_settings_widget/core/conditions.py": "faae4107b8f50ceb35f2378f9a9b5c38d976d5781b1486bdec1c376ad8af08f7",
-  "src/dynamic_settings_widget/core/datatypes.py": "dc0629d93b6681446e7954477b6f81ded7bca86f7e545dfdeaff8613559e6ef1",
+  "src/dynamic_settings_widget/core/datatypes.py": "d8808333199f50c2d9fc6df46154b0be3b5e43cc2a7f5f3b1fad451f8e06ca7e",
   "src/dynamic_settings_widget/core/diagnostics.py": "fc769a8155a27f635944b3c772a568c438bf33dd6dc3cb076f20b66afe9b7465",
   "src/dynamic_settings_widget/core/loader.py": "2c4c01f76480b3822287181576c3ce0cf4cb71bc65950643136e5f3528426941",
-  "src/dynamic_settings_widget/core/model.py": "8cd53058c4149dba213b0fa8d343626b70e8bc1dd1dd6ede069708e15d2d8625",
+  "src/dynamic_settings_widget/core/model.py": "bb15714f043b2ca34868272e127fe84d00f14e732e508f3ff93be04328ff815b",
   "src/dynamic_settings_widget/core/overrides.py": "8e4823e5b58974465c64fca14aa1fb20fa608d07db042670565029d45336fb79",
-  "src/dynamic_settings_widget/core/parser.py": "cf5da428e617a2eb35b553ec18b78b1ee524719db5819023765687aac83eabc8",
+  "src/dynamic_settings_widget/core/parser.py": "670043f3ddd85cf72f85a142fbb207b5eada3fc83276c12033ee527a3532752b",
   "src/dynamic_settings_widget/core/presentation.py": "d448a21b22bad6b16dc65a2d2adaf4ffd9a90a72612d7d6476b171418338ffd6",
-  "src/dynamic_settings_widget/core/registry.py": "7ae863f11ca55789488333d6ea57eb9942478130113b9b7ed84d3729acffb926",
-  "src/dynamic_settings_widget/core/state.py": "d3e236104c29da6ab33f9e09f50ef380b8de35f0ebbce22ffde9772dde78a5e6",
+  "src/dynamic_settings_widget/core/registry.py": "30c6d2d0257c237ab1f56d86fb7c2f317f4c586ac8b1dd29a8228d6468b91401",
+  "src/dynamic_settings_widget/core/state.py": "2a772594eec4698086aca31daf54c022020164bcc3ad5c905a12e7c6757dd921",
   "src/dynamic_settings_widget/data/example_catalog.json": "b0fab5e545cbbdc4267622be2da8af1a7bba2f5ce5d17642482daa28d1f056e0",
   "src/dynamic_settings_widget/data/example_layout.json": "f82d15b0daeb01ac472d57cb67214b37ff71b97171a7d686c3fd671e0163981f",
-  "src/dynamic_settings_widget/data/settings_catalog.schema.json": "b3aefe12b3d26190996c7336a9036ab970a8f652724ebebfab34685e976de85f",
-  "src/dynamic_settings_widget/data/settings_definition.schema.json": "6baaf8c01f5e0bed882bdf0b3c4daff6fc3f860f8aea722b58ad056dcdcd9490",
+  "src/dynamic_settings_widget/data/settings_catalog.schema.json": "e589b5ecb9a3763ea5df988799b3e3c782d72ca3292296af4f9bc091e563cba8",
+  "src/dynamic_settings_widget/data/settings_definition.schema.json": "df4aa477e91e1139b65ea90ccc97248c6896baabe9a72fa9696bfc9a26e639de",
   "src/dynamic_settings_widget/data/settings_layout.schema.json": "db2df81eb0c331b31a98894ad289552852876e98adef8dc8c4f17502785293dc",
   "src/dynamic_settings_widget/data/settings_override.schema.json": "ca23c9e73f3df6d9a2e1ebf870c6b29955e7fd22df858658b71e4cf4a2d6db7d",
-  "src/dynamic_settings_widget/session.py": "f400b9bb0a87a3b40215b6a3ccc088561703fe574df8c9ea9a730678eff84e9a",
-  "src/dynamic_settings_widget/standalone/__init__.py": "921f34becd59a9997478bed7027644569a743d603c22e78d5bcdf2ae8f3784e1",
+  "src/dynamic_settings_widget/session.py": "905701761765da111e5bde96463975c81711e948287263a53200b667b346e20f",
+  "src/dynamic_settings_widget/standalone/__init__.py": "5977e49919d87a5874c7f66c1c1d9e7a118278e0818864b29135453d0e8d452c",
   "src/dynamic_settings_widget/standalone/action_button.py": "12ae45055a20df33d702fb4242d35709d8086eeee5f3f2acfd7ee49ffc880381",
   "src/dynamic_settings_widget/standalone/auth_widget.py": "17d1b693832a5539c6ba6ce825bb48ad3101265196969da318b5ca704a25b42b",
   "src/dynamic_settings_widget/standalone/check_box_editor.py": "59787e6640dd8a8e7b006326d6ba3c4d84f3048229c5b22b18f926392e9588b7",
@@ -11329,6 +12881,7 @@
   "src/dynamic_settings_widget/standalone/color_editor.py": "a8af7f627284bab06e4cabac6259bf33ba9ab605d41b2f05e2fde1b56df6ed0f",
   "src/dynamic_settings_widget/standalone/dropdown_editor.py": "654a70d048ce225e318d47cd6f7b06def96564a4a464fe15d04ca54c681431dc",
   "src/dynamic_settings_widget/standalone/editable_label.py": "09288da324a1994b8c8dd1eff8792a54a327515d597e2cc409c40bd0ca13dbd6",
+  "src/dynamic_settings_widget/standalone/exact_int_editor.py": "b4d635baefaee71406db504b7b7f0073df894cad486e37d850aa06ee493af514",
   "src/dynamic_settings_widget/standalone/float_spin_box.py": "130e22c3df68ac4eaa934a5565e6333135d7e518270da1c14922d0ee736b80ea",
   "src/dynamic_settings_widget/standalone/font_editor.py": "379104f1b188fae6c5259c748384607dbd35cdd7e45234ff1f52764d180cf16c",
   "src/dynamic_settings_widget/standalone/hotkey_editor.py": "469426852954650ea0136b407b618e3c7e0f05109364fae4a9896d41e858f751",
@@ -11342,11 +12895,14 @@
   "src/dynamic_settings_widget/standalone/slider_spin_box.py": "fd5a7f7347df89e9b4ce3514b9b2f12432ccdba88d2661f3f8667a0cd78beeac",
   "src/dynamic_settings_widget/standalone/sound_selection_widget.py": "d1ebc42b388467e216808ed5df88167e50a87e76a67777d1c6fc53920332ae1e",
   "src/dynamic_settings_widget/standalone/status_label.py": "24750146c477f844938c50e7bf437bf48c2c416f904cae8303c405c38e004319",
+  "src/dynamic_settings_widget/standalone/string_map_editor.py": "6eb0951362b43d040e54862f74a6360377905931b1917fd0e5fb4ee7839ddbcb",
+  "src/dynamic_settings_widget/standalone/structure_viewer.py": "a4249ba0e1d68b99d992e808db60095563b1fd4367134f0ed556ccf4bb690f76",
   "src/dynamic_settings_widget/standalone/switch_editor.py": "68590c8cadaff325bc38d3348f2351939de2875e63514e0bcbd64e5d18a3ba8c",
   "src/dynamic_settings_widget/standalone/text_editor.py": "c209047fd70aa0bf2d1838dc9593ff05734c98ff017d68aa4a7e48ef9d615371",
+  "src/dynamic_settings_widget/standalone/typed_list_editor.py": "1067df69c707756aac7635976dc6cd6ade67be69364ce7501af8e15bc721da64",
   "src/dynamic_settings_widget/testlab/__init__.py": "2b745679c16e0c57b775a9f0968a06c728b93a8ec8307d7868f83b61d647766e",
   "src/dynamic_settings_widget/testlab/__main__.py": "2480b1f5730b2007015f3d88373b6def965086ddcdec13656da0fbece65cacce",
-  "src/dynamic_settings_widget/testlab/app.py": "adf383f085795f7b82f6335e40fcffb46bd0f5e5bcae607030fae268756a0fb7",
+  "src/dynamic_settings_widget/testlab/app.py": "ded84a656daf7aa7d8dc8caa4b13bd9d1ca370ce096c3957d3f9de7f53f985cc",
   "src/dynamic_settings_widget/testlab/definitions/broken_base.json": "28b5e9b5e42379274e8e2dc8912d477a96697094b610ac711795af6d27fe8d0a",
   "src/dynamic_settings_widget/testlab/definitions/demo.json": "5d7c64030219277c5d1bb2dd93e64c3e2b2c32ee24020a536544104ad88974b3",
   "src/dynamic_settings_widget/testlab/definitions/gallery.json": "b040e4db19171016e5a679a6bcc6bb27edfd594ec2a3a61fa56e5c262f2d8e22",
@@ -11354,27 +12910,30 @@
   "src/dynamic_settings_widget/testlab/definitions/override_invalid.json": "128d829d6a13d1145ebb56cdc74bd83248b18ee2eb673ca869db9b7647b4680c",
   "src/dynamic_settings_widget/testlab/definitions/override_syntax_error.json": "bc677c1f5f24228ed5522b913da428b264d85af0d53b5d68ab4ec04e51899034",
   "src/dynamic_settings_widget/testlab/definitions/override_weaken.json": "9573dde02e97d9fe8eafed9c51dc14c74ce9005bec4e1209ccfa1192f5d76166",
+  "src/dynamic_settings_widget/testlab/definitions/structured_catalog.json": "a1459f09977e01fa9ac529780b251454111ceedf0a3c27e61c021f5fc1dcb7f9",
+  "src/dynamic_settings_widget/testlab/definitions/structured_layout.json": "dae82f56ecaa810041bec3ea9c52611cb220cc3c76c727ba1075135817e36b83",
   "src/dynamic_settings_widget/testlab/definitions/voice_v2/01_left_top.json": "a7d44a4a010e378058dcaf5c8e2f5cd5a8617cb681d714a9c5e17316b09bbff0",
   "src/dynamic_settings_widget/testlab/definitions/voice_v2/catalog.json": "8d4c532ffc755cdf00d1d8ddfac2a0e3829c2601bb0d6bc8536a3a0645067fd4",
   "src/dynamic_settings_widget/testlab/definitions/voice_v2/models.json": "f4ad2741ae2e42db9937d0f0ca54ae35266d8ac787bda1dced74bd6ac69633fd",
   "src/dynamic_settings_widget/testlab/definitions/voice_v2/wakewords.json": "722f206f505d82b071c7143010e195f705b70936c0f090db78e6a93fe55cfa32",
   "src/dynamic_settings_widget/testlab/dummy.py": "064fc3ac71a9e00241101448e6e3da7b9a0e6fcd0ac99194232ab468e32ce781",
   "src/dynamic_settings_widget/testlab/extensions.py": "bf7a77678d7755549dfb9b009710083e8fd37902d6a89f5883c33ddf0a5a6fdd",
-  "src/dynamic_settings_widget/testlab/gallery.py": "3d84245fc9da241fed33c6ae6001b6edf0aca621365ae2dc5a4394d32d32d7cf",
+  "src/dynamic_settings_widget/testlab/gallery.py": "5372ac6d388209ee4d374bd4584a0649b54d954bdced336afa52238aa72e2fd0",
   "src/dynamic_settings_widget/testlab/http_adapter.py": "eabee97a4e26cc385f7732be2050e6b41e737d50820387b3f0f7388bfe3ee92e",
   "src/dynamic_settings_widget/testlab/http_server.py": "3ca57a4bdbef52fce72edc23f30025a6f0a9766e982574abd156f4f0ab4752a3",
+  "src/dynamic_settings_widget/testlab/structured.py": "2441e1cc6e211d716bff7ca212aff600e7fa7528bad109c16e441733ae41e504",
   "src/dynamic_settings_widget/testlab/voice_v2.py": "8757d069f49da562d27bee59aa8fe23581e012c8e8a2f2e6ce23361469c66ede",
   "src/dynamic_settings_widget/ui/__init__.py": "d249f96cd68fb1a0d15a29f1aeebe5787807526686fbf1d853eb3acf06db9c5e",
   "src/dynamic_settings_widget/ui/base.py": "e4733c90ab5b58a0f1d8663f0466b319055e9024b4eeac81beb7a8f8404990f5",
-  "src/dynamic_settings_widget/ui/builders.py": "e4a8653ec375a25f9921ebb798429d59f90c44dc1064e1298a5a09149a53eb9d",
+  "src/dynamic_settings_widget/ui/builders.py": "edaa36808302e148d4da71f4e65deaf59607fd8c985859bc1e51c1f706d53455",
   "src/dynamic_settings_widget/ui/containers.py": "31ecc17ec38b2b1d07b58f976da2ce660599567f8b58a11a0c83a75504627645",
-  "src/dynamic_settings_widget/ui/dialog.py": "ed54357a0beb16d6c8931bd0e5cd0708f0926b303d103584c6e0d07f498b6e3d",
+  "src/dynamic_settings_widget/ui/dialog.py": "e742c4b792e63850287bb822ed1ca52bd5d6678a6181372eae821a05442050d2",
   "src/dynamic_settings_widget/ui/editing.py": "ed8f908df6dae24a87132c884e1566fcef818413df74c2d2de777fe70f7627a3",
-  "src/dynamic_settings_widget/ui/row.py": "43df481d1dd1a123d7dcd076dd9be7c6556cece4f5c855ab8ae30ec3f8620c34",
-  "src/dynamic_settings_widget/ui/view.py": "5af62272caa37b948ab02fd4e6d2a02b6d9ef3a2904751863a458e4c2f2b27c8",
-  "src/dynamic_settings_widget/widgets/__init__.py": "59ff36122499a229690e1e2d27024cf5d7c6519be738f85f1798b5076cdde8dc",
+  "src/dynamic_settings_widget/ui/row.py": "d8c5a4c2f0714b3bfc001475ed42cf8e8e361f4d0368e4c4aa68ac149d71bccd",
+  "src/dynamic_settings_widget/ui/view.py": "33deea2561527a27080e70308181e0bc2001795068a2f546921136d1af815128",
+  "src/dynamic_settings_widget/widgets/__init__.py": "8b899f524ce0c3ce545f4830176b72d8848079cc4de4bfbc886653f0039efd66",
   "src/dynamic_settings_widget/widgets/base.py": "4d0ee8d24fd8cfcd17cf365265c4755c94b44acdcbcbfbb98dedc77e94030dad",
-  "src/dynamic_settings_widget/widgets/bridge.py": "0f76c3449e7e238800aa1949cf9da3d484becca88be112f7eb84fad24649aa93",
+  "src/dynamic_settings_widget/widgets/bridge.py": "2842a76b9b8fdc6a860950b8e4fa0fb4502aa3f45f781a1dfee342f3eb26be7d",
   "src/dynamic_settings_widget/widgets/theme.py": "4b5ad00c2fed175a22773a794050d431759974a44c58a022a8e3ead32ac9f20e"
  }
 }

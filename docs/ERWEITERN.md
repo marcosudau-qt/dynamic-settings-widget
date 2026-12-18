@@ -102,3 +102,80 @@ deaktiviert. Über `context.session` stehen Werte, Aktionen und Ereignisse berei
 `options=None` erlaubt beliebige Optionen, ein Verzeichnis aktiviert die Prüfung.
 
 Eigene Editoren können den [Editorvertrag 1.0](EDITOR_VERTRAG.md) mit `ValueEditor` oder strukturell als unabhängiges `QWidget` erfüllen. Beide Varianten verwenden alle drei Darstellungsmodi.
+
+
+## Bindungsoperationen und bestätigte Werte
+
+`KeyMeta.operations` ist eine Zuordnung von Operations-ID zu `OperationMeta`.
+Die ID wird in der Aktion verwendet. Jede Beschreibung enthält den tatsächlichen
+Invoke-Namen (`action`), optional `available` und `reason`, `required_params`,
+`requires_revision`, `permission` und `mutating`. Revisionspflicht und Mutation
+sind standardmäßig aktiv. `SettingsSession.operations(element)` liefert eine
+Momentaufnahme der angebotenen Fähigkeiten für eine sichtbare Bindung.
+
+```python
+from dynamic_settings_widget import KeyMeta, OperationMeta
+
+meta = KeyMeta(
+    "string_map", writable=True, constraints={"optional": True},
+    operations={
+        "reset": OperationMeta("aliases"),
+        "undo": OperationMeta("aliases", permission="operator"),
+        "remove": OperationMeta("aliases", available=False, reason="Dienst pausiert"),
+    },
+)
+```
+
+Eine Aktion mit `{"operation": "reset", "setting": "aliases"}` ruft im Beispiel
+`invoke("aliases", {"key": "aliases", "operation": "reset", "base_revision": 5})`
+auf. Eingaben aus `params_from` stammen aus dem sichtbaren, gültigen Stand der
+referenzierten Einstellung. Schlüssel, Operation und bestätigte Revision setzt
+die Session. Der Adapter prüft Ziel, Eingaben, Fähigkeit, Rechte, Kontext und
+Revision erneut vor der Ausführung. UPDATE, REMOVE, RESET, UNDO, BATCH und
+REFRESH können Adapter im selben Vertrag anbieten. BATCH läuft als ein Invoke
+mit der vom Adapter definierten Eingabe und Transaktionssemantik. SET verwendet
+den bisherigen `WriteRequest`. Das Verwerfen eines Entwurfs bleibt lokal.
+
+`ValueReport` kann `requested_source` und `effective_source` als `ValueSource`
+sowie `apply_info` als `ApplyInfo` melden. `authoritative=True` bestätigt eine
+vollständige Momentaufnahme. `UNSET` entfernt dann auch früher bekannte Werte.
+`None` ist ein bestätigter Nullwert. Der Adapter kann angeforderte und wirksame
+Werte auch bei Gleichheit separat melden. Herkunft und Wirkung kommen aus der
+jeweils bestätigten Schicht.
+
+```python
+from dynamic_settings_widget import ApplyInfo, ChangeDetails, ValueReport, ValueSource, WriteResult, WriteStatus
+
+report = ValueReport(
+    "aliases", effective={"allgemein": "Gruppe"}, requested=None, revision=6,
+    sequence=14, authoritative=True,
+    effective_source=ValueSource("inherited", "Gruppenvorgabe", "group"),
+    requested_source=ValueSource("configured", "Benutzer"),
+    apply_info=ApplyInfo("deferred", when="bei nächster Aktivierung"),
+)
+result = WriteResult("aliases", WriteStatus.PENDING, report=report, details=ChangeDetails(
+    affected_keys=("aliases", "summary"),
+    reports=(ValueReport("summary", effective={"queued": 1}, revision=3, sequence=14),),
+))
+```
+
+Bei Nutzung von `ChangeDetails` liefert der Adapter den bestätigten Hauptwert
+in `WriteResult.report`. `ChangeDetails.reports` enthält bestätigte Folgeberichte
+anderer Schlüssel desselben Adapters. Bei `ActionResult` stehen sämtliche
+bestätigten Werte im selben `reports`-Feld. `field_errors` ordnet Fehlermeldungen
+Feld-IDs zu, `affected_keys` beschreibt betroffene Schlüssel. Betroffene IDs
+allein ändern keine Werte. Im erweiterten Vertrag bestätigt `APPLIED` einen
+wirksamen Wert und `PENDING` einen angenommenen Wunsch. Auch als `APPLIED`
+gemeldete Ergebnisse gelten bei bestätigter verzögerter Anwendung als `PENDING`.
+Der Wert muss in einem verfügbaren Bericht vorliegen. `None` und leere
+Strukturen sind gültige Werte. Fehlt die passende Bestätigung, meldet die
+Session `UNKNOWN`, behält den Entwurf und liest den tatsächlichen Stand ohne
+automatische Wiederholung zurück. Bestehende reportlose `WriteResult`-Antworten
+ohne Details behalten den Bestätigungsvertrag von 2.0.0. `ActionResult.status` erlaubt
+dem Adapter eine strukturierte Ergebnisart aus `WriteStatus`.
+
+`pending` und `deferred` kennzeichnen ausstehende Wirkung. `unknown` kennzeichnet
+einen unbekannten Stand. Weitere Anwendungsstatus werden als Adapterinformation
+angezeigt. Bei unklarem Operationsausgang fragt die Session den Stand ab und
+wiederholt die Mutation nicht. Adapter geben Ereignisse und Folgewerte stets
+für den aktiven Adapterkontext aus und ordnen Zustandswechsel per Sequenz.

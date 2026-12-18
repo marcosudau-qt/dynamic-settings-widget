@@ -1,0 +1,120 @@
+{
+  "format": "dynamic-settings-catalog",
+  "version": 1,
+  "adapters": {
+    "memory": "Beispielspeicher"
+  },
+  "default_adapter": "memory",
+  "entries": {
+    "paths": {
+      "type": "setting",
+      "label": "Suchpfade",
+      "datatype": "string_list",
+      "bind": "paths",
+      "min_items": 0,
+      "items": {
+        "min_length": 1
+      }
+    },
+    "samples": {
+      "type": "setting",
+      "label": "Stichprobennummern",
+      "datatype": "int_list",
+      "bind": "samples"
+    },
+    "intervals": {
+      "type": "setting",
+      "label": "Zeitabstände (s)",
+      "datatype": "float_list",
+      "bind": "intervals",
+      "items": {
+        "min": 0.0,
+        "max": 60.0
+      },
+      "effect": "next_activation"
+    },
+    "aliases": {
+      "type": "setting",
+      "label": "Aliaszuordnungen",
+      "datatype": "string_map",
+      "bind": "aliases",
+      "optional": true,
+      "default": {},
+      "keys": {
+        "min_length": 1
+      }
+    },
+    "counter": {
+      "type": "setting",
+      "label": "Zähler",
+      "datatype": "int",
+      "bind": "counter",
+      "min": -9223372036854775808,
+      "max": 9223372036854775807
+    },
+    "summary": {
+      "type": "setting",
+      "label": "Statusübersicht",
+      "datatype": "object",
+      "bind": "summary",
+      "read_only": true,
+      "required": [
+        "aliases"
+      ],
+      "properties": {
+        "aliases": {
+          "datatype": "int",
+          "min": 0
+        }
+      }
+    },
+    "records": {
+      "type": "setting",
+      "label": "Prüfstatus",
+      "datatype": "object_list",
+      "bind": "records",
+      "read_only": true,
+      "items": {
+        "required": [
+          "ready"
+        ],
+        "properties": {
+          "ready": {
+            "datatype": "bool"
+          }
+        }
+      }
+    },
+    "aliases_reset": {
+      "type": "action",
+      "label": "Aliase auf Gruppenvorgabe zurücksetzen",
+      "action": {
+        "operation": "reset",
+        "setting": "aliases"
+      }
+    },
+    "aliases_undo": {
+      "type": "action",
+      "label": "Aliasänderung rückgängig machen",
+      "action": {
+        "operation": "undo",
+        "setting": "aliases"
+      }
+    },
+    "aliases_remove": {
+      "type": "action",
+      "label": "Einzelnen Alias entfernen",
+      "action": {
+        "operation": "remove",
+        "setting": "aliases"
+      }
+    },
+    "operation_status": {
+      "type": "info",
+      "label": "Letzter Reset",
+      "source": {
+        "action_result": "aliases_reset"
+      }
+    }
+  }
+}

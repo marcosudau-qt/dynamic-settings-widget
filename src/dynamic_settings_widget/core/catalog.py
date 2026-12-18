@@ -6,7 +6,7 @@ from copy import deepcopy
 from typing import TYPE_CHECKING
 
 from .common import UNSET
-from .datatypes import CONSTRAINT_FIELDS
+from .datatypes import CONSTRAINT_FIELDS, check_constraints
 from .diagnostics import Diagnostics
 from .loader import LoadResult, Source, _read, load_definitions
 from .overrides import _PROTECTED_OPTIONS
@@ -32,6 +32,12 @@ def catalog_from_description(adapter: str, description: AdapterDescription) -> d
     """Statische Katalogmomentaufnahme aus normalisierten Adaptermetadaten."""
     entries = {}
     for key, meta in description.keys.items():
+        _, errors = check_constraints(meta.datatype, dict(meta.constraints))
+        if errors:
+            diag = Diagnostics(f"Adapter {adapter}")
+            for error in errors:
+                diag.error("constraint", error, key)
+            diag.raise_if_errors()
         entry = {
             "type": "setting", "datatype": meta.datatype, "label": meta.label, "description": meta.description,
             "bind": {"adapter": adapter, "key": key}, "read_only": not meta.writable, "effect": meta.effect,
@@ -99,7 +105,8 @@ def _check_catalog(raw, registry, source):
         if sum(owner.is_setting for owner in owners) > 1:
             diag.error("catalog-binding", f"Mehrere fachliche Einstellungen für {binding}")
     diag.raise_if_errors()
-    return entries, tree, parsed.items
+    # Die Wahl des tatsächlich gerenderten Editors erfolgt erst im Layout.
+    return entries, tree, [item for item in parsed.items if item.code != "representation"]
 
 
 def _compose(layout, entries, registry, diag):
@@ -163,8 +170,11 @@ def _compose(layout, entries, registry, diag):
         if "action_result" in source:
             source["action_result"] = layout_id(source["action_result"])
         for action in [node.get("action"), *node.get("actions", {}).values()]:
-            if isinstance(action, dict) and "params_from" in action:
-                action["params_from"] = {key: layout_id(value) for key, value in action["params_from"].items()}
+            if isinstance(action, dict):
+                if "params_from" in action:
+                    action["params_from"] = {key: layout_id(value) for key, value in action["params_from"].items()}
+                if "operation" in action:
+                    action["setting"] = layout_id(action["setting"])
     diag.raise_if_errors()
     return root
 

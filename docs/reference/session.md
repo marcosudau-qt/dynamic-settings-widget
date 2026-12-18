@@ -61,6 +61,10 @@ Unterabschnitte erklären Semantik und Sonderfälle.
 spätere Antworten; es wartet nicht auf blockierende Adapter. Nach `close()` ändern
 eintreffende Ergebnisse keinen Zustand mehr.
 
+`operations(element)` liefert angebotene Fähigkeiten zur sichtbaren Bindung.
+`draft_discarded(element_id)` meldet eine lokale Verwerfung an Editoren, auch
+wenn eine Eingabe noch keinen gültigen Session-Entwurf ergeben hat.
+
 ## Werte, Entwürfe und Validierung
 
 | Mitglied | Bedeutung |

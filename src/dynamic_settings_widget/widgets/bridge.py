@@ -21,7 +21,11 @@ from typing import Any
 from PySide6.QtCore import QEvent, Qt
 
 from ..core.common import SECRET_SET, UNSET, SecretValue
-from ..core.datatypes import Constraints, Option
+from ..core.datatypes import Constraints, Option, editor_representation_error
+from ..standalone.exact_int_editor import ExactIntEditor as _ExactIntEditor
+from ..standalone.typed_list_editor import TypedListEditor as _TypedListEditor
+from ..standalone.string_map_editor import StringMapEditor as _StringMapEditor
+from ..standalone.structure_viewer import StructureViewer as _StructureViewer
 from ..standalone import check_box_editor as _check_box
 from ..standalone import choice_buttons_editor as _choice_buttons
 from ..standalone import color_editor as _color
@@ -98,16 +102,29 @@ class _NumberBridge(FrameworkEditor):
         self.spin_box.lineEdit().textEdited.connect(self._check_number_text)
         self.spin_box.installEventFilter(self)
 
+    def set_constraints(self, constraints: Constraints) -> None:
+        datatype = "int" if self.integer else "float"
+        widget = "int_spin" if self.integer else "float_spin"
+        if editor_representation_error(widget, datatype, constraints):
+            # Die Session sperrt den Editor und zeigt die echten Grenzen in den Details.
+            super().set_constraints(Constraints(optional=constraints.optional, unit=constraints.unit))
+            self._framework_constraints = constraints
+        else:
+            super().set_constraints(constraints)
+
+    def set_value(self, value):
+        limit = 2**53 if self.integer else 10**15
+        if type(value) in (int, float) and abs(value) > limit:
+            raise ValueError("Zahl außerhalb des darstellbaren Bereichs")
+        self._unfinished = None
+        super().set_value(value)
+
     def _check_number_text(self, text):
         self._unfinished = None if self.spin_box.hasAcceptableInput() or self.spin_box.is_null() else text
         self._check_error()
 
     def input_error(self) -> str:
         return "Zahleneingabe ist unvollständig" if self._unfinished is not None else super().input_error()
-
-    def set_value(self, value):
-        self._unfinished = None
-        super().set_value(value)
 
     def commit(self):
         if not self.is_read_only() and not self.input_error():
@@ -220,3 +237,25 @@ __all__ = [
     "FontEditor", "FrameworkEditor", "HotkeyEditor", "IntSpinBox", "MultiChoiceEditor", "PasswordEditor", "PathEditor",
     "ServerConnectionEditor", "SliderSpinBox", "SoundSelectionWidget", "SwitchEditor", "TextEditor",
 ]  # fmt: skip
+
+
+class ExactIntEditor(FrameworkEditor, _ExactIntEditor):
+    """Exakte Ganzzahl (exact_int)."""
+
+    CONSTRAINT_OPTIONS = {"min": "minimum", "max": "maximum", "unit": "unit"}
+
+
+class TypedListEditor(FrameworkEditor, _TypedListEditor):
+    """Geordnete typisierte Liste (typed_list)."""
+
+    CONSTRAINT_OPTIONS = {"min_items": "min_items", "max_items": "max_items", "unique_items": "unique_items"}
+
+
+class StringMapEditor(FrameworkEditor, _StringMapEditor):
+    """Textzuordnung (string_map)."""
+
+    CONSTRAINT_OPTIONS = {"min_items": "min_items", "max_items": "max_items"}
+
+
+class StructureViewer(FrameworkEditor, _StructureViewer):
+    """Schreibgeschützte JSON-Struktur (structure_view)."""

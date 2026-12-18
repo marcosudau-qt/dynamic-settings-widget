@@ -20,6 +20,10 @@ from ..standalone.server_connection_editor import ConnectionInputError, compose_
 from ..standalone.status_label import StatusLabel
 from .base import ValueEditor
 from .bridge import (
+    ExactIntEditor,
+    TypedListEditor,
+    StringMapEditor,
+    StructureViewer,
     CheckBoxEditor,
     ChoiceButtonsEditor,
     ColorEditor,
@@ -41,6 +45,7 @@ from .bridge import (
 )
 
 __all__ = [
+    "ExactIntEditor", "TypedListEditor", "StringMapEditor", "StructureViewer",
     "ActionButton",
     "AuthWidget",
     "CheckBoxEditor",

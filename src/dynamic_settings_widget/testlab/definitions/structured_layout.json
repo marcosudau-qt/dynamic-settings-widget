@@ -1,0 +1,76 @@
+{
+  "format": "dynamic-settings-layout",
+  "version": 1,
+  "title": "Strukturierte Einstellungen",
+  "root": {
+    "type": "page",
+    "children": [
+      {
+        "id": "values",
+        "type": "group",
+        "label": "Werte",
+        "children": [
+          {
+            "id": "demo_paths",
+            "ref": "paths"
+          },
+          {
+            "id": "demo_samples",
+            "ref": "samples"
+          },
+          {
+            "id": "demo_intervals",
+            "ref": "intervals"
+          },
+          {
+            "id": "demo_counter",
+            "ref": "counter",
+            "widget": "exact_int"
+          },
+          {
+            "id": "demo_aliases",
+            "ref": "aliases"
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "type": "group",
+        "label": "Aliasaktionen",
+        "children": [
+          {
+            "id": "demo_aliases_reset",
+            "ref": "aliases_reset"
+          },
+          {
+            "id": "demo_aliases_undo",
+            "ref": "aliases_undo"
+          },
+          {
+            "id": "demo_aliases_remove",
+            "ref": "aliases_remove"
+          },
+          {
+            "id": "demo_operation_status",
+            "ref": "operation_status"
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "type": "group",
+        "label": "Status",
+        "children": [
+          {
+            "id": "demo_summary",
+            "ref": "summary"
+          },
+          {
+            "id": "demo_records",
+            "ref": "records"
+          }
+        ]
+      }
+    ]
+  }
+}

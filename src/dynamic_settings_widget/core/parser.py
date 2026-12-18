@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+from decimal import Decimal, InvalidOperation
 import re
 from pathlib import Path
 from typing import Any
@@ -14,6 +16,7 @@ from .datatypes import (
     DATATYPES,
     DEFAULT_WIDGETS,
     check_constraints,
+    editor_representation_error,
     validate_value,
 )
 from .diagnostics import DefinitionError, Diagnostics
@@ -63,9 +66,19 @@ def load_json(path: str | Path) -> Any:
     def constant(name: str) -> Any:
         raise ValueError(f"{name} ist kein gültiger JSON-Wert")
 
+    def number(token: str) -> float:
+        value = float(token)
+        try:
+            representable = math.isfinite(value) and Decimal(token) == Decimal(repr(value))
+        except InvalidOperation:
+            representable = False
+        if not representable:
+            raise ValueError("Dezimalzahl liegt außerhalb der darstellbaren Präzision")
+        return value
+
     try:
         text = Path(path).read_text(encoding="utf-8-sig")
-        return json.loads(text, object_pairs_hook=pairs, parse_constant=constant)
+        return json.loads(text, object_pairs_hook=pairs, parse_constant=constant, parse_float=number)
     except OSError as exc:
         diag.error("file", f"Datei kann nicht gelesen werden: {exc.strerror or exc}")
     except UnicodeDecodeError:
@@ -289,9 +302,18 @@ class Parser:
     def action_ref(self, raw: Any, what: str, where: str) -> ActionRef | None:
         if isinstance(raw, str):
             raw = {"name": raw}
-        if not self.only(raw, {"adapter", "name", "params", "params_from"}, what, where):
+        if not self.only(raw, {"adapter", "name", "params", "params_from", "operation", "setting"}, what, where):
             return None
-        name = raw.get("name")
+        operation, setting = raw.get("operation"), raw.get("setting")
+        bound = "operation" in raw or "setting" in raw
+        if bound and (
+            not isinstance(operation, str) or not ID_PATTERN.fullmatch(operation)
+            or operation.lower() == "set" or not isinstance(setting, str) or not ID_PATTERN.fullmatch(setting)
+            or "name" in raw or "adapter" in raw
+        ):
+            self.diag.error("action", f"{what}: operation und setting benötigen IDs; Adapter und Name folgen der Bindung", where)
+            return None
+        name = operation if bound else raw.get("name")
         if not isinstance(name, str) or not name:
             self.diag.error("action", f"{what} benötigt „name“", where)
             return None
@@ -308,7 +330,9 @@ class Parser:
             return None
         if any(re.search(r"passw|secret|token|credential|api[_-]?key", key, re.I) for key in params):
             self.diag.error("credentials", f"{what}: Zugangsdaten gehören nicht in Definitionen", where)
-        return ActionRef(adapter, name, dict(params), dict(params_from))
+        if bound and (params.keys() | params_from.keys()) & {"key", "base_revision", "operation"}:
+            self.diag.error("action", f"{what}: key, base_revision und operation stammen aus der Bindung", where)
+        return ActionRef(adapter, name, dict(params), dict(params_from), operation, setting)
 
     def auth(self, raw: Any, where: str) -> AuthSpec | None:
         allowed = {"adapter", "scope", "mode", "locked_display", "fields"}
@@ -457,6 +481,8 @@ class Parser:
                     err("default", f"Standardwert {default!r} ist ungültig: {problem}", where)
                 else:
                     element.default = default
+        if not problems and (error := editor_representation_error(widget, datatype, constraints, element.default)):
+            self.diag.warning("representation", f"Nicht editierbar: {error}", where)
         apply = raw.get("apply", "explicit" if datatype == "connection" else "manual")
         if apply not in ("manual", "immediate", "explicit"):
             err("apply", f"„apply“ muss manual, immediate oder explicit sein, ist aber {apply!r}", where)
@@ -471,7 +497,9 @@ class Parser:
         if self.only(actions, {"test", "apply"}, "„actions“", where):
             for name, ref in actions.items():
                 parsed = self.action_ref(ref, f"„actions.{name}“", where)
-                if parsed:
+                if parsed and parsed.operation is not None:
+                    err("action", "Bindungsoperationen benötigen ein eigenes Aktionselement", where)
+                elif parsed:
                     element.actions[name] = parsed
         if apply == "explicit" and "apply" not in element.actions:
             err("apply", "„apply: explicit“ benötigt „actions.apply“", where)
@@ -522,6 +550,10 @@ class Parser:
                     if adapter is not None and adapter not in tree.adapters:
                         err("reference", f"„{field_name}“ verweist auf unbekannten Adapter „{adapter}“", where)
             for ref in element.action_refs():
+                if ref.operation is not None:
+                    target = tree.by_id.get(ref.setting)
+                    if target is None or not target.is_setting or target.bind is None:
+                        err("reference", f"Operation verweist auf unbekannte Einstellung „{ref.setting}“", where)
                 for param, target_id in ref.params_from.items():
                     target = tree.by_id.get(target_id)
                     if target is None or target.bind is None:
